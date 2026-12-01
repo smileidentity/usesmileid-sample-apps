@@ -44,10 +44,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 
 /** The Consent Details Form, shown for every product. Sample-owned and ahead of the flow, which is why it needs no SDK change. */
 @Composable
@@ -69,12 +66,15 @@ fun UserDetailsScreen(
     requirement: UseSmileIDSampleUserDetailsRequirement = UseSmileIDSampleUserDetailsRequirement(),
     organisation: String = "",
     onOrganisationChange: (String) -> Unit = {},
+    /** Whether the form is the step on top; off the top it keeps showing the profile it had. */
+    onTop: Boolean = true,
 ) {
     val autofill = LocalAutofillManager.current
     val focusManager = LocalFocusManager.current
-    // Continue saves the details to the profile while this screen is still leaving, so the screen keeps the profile it had at the tap.
-    var leaving by remember { mutableStateOf<UseSmileIDSampleLeavingProfile?>(null) }
-    val shownProfile = leaving.let { if (it == null) profile else it.profile }
+    // Continue saves the details to the profile while this screen is still leaving, so off the top it keeps what it showed.
+    val held = remember { UseSmileIDSampleHeldProfile(profile, profileColor) }
+    if (onTop) held.hold(profile, profileColor)
+    val shownProfile = held.profile
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -93,7 +93,7 @@ fun UserDetailsScreen(
                     organisation = shownProfile?.title ?: UseSmileIDSampleStrings.profilesNoProfile,
                     supportingText = if (shownProfile == null) UseSmileIDSampleStrings.userDetailsNoProfile else UseSmileIDSampleStrings.userDetailsSwitchProfile,
                     initials = shownProfile?.initials.orEmpty(),
-                    avatarColor = profileColor,
+                    avatarColor = held.color,
                     selected = false,
                     onClick = onProfileClick,
                     modifier = Modifier.padding(horizontal = SmileDimens.spacingMd),
@@ -188,7 +188,6 @@ fun UserDetailsScreen(
             onClick = {
                 autofill?.cancel()
                 focusManager.clearFocus()
-                leaving = UseSmileIDSampleLeavingProfile(profile)
                 onContinue()
             },
             enabled = details.satisfies(requirement),
@@ -198,8 +197,13 @@ fun UserDetailsScreen(
     }
 }
 
-/** The profile the form showed when Continue was tapped. */
-private class UseSmileIDSampleLeavingProfile(val profile: UseSmileIDSampleProfile?)
+/** The profile and avatar colour the form last showed on top. */
+private class UseSmileIDSampleHeldProfile(var profile: UseSmileIDSampleProfile?, var color: Color) {
+    fun hold(profile: UseSmileIDSampleProfile?, color: Color) {
+        this.profile = profile
+        this.color = color
+    }
+}
 
 private val REMEMBER_TEXT_SIZE = 13.5.sp
 

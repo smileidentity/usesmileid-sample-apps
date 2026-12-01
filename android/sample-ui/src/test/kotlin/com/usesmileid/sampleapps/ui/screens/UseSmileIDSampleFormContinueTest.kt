@@ -36,20 +36,24 @@ class UseSmileIDSampleFormContinueTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
-    fun the_save_row_stays_while_continue_saves_the_details() {
+    fun the_form_keeps_its_profile_while_it_is_not_on_top() {
         var profile by mutableStateOf(PROFILE)
-        show { UserDetails(profile = profile) }
+        var onTop by mutableStateOf(true)
+        show { UserDetails(profile = profile, onTop = onTop) }
         compose.onAllNodesWithTag(UseSmileIDSampleTestIds.REMEMBER_DETAILS_SWITCH, useUnmergedTree = true).assertCountEquals(1)
 
-        compose.onNodeWithTag(UseSmileIDSampleTestIds.USER_DETAILS_CONTINUE, useUnmergedTree = true).performClick()
+        onTop = false
         profile = PROFILE.copy(defaults = EDITED)
         compose.waitForIdle()
-
         compose.onAllNodesWithTag(UseSmileIDSampleTestIds.REMEMBER_DETAILS_SWITCH, useUnmergedTree = true).assertCountEquals(1)
+
+        onTop = true
+        compose.waitForIdle()
+        compose.onAllNodesWithTag(UseSmileIDSampleTestIds.REMEMBER_DETAILS_SWITCH, useUnmergedTree = true).assertCountEquals(0)
     }
 
     @Test
-    fun the_save_row_follows_the_profile_until_continue() {
+    fun the_save_row_follows_the_profile_on_top() {
         var profile by mutableStateOf(PROFILE)
         show { UserDetails(profile = profile) }
 
@@ -110,7 +114,7 @@ class UseSmileIDSampleFormContinueTest {
     }
 
     @Composable
-    private fun UserDetails(profile: UseSmileIDSampleProfile) = UserDetailsScreen(
+    private fun UserDetails(profile: UseSmileIDSampleProfile, onTop: Boolean = true) = UserDetailsScreen(
         productLabel = "SmartSelfie Enrollment",
         details = EDITED,
         profile = profile,
@@ -121,6 +125,7 @@ class UseSmileIDSampleFormContinueTest {
         onProfileClick = {},
         onBack = {},
         onContinue = {},
+        onTop = onTop,
     )
 
     private companion object {
