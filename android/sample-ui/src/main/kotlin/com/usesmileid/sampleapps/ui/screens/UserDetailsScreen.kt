@@ -43,6 +43,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.platform.LocalAutofillManager
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.runtime.remember
 
 /** The Consent Details Form, shown for every product. Sample-owned and ahead of the flow, which is why it needs no SDK change. */
 @Composable
@@ -66,6 +68,9 @@ fun UserDetailsScreen(
     onOrganisationChange: (String) -> Unit = {},
 ) {
     val autofill = LocalAutofillManager.current
+    val focusManager = LocalFocusManager.current
+    // Continue saves the details to the profile while this screen is still leaving, so the row keeps the profile it opened with.
+    val openedWith = remember(profile?.id) { profile?.defaults }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -136,7 +141,7 @@ fun UserDetailsScreen(
                         .padding(horizontal = SmileDimens.spacingMd),
                 )
             }
-            if (details.satisfies(requirement) && (profile == null || details != profile.defaults)) {
+            if (details.satisfies(requirement) && (profile == null || details != openedWith)) {
                 item {
                     Surface(
                         modifier = Modifier
@@ -178,6 +183,7 @@ fun UserDetailsScreen(
             text = UseSmileIDSampleStrings.commonContinue,
             onClick = {
                 autofill?.cancel()
+                focusManager.clearFocus()
                 onContinue()
             },
             enabled = details.satisfies(requirement),
