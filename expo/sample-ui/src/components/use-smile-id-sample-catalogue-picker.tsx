@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { UseSmileIDSampleEmptyState } from './use-smile-id-sample-empty-state';
-import { UseSmileIDSamplePickerList } from './use-smile-id-sample-picker-list';
+import { UseSmileIDSamplePickerList, UseSmileIDSamplePickerScroll } from './use-smile-id-sample-picker-list';
 import { UseSmileIDSampleSearchField } from './use-smile-id-sample-search-field';
 import { useSmileIDSampleSkeletonGate, UseSmileIDSampleSkeletonRows } from './use-smile-id-sample-skeleton';
 import {
@@ -67,11 +67,13 @@ export const UseSmileIDSampleCataloguePicker = <T,>({
     return (
       <>
         {search}
-        <UseSmileIDSampleSkeletonRows
-          announcement={loadingLabel}
-          leadingCircle={leadingCircle}
-          testID={UseSmileIDSampleTestIds.CATALOGUE_LOADING}
-        />
+        <UseSmileIDSamplePickerScroll>
+          <UseSmileIDSampleSkeletonRows
+            announcement={loadingLabel}
+            leadingCircle={leadingCircle}
+            testID={UseSmileIDSampleTestIds.CATALOGUE_LOADING}
+          />
+        </UseSmileIDSamplePickerScroll>
       </>
     );
   }
@@ -83,14 +85,16 @@ export const UseSmileIDSampleCataloguePicker = <T,>({
       return (
         <>
           {search}
-          <UseSmileIDSampleFadeIn key="failed">
-            <UseSmileIDSampleEmptyState
-              text={failedLabel}
-              supportingText={smileIDSampleCatalogueAdviceText(catalogue.advice ?? smileIDSampleCatalogueDefaultAdvice, strings)}
-              testID={UseSmileIDSampleTestIds.CATALOGUE_ERROR}
-              onRetry={onRetry}
-              retryTestID={UseSmileIDSampleTestIds.CATALOGUE_RETRY}
-            />
+          <UseSmileIDSampleFadeIn key="failed" style={{ flexShrink: 1 }}>
+            <UseSmileIDSamplePickerScroll>
+              <UseSmileIDSampleEmptyState
+                text={failedLabel}
+                supportingText={smileIDSampleCatalogueAdviceText(catalogue.advice ?? smileIDSampleCatalogueDefaultAdvice, strings)}
+                testID={UseSmileIDSampleTestIds.CATALOGUE_ERROR}
+                onRetry={onRetry}
+                retryTestID={UseSmileIDSampleTestIds.CATALOGUE_RETRY}
+              />
+            </UseSmileIDSamplePickerScroll>
           </UseSmileIDSampleFadeIn>
         </>
       );
@@ -98,8 +102,10 @@ export const UseSmileIDSampleCataloguePicker = <T,>({
       return (
         <>
           {search}
-          <UseSmileIDSampleFadeIn key="empty">
-            <UseSmileIDSampleEmptyState text={nothingToList[0]} supportingText={nothingToList[1]} testID={emptyTestID} />
+          <UseSmileIDSampleFadeIn key="empty" style={{ flexShrink: 1 }}>
+            <UseSmileIDSamplePickerScroll>
+              <UseSmileIDSampleEmptyState text={nothingToList[0]} supportingText={nothingToList[1]} testID={emptyTestID} />
+            </UseSmileIDSamplePickerScroll>
           </UseSmileIDSampleFadeIn>
         </>
       );

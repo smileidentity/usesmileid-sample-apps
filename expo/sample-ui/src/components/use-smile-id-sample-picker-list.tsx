@@ -13,12 +13,16 @@ type Props = {
 };
 
 /// An empty result is a state a search must have, or a typo looks like a broken sheet.
-export const UseSmileIDSamplePickerList = ({ empty, emptyLabel, emptyTestID, children }: Props) => {
+export const UseSmileIDSamplePickerList = ({ empty, emptyLabel, emptyTestID, children }: Props) => (
+  <UseSmileIDSamplePickerScroll>
+    {empty ? <UseSmileIDSampleEmptyState text={emptyLabel} testID={emptyTestID} /> : children}
+  </UseSmileIDSamplePickerScroll>
+);
+
+/// What scrolls under a picker's search, whatever its state, and keeps a tap while the keyboard is up.
+export const UseSmileIDSamplePickerScroll = ({ children }: { children: ReactNode }) => {
   const theme = useSmileIDSampleTheme();
   const insets = useSafeAreaInsets();
-
-  if (empty) return <UseSmileIDSampleEmptyState text={emptyLabel} testID={emptyTestID} />;
-
   return (
     <ScrollView
       keyboardShouldPersistTaps="handled"

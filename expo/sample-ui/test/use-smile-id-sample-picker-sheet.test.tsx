@@ -1,4 +1,6 @@
 import { CountryPickerSheet } from '../src/screens/country-picker-sheet';
+import type { UseSmileIDSampleCatalogue } from '../src/state/use-smile-id-sample-catalogue';
+import type { UseSmileIDSampleCountry } from '../src/state/use-smile-id-sample-id-details';
 import { UseSmileIDSampleTestIds } from '../src/use-smile-id-sample-test-ids';
 import { fixtureCountries } from './catalogue-fixtures';
 import { KEYBOARD_HEIGHT, placed, withKeyboard } from './keyboard-avoidance-cases';
@@ -7,9 +9,11 @@ import { PINNED_FRAME } from './render-in-theme';
 
 const noop = () => {};
 
-const sheet = () => (
+const sheet = (
+  catalogue: UseSmileIDSampleCatalogue<UseSmileIDSampleCountry> = { kind: 'ready', items: fixtureCountries('kyc') },
+) => (
   <CountryPickerSheet
-    catalogue={{ kind: 'ready', items: fixtureCountries('kyc') }}
+    catalogue={catalogue}
     selected={null}
     query=""
     onQueryChange={noop}
@@ -56,5 +60,17 @@ describe('a picker sheet with the keyboard up', () => {
     const tree = await withKeyboard(sheet(), UseSmileIDSampleTestIds.COUNTRY_SHEET);
 
     expect(scrollViews(tree).map(({ node }) => node.props.keyboardShouldPersistTaps)).toEqual(['handled']);
+  });
+});
+
+describe('a picker sheet that has no results to list', () => {
+  // A short screen at the largest type can't fit the header, the search and the state, so the state scrolls rather than clip its Retry.
+  it.each([
+    ['failed', { kind: 'failed', reason: 'offline' }, UseSmileIDSampleTestIds.CATALOGUE_RETRY],
+    ['empty', { kind: 'empty' }, UseSmileIDSampleTestIds.COUNTRY_EMPTY],
+  ] as const)('scrolls its %s state', async (_, catalogue, testID) => {
+    const tree = await withKeyboard(sheet(catalogue as UseSmileIDSampleCatalogue<UseSmileIDSampleCountry>), UseSmileIDSampleTestIds.COUNTRY_SHEET);
+
+    expect(scrolls(tree, testID)).toBe(true);
   });
 });

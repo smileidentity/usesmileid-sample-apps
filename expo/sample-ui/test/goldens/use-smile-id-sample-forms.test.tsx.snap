@@ -12405,72 +12405,86 @@ exports[`countryPickerSheet dark empty 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_country_empty"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#c2c5cb",
-              },
-            ]
-          }
-        >
-          No countries for this product
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Try another product
-        </Text>
-      </View>
+        <View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "width": "100%",
+                },
+                {
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
+                },
+                undefined,
+              ]
+            }
+            testID="sample_country_empty"
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#c2c5cb",
+                  },
+                ]
+              }
+            >
+              No countries for this product
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Try another product
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -12793,131 +12807,145 @@ exports[`countryPickerSheet dark error 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_catalogue_error"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#c2c5cb",
-              },
-            ]
-          }
-        >
-          Couldn't load countries
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Check your connection, then try again
-        </Text>
-        <View
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "justifyContent": "center",
-              "minHeight": 44,
-            }
-          }
-          testID="sample_catalogue_retry"
-        >
-          <Text
+        <View>
+          <View
             style={
               [
                 {
-                  "fontFamily": "DMSans-SemiBold",
-                  "fontSize": 16,
-                  "letterSpacing": 0,
-                  "lineHeight": 24,
-                  "marginBottom": -1.5839999999999996,
-                  "marginTop": -1.5839999999999996,
+                  "alignItems": "center",
+                  "width": "100%",
                 },
                 {
-                  "color": "#4d88ff",
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
                 },
+                undefined,
               ]
             }
+            testID="sample_catalogue_error"
           >
-            Retry
-          </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#c2c5cb",
+                  },
+                ]
+              }
+            >
+              Couldn't load countries
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Check your connection, then try again
+            </Text>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                }
+              }
+              testID="sample_catalogue_retry"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "DMSans-SemiBold",
+                      "fontSize": 16,
+                      "letterSpacing": 0,
+                      "lineHeight": 24,
+                      "marginBottom": -1.5839999999999996,
+                      "marginTop": -1.5839999999999996,
+                    },
+                    {
+                      "color": "#4d88ff",
+                    },
+                  ]
+                }
+              >
+                Retry
+              </Text>
+            </View>
+          </View>
         </View>
-      </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -13236,294 +13264,307 @@ exports[`countryPickerSheet dark loading 1`] = `
         value=""
       />
     </View>
-    <View
-      accessibilityLabel="Loading countries"
-      accessible={true}
-      testID="sample_catalogue_loading"
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 58,
+          "rowGap": 4,
+        }
+      }
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
+      <View>
         <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(26, 28, 35, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
+          accessibilityLabel="Loading countries"
+          accessible={true}
+          testID="sample_catalogue_loading"
         >
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "72%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(26, 28, 35, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(26, 28, 35, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "72%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "48%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(26, 28, 35, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(26, 28, 35, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "48%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "64%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(26, 28, 35, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(26, 28, 35, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "64%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "56%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(26, 28, 35, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(26, 28, 35, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "56%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "80%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(26, 28, 35, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(26, 28, 35, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "80%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "40%",
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
             }
-          />
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(26, 28, 35, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
+              }
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "40%",
+                  }
+                }
+              />
+            </View>
+          </View>
         </View>
       </View>
-    </View>
+    </RCTScrollView>
   </View>
 </View>
 `;
@@ -13850,46 +13891,59 @@ exports[`countryPickerSheet dark noMatch 1`] = `
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
-        }
-        testID="sample_country_empty"
-      >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#c2c5cb",
-              },
-            ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
           }
-        >
-          No country matches “zz”
-        </Text>
-      </View>
+        }
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "width": "100%",
+                },
+                {
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
+                },
+                undefined,
+              ]
+            }
+            testID="sample_country_empty"
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#c2c5cb",
+                  },
+                ]
+              }
+            >
+              No country matches “zz”
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -14816,72 +14870,86 @@ exports[`countryPickerSheet light empty 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_country_empty"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#5e646e",
-              },
-            ]
-          }
-        >
-          No countries for this product
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Try another product
-        </Text>
-      </View>
+        <View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "width": "100%",
+                },
+                {
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
+                },
+                undefined,
+              ]
+            }
+            testID="sample_country_empty"
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#5e646e",
+                  },
+                ]
+              }
+            >
+              No countries for this product
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Try another product
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -15204,131 +15272,145 @@ exports[`countryPickerSheet light error 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_catalogue_error"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#5e646e",
-              },
-            ]
-          }
-        >
-          Couldn't load countries
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Check your connection, then try again
-        </Text>
-        <View
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "justifyContent": "center",
-              "minHeight": 44,
-            }
-          }
-          testID="sample_catalogue_retry"
-        >
-          <Text
+        <View>
+          <View
             style={
               [
                 {
-                  "fontFamily": "DMSans-SemiBold",
-                  "fontSize": 16,
-                  "letterSpacing": 0,
-                  "lineHeight": 24,
-                  "marginBottom": -1.5839999999999996,
-                  "marginTop": -1.5839999999999996,
+                  "alignItems": "center",
+                  "width": "100%",
                 },
                 {
-                  "color": "#151f72",
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
                 },
+                undefined,
               ]
             }
+            testID="sample_catalogue_error"
           >
-            Retry
-          </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#5e646e",
+                  },
+                ]
+              }
+            >
+              Couldn't load countries
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Check your connection, then try again
+            </Text>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                }
+              }
+              testID="sample_catalogue_retry"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "DMSans-SemiBold",
+                      "fontSize": 16,
+                      "letterSpacing": 0,
+                      "lineHeight": 24,
+                      "marginBottom": -1.5839999999999996,
+                      "marginTop": -1.5839999999999996,
+                    },
+                    {
+                      "color": "#151f72",
+                    },
+                  ]
+                }
+              >
+                Retry
+              </Text>
+            </View>
+          </View>
         </View>
-      </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -15647,294 +15729,307 @@ exports[`countryPickerSheet light loading 1`] = `
         value=""
       />
     </View>
-    <View
-      accessibilityLabel="Loading countries"
-      accessible={true}
-      testID="sample_catalogue_loading"
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 58,
+          "rowGap": 4,
+        }
+      }
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
+      <View>
         <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(249, 250, 251, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
+          accessibilityLabel="Loading countries"
+          accessible={true}
+          testID="sample_catalogue_loading"
         >
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "72%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(249, 250, 251, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(249, 250, 251, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "72%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "48%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(249, 250, 251, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(249, 250, 251, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "48%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "64%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(249, 250, 251, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(249, 250, 251, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "64%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "56%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(249, 250, 251, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(249, 250, 251, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "56%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "80%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(249, 250, 251, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          collapsable={false}
-          style={
-            {
-              "backgroundColor": "rgba(249, 250, 251, 1)",
-              "borderRadius": 9.5,
-              "height": 19,
-              "width": 19,
-            }
-          }
-        />
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "80%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "40%",
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
             }
-          />
+          >
+            <View
+              collapsable={false}
+              style={
+                {
+                  "backgroundColor": "rgba(249, 250, 251, 1)",
+                  "borderRadius": 9.5,
+                  "height": 19,
+                  "width": 19,
+                }
+              }
+            />
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "40%",
+                  }
+                }
+              />
+            </View>
+          </View>
         </View>
       </View>
-    </View>
+    </RCTScrollView>
   </View>
 </View>
 `;
@@ -16261,46 +16356,59 @@ exports[`countryPickerSheet light noMatch 1`] = `
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
-        }
-        testID="sample_country_empty"
-      >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#5e646e",
-              },
-            ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
           }
-        >
-          No country matches “zz”
-        </Text>
-      </View>
+        }
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
+      >
+        <View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "width": "100%",
+                },
+                {
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
+                },
+                undefined,
+              ]
+            }
+            testID="sample_country_empty"
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#5e646e",
+                  },
+                ]
+              }
+            >
+              No country matches “zz”
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -17821,72 +17929,86 @@ exports[`documentPickerSheet dark empty 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_document_empty"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#c2c5cb",
-              },
-            ]
-          }
-        >
-          No documents for South Africa
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Choose another country
-        </Text>
-      </View>
+        <View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "width": "100%",
+                },
+                {
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
+                },
+                undefined,
+              ]
+            }
+            testID="sample_document_empty"
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#c2c5cb",
+                  },
+                ]
+              }
+            >
+              No documents for South Africa
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Choose another country
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -18771,131 +18893,145 @@ exports[`documentPickerSheet dark error 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_catalogue_error"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#c2c5cb",
-              },
-            ]
-          }
-        >
-          Couldn't load documents
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Check your connection, then try again
-        </Text>
-        <View
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "justifyContent": "center",
-              "minHeight": 44,
-            }
-          }
-          testID="sample_catalogue_retry"
-        >
-          <Text
+        <View>
+          <View
             style={
               [
                 {
-                  "fontFamily": "DMSans-SemiBold",
-                  "fontSize": 16,
-                  "letterSpacing": 0,
-                  "lineHeight": 24,
-                  "marginBottom": -1.5839999999999996,
-                  "marginTop": -1.5839999999999996,
+                  "alignItems": "center",
+                  "width": "100%",
                 },
                 {
-                  "color": "#4d88ff",
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
                 },
+                undefined,
               ]
             }
+            testID="sample_catalogue_error"
           >
-            Retry
-          </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#c2c5cb",
+                  },
+                ]
+              }
+            >
+              Couldn't load documents
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Check your connection, then try again
+            </Text>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                }
+              }
+              testID="sample_catalogue_retry"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "DMSans-SemiBold",
+                      "fontSize": 16,
+                      "letterSpacing": 0,
+                      "lineHeight": 24,
+                      "marginBottom": -1.5839999999999996,
+                      "marginTop": -1.5839999999999996,
+                    },
+                    {
+                      "color": "#4d88ff",
+                    },
+                  ]
+                }
+              >
+                Retry
+              </Text>
+            </View>
+          </View>
         </View>
-      </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -19214,228 +19350,241 @@ exports[`documentPickerSheet dark loading 1`] = `
         value=""
       />
     </View>
-    <View
-      accessibilityLabel="Loading documents"
-      accessible={true}
-      testID="sample_catalogue_loading"
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 58,
+          "rowGap": 4,
+        }
+      }
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
+      <View>
         <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
+          accessibilityLabel="Loading documents"
+          accessible={true}
+          testID="sample_catalogue_loading"
         >
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "72%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "72%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "48%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "48%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "64%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "64%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "56%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "56%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "80%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "80%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "40%",
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
             }
-          />
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "40%",
+                  }
+                }
+              />
+            </View>
+          </View>
         </View>
       </View>
-    </View>
+    </RCTScrollView>
   </View>
 </View>
 `;
@@ -20955,72 +21104,86 @@ exports[`documentPickerSheet light empty 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_document_empty"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#5e646e",
-              },
-            ]
-          }
-        >
-          No documents for South Africa
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Choose another country
-        </Text>
-      </View>
+        <View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "width": "100%",
+                },
+                {
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
+                },
+                undefined,
+              ]
+            }
+            testID="sample_document_empty"
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#5e646e",
+                  },
+                ]
+              }
+            >
+              No documents for South Africa
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Choose another country
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -21905,131 +22068,145 @@ exports[`documentPickerSheet light error 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_catalogue_error"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#5e646e",
-              },
-            ]
-          }
-        >
-          Couldn't load documents
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Check your connection, then try again
-        </Text>
-        <View
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "justifyContent": "center",
-              "minHeight": 44,
-            }
-          }
-          testID="sample_catalogue_retry"
-        >
-          <Text
+        <View>
+          <View
             style={
               [
                 {
-                  "fontFamily": "DMSans-SemiBold",
-                  "fontSize": 16,
-                  "letterSpacing": 0,
-                  "lineHeight": 24,
-                  "marginBottom": -1.5839999999999996,
-                  "marginTop": -1.5839999999999996,
+                  "alignItems": "center",
+                  "width": "100%",
                 },
                 {
-                  "color": "#151f72",
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
                 },
+                undefined,
               ]
             }
+            testID="sample_catalogue_error"
           >
-            Retry
-          </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#5e646e",
+                  },
+                ]
+              }
+            >
+              Couldn't load documents
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Check your connection, then try again
+            </Text>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                }
+              }
+              testID="sample_catalogue_retry"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "DMSans-SemiBold",
+                      "fontSize": 16,
+                      "letterSpacing": 0,
+                      "lineHeight": 24,
+                      "marginBottom": -1.5839999999999996,
+                      "marginTop": -1.5839999999999996,
+                    },
+                    {
+                      "color": "#151f72",
+                    },
+                  ]
+                }
+              >
+                Retry
+              </Text>
+            </View>
+          </View>
         </View>
-      </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -22348,228 +22525,241 @@ exports[`documentPickerSheet light loading 1`] = `
         value=""
       />
     </View>
-    <View
-      accessibilityLabel="Loading documents"
-      accessible={true}
-      testID="sample_catalogue_loading"
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 58,
+          "rowGap": 4,
+        }
+      }
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
+      <View>
         <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
+          accessibilityLabel="Loading documents"
+          accessible={true}
+          testID="sample_catalogue_loading"
         >
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "72%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "72%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "48%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "48%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "64%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "64%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "56%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "56%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "80%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "80%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "40%",
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
             }
-          />
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "40%",
+                  }
+                }
+              />
+            </View>
+          </View>
         </View>
       </View>
-    </View>
+    </RCTScrollView>
   </View>
 </View>
 `;
@@ -26250,72 +26440,86 @@ exports[`idTypePickerSheet dark empty 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_idtype_empty"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#c2c5cb",
-              },
-            ]
-          }
-        >
-          No ID types for Rwanda
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Choose another country
-        </Text>
-      </View>
+        <View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "width": "100%",
+                },
+                {
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
+                },
+                undefined,
+              ]
+            }
+            testID="sample_idtype_empty"
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#c2c5cb",
+                  },
+                ]
+              }
+            >
+              No ID types for Rwanda
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Choose another country
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -26638,131 +26842,145 @@ exports[`idTypePickerSheet dark error 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_catalogue_error"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#c2c5cb",
-              },
-            ]
-          }
-        >
-          Couldn't load ID types
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Check your connection, then try again
-        </Text>
-        <View
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "justifyContent": "center",
-              "minHeight": 44,
-            }
-          }
-          testID="sample_catalogue_retry"
-        >
-          <Text
+        <View>
+          <View
             style={
               [
                 {
-                  "fontFamily": "DMSans-SemiBold",
-                  "fontSize": 16,
-                  "letterSpacing": 0,
-                  "lineHeight": 24,
-                  "marginBottom": -1.5839999999999996,
-                  "marginTop": -1.5839999999999996,
+                  "alignItems": "center",
+                  "width": "100%",
                 },
                 {
-                  "color": "#4d88ff",
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
                 },
+                undefined,
               ]
             }
+            testID="sample_catalogue_error"
           >
-            Retry
-          </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#c2c5cb",
+                  },
+                ]
+              }
+            >
+              Couldn't load ID types
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Check your connection, then try again
+            </Text>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                }
+              }
+              testID="sample_catalogue_retry"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "DMSans-SemiBold",
+                      "fontSize": 16,
+                      "letterSpacing": 0,
+                      "lineHeight": 24,
+                      "marginBottom": -1.5839999999999996,
+                      "marginTop": -1.5839999999999996,
+                    },
+                    {
+                      "color": "#4d88ff",
+                    },
+                  ]
+                }
+              >
+                Retry
+              </Text>
+            </View>
+          </View>
         </View>
-      </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -27081,228 +27299,241 @@ exports[`idTypePickerSheet dark loading 1`] = `
         value=""
       />
     </View>
-    <View
-      accessibilityLabel="Loading ID types"
-      accessible={true}
-      testID="sample_catalogue_loading"
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 58,
+          "rowGap": 4,
+        }
+      }
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
+      <View>
         <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
+          accessibilityLabel="Loading ID types"
+          accessible={true}
+          testID="sample_catalogue_loading"
         >
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "72%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "72%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "48%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "48%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "64%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "64%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "56%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "56%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "80%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "80%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(26, 28, 35, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "40%",
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
             }
-          />
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(26, 28, 35, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "40%",
+                  }
+                }
+              />
+            </View>
+          </View>
         </View>
       </View>
-    </View>
+    </RCTScrollView>
   </View>
 </View>
 `;
@@ -28112,72 +28343,86 @@ exports[`idTypePickerSheet light empty 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_idtype_empty"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#5e646e",
-              },
-            ]
-          }
-        >
-          No ID types for Rwanda
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Choose another country
-        </Text>
-      </View>
+        <View>
+          <View
+            style={
+              [
+                {
+                  "alignItems": "center",
+                  "width": "100%",
+                },
+                {
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
+                },
+                undefined,
+              ]
+            }
+            testID="sample_idtype_empty"
+          >
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#5e646e",
+                  },
+                ]
+              }
+            >
+              No ID types for Rwanda
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Choose another country
+            </Text>
+          </View>
+        </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -28500,131 +28745,145 @@ exports[`idTypePickerSheet light error 1`] = `
       collapsable={false}
       style={
         {
+          "flexShrink": 1,
           "opacity": 1,
         }
       }
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "width": "100%",
-            },
-            {
-              "paddingHorizontal": 16,
-              "paddingVertical": 32,
-              "rowGap": 4,
-            },
-            undefined,
-          ]
+      <RCTScrollView
+        contentContainerStyle={
+          {
+            "paddingBottom": 58,
+            "rowGap": 4,
+          }
         }
-        testID="sample_catalogue_error"
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
       >
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-SemiBold",
-                "fontSize": 16,
-                "letterSpacing": 0,
-                "lineHeight": 24,
-                "marginBottom": -1.5839999999999996,
-                "marginTop": -1.5839999999999996,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#5e646e",
-              },
-            ]
-          }
-        >
-          Couldn't load ID types
-        </Text>
-        <Text
-          style={
-            [
-              {
-                "fontFamily": "DMSans-Medium",
-                "fontSize": 12,
-                "letterSpacing": 0,
-                "lineHeight": 16,
-                "marginBottom": -0.18799999999999972,
-                "marginTop": -0.18799999999999972,
-              },
-              {
-                "textAlign": "center",
-              },
-              {
-                "color": "#848282",
-              },
-            ]
-          }
-        >
-          Check your connection, then try again
-        </Text>
-        <View
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": undefined,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "justifyContent": "center",
-              "minHeight": 44,
-            }
-          }
-          testID="sample_catalogue_retry"
-        >
-          <Text
+        <View>
+          <View
             style={
               [
                 {
-                  "fontFamily": "DMSans-SemiBold",
-                  "fontSize": 16,
-                  "letterSpacing": 0,
-                  "lineHeight": 24,
-                  "marginBottom": -1.5839999999999996,
-                  "marginTop": -1.5839999999999996,
+                  "alignItems": "center",
+                  "width": "100%",
                 },
                 {
-                  "color": "#151f72",
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 32,
+                  "rowGap": 4,
                 },
+                undefined,
               ]
             }
+            testID="sample_catalogue_error"
           >
-            Retry
-          </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-SemiBold",
+                    "fontSize": 16,
+                    "letterSpacing": 0,
+                    "lineHeight": 24,
+                    "marginBottom": -1.5839999999999996,
+                    "marginTop": -1.5839999999999996,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#5e646e",
+                  },
+                ]
+              }
+            >
+              Couldn't load ID types
+            </Text>
+            <Text
+              style={
+                [
+                  {
+                    "fontFamily": "DMSans-Medium",
+                    "fontSize": 12,
+                    "letterSpacing": 0,
+                    "lineHeight": 16,
+                    "marginBottom": -0.18799999999999972,
+                    "marginTop": -0.18799999999999972,
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  {
+                    "color": "#848282",
+                  },
+                ]
+              }
+            >
+              Check your connection, then try again
+            </Text>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "justifyContent": "center",
+                  "minHeight": 44,
+                }
+              }
+              testID="sample_catalogue_retry"
+            >
+              <Text
+                style={
+                  [
+                    {
+                      "fontFamily": "DMSans-SemiBold",
+                      "fontSize": 16,
+                      "letterSpacing": 0,
+                      "lineHeight": 24,
+                      "marginBottom": -1.5839999999999996,
+                      "marginTop": -1.5839999999999996,
+                    },
+                    {
+                      "color": "#151f72",
+                    },
+                  ]
+                }
+              >
+                Retry
+              </Text>
+            </View>
+          </View>
         </View>
-      </View>
+      </RCTScrollView>
     </View>
   </View>
 </View>
@@ -28943,228 +29202,241 @@ exports[`idTypePickerSheet light loading 1`] = `
         value=""
       />
     </View>
-    <View
-      accessibilityLabel="Loading ID types"
-      accessible={true}
-      testID="sample_catalogue_loading"
+    <RCTScrollView
+      contentContainerStyle={
+        {
+          "paddingBottom": 58,
+          "rowGap": 4,
+        }
+      }
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
     >
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
+      <View>
         <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
+          accessibilityLabel="Loading ID types"
+          accessible={true}
+          testID="sample_catalogue_loading"
         >
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "72%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "72%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "48%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "48%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "64%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "64%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "56%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "56%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "80%",
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
+            }
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
               }
-            }
-          />
-        </View>
-      </View>
-      <View
-        style={
-          [
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "width": "100%",
-            },
-            {
-              "columnGap": 12,
-              "minHeight": 44,
-              "paddingHorizontal": 12,
-            },
-          ]
-        }
-      >
-        <View
-          style={
-            {
-              "flex": 1,
-            }
-          }
-        >
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "80%",
+                  }
+                }
+              />
+            </View>
+          </View>
           <View
-            collapsable={false}
             style={
-              {
-                "backgroundColor": "rgba(249, 250, 251, 1)",
-                "borderRadius": 12,
-                "height": 12,
-                "width": "40%",
-              }
+              [
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "width": "100%",
+                },
+                {
+                  "columnGap": 12,
+                  "minHeight": 44,
+                  "paddingHorizontal": 12,
+                },
+              ]
             }
-          />
+          >
+            <View
+              style={
+                {
+                  "flex": 1,
+                }
+              }
+            >
+              <View
+                collapsable={false}
+                style={
+                  {
+                    "backgroundColor": "rgba(249, 250, 251, 1)",
+                    "borderRadius": 12,
+                    "height": 12,
+                    "width": "40%",
+                  }
+                }
+              />
+            </View>
+          </View>
         </View>
       </View>
-    </View>
+    </RCTScrollView>
   </View>
 </View>
 `;
