@@ -95,8 +95,8 @@ fun UseSmileIDSampleShell() {
     AutostartFlowOnce(model)
 
     val top = state.entries.lastOrNull()?.let(engine::stepOf)
-    // The fullscreen flow handles its own insets and frame (R3).
-    val fullscreenFlow = top?.kind == UseSmileIDSampleStep.SdkFlowFullScreen
+    // The fullscreen flow handles its own insets and frame (R3), until it has finished leaving.
+    val fullscreenFlow = top?.kind == UseSmileIDSampleStep.SdkFlowFullScreen || chrome.fullScreenStepsDrawn > 0
 
     UseSmileIDSampleHostScaffold(
         fullscreenFlow = fullscreenFlow,

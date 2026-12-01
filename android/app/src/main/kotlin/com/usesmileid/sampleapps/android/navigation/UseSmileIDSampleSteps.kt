@@ -17,7 +17,10 @@ import com.usesmileid.sampleapps.android.flow.SdkFlowScreen
 internal val UseSmileIDSampleSteps: NjiaSteps<UseSmileIDSampleStep, UseSmileIDSampleFact> = njiaSteps {
     // Inside the tab's root rather than over the display, so a sheet over the root covers the bar too.
     decorate { content ->
-        UseSmileIDSampleStepInsets(fullScreen = step.kind == UseSmileIDSampleStep.SdkFlowFullScreen || step.presentation == NjiaPresentation.Sheet) {
+        UseSmileIDSampleStepInsets(
+            fullScreen = step.kind == UseSmileIDSampleStep.SdkFlowFullScreen,
+            sheet = step.presentation == NjiaPresentation.Sheet,
+        ) {
             val tab = UseSmileIDSampleNavItem.entries.firstOrNull { it.step == step.kind }
             if (tab == null) {
                 content()

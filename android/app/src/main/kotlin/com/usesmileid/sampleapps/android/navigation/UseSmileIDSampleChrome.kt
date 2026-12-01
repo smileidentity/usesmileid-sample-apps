@@ -3,6 +3,7 @@ package com.usesmileid.sampleapps.android.navigation
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.Dp
@@ -18,6 +19,9 @@ class UseSmileIDSampleChromeState {
 
     /** Measured, not assumed: the bar floats over the content, so a screen must clear it itself. */
     var navBarHeight: Dp by mutableStateOf(0.dp)
+
+    /** Full-screen steps still drawn, a leaving one included, so the app's frame stays aside until the last has gone. */
+    var fullScreenStepsDrawn: Int by mutableIntStateOf(0)
 }
 
 val LocalUseSmileIDSampleChrome = compositionLocalOf { UseSmileIDSampleChromeState() }
