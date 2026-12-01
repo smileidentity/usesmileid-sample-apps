@@ -1,5 +1,6 @@
 package com.usesmileid.sampleapps.ui.screens
 
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -62,6 +63,7 @@ fun AuthUserIdScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
 ) {
+    val focusManager = LocalFocusManager.current
     val chosen = userId.trim()
     // The app's locale: the JVM default does not follow the override.
     val locale = LocalConfiguration.current.locales[0]
@@ -123,7 +125,10 @@ fun AuthUserIdScreen(
         }
         UseSmileIDSampleButton(
             text = UseSmileIDSampleStrings.commonContinue,
-            onClick = onContinue,
+            onClick = {
+                focusManager.clearFocus()
+                onContinue()
+            },
             enabled = chosen.isNotEmpty(),
             testId = UseSmileIDSampleTestIds.AUTH_USER_ID_CONTINUE,
             modifier = Modifier

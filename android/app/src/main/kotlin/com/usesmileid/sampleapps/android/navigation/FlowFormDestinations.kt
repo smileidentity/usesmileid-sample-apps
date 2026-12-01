@@ -64,6 +64,7 @@ internal fun ConsentDetailsFormScreen(scope: UseSmileIDSampleStepScope) {
         requirement = requirement,
         organisation = app.forms.organisation,
         onOrganisationChange = app.forms::organisation,
+        onTop = scope.isTop,
     )
 }
 

@@ -1,5 +1,6 @@
 package com.usesmileid.sampleapps.ui.screens
 
+import androidx.compose.ui.platform.LocalFocusManager
 import com.usesmileid.sampleapps.ui.rememberUseSmileIDSampleCaptureAsWording
 import com.usesmileid.sampleapps.ui.text
 import com.usesmileid.sampleapps.ui.UseSmileIDSampleStrings
@@ -55,6 +56,7 @@ fun KycIdFormScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
 ) {
+    val focusManager = LocalFocusManager.current
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -96,7 +98,10 @@ fun KycIdFormScreen(
         }
         UseSmileIDSampleButton(
             text = UseSmileIDSampleStrings.commonContinue,
-            onClick = onContinue,
+            onClick = {
+                focusManager.clearFocus()
+                onContinue()
+            },
             enabled = details.isComplete(family),
             modifier = Modifier
                 .fillMaxWidth()

@@ -52,7 +52,7 @@ internal fun UseSmileIDSampleLargeScreenFrame(framed: Boolean, modifier: Modifie
             BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 val frame = if (large) largeScreenFrameSize(window, DpSize(maxWidth, maxHeight)) else null
                 Box(if (frame == null) Modifier.fillMaxSize() else Modifier.size(frame).clipToBounds()) {
-                    CompositionLocalProvider(LocalUseSmileIDSampleLargeScreenFramed provides (frame != null), content = content)
+                    CompositionLocalProvider(LocalUseSmileIDSampleLargeScreenFramed provides (frame != null || LocalUseSmileIDSampleLargeScreenFramed.current), content = content)
                 }
             }
         }

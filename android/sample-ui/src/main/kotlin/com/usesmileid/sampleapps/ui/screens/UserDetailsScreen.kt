@@ -43,6 +43,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.platform.LocalAutofillManager
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 /** The Consent Details Form, shown for every product. Sample-owned and ahead of the flow, which is why it needs no SDK change. */
 @Composable
@@ -64,8 +70,16 @@ fun UserDetailsScreen(
     requirement: UseSmileIDSampleUserDetailsRequirement = UseSmileIDSampleUserDetailsRequirement(),
     organisation: String = "",
     onOrganisationChange: (String) -> Unit = {},
+    /** Whether the form is the step on top; off the top it keeps showing the profile it had. */
+    onTop: Boolean = true,
 ) {
     val autofill = LocalAutofillManager.current
+    val focusManager = LocalFocusManager.current
+    // Continue saves the details to the profile while this screen is still leaving, so off the top it keeps what it showed.
+    var held by remember { mutableStateOf(UseSmileIDSampleHeldProfile(profile, profileColor)) }
+    if (onTop) SideEffect { held = UseSmileIDSampleHeldProfile(profile, profileColor) }
+    val shown = if (onTop) UseSmileIDSampleHeldProfile(profile, profileColor) else held
+    val shownProfile = shown.profile
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -81,10 +95,10 @@ fun UserDetailsScreen(
         ) {
             item {
                 UseSmileIDSampleProfileRow(
-                    organisation = profile?.title ?: UseSmileIDSampleStrings.profilesNoProfile,
-                    supportingText = if (profile == null) UseSmileIDSampleStrings.userDetailsNoProfile else UseSmileIDSampleStrings.userDetailsSwitchProfile,
-                    initials = profile?.initials.orEmpty(),
-                    avatarColor = profileColor,
+                    organisation = shownProfile?.title ?: UseSmileIDSampleStrings.profilesNoProfile,
+                    supportingText = if (shownProfile == null) UseSmileIDSampleStrings.userDetailsNoProfile else UseSmileIDSampleStrings.userDetailsSwitchProfile,
+                    initials = shownProfile?.initials.orEmpty(),
+                    avatarColor = shown.color,
                     selected = false,
                     onClick = onProfileClick,
                     modifier = Modifier.padding(horizontal = SmileDimens.spacingMd),
@@ -97,7 +111,7 @@ fun UserDetailsScreen(
                     modifier = Modifier.padding(horizontal = SmileDimens.spacingMd),
                     label = UseSmileIDSampleStrings.userDetailsSection,
                 ) {
-                    if (profile == null) {
+                    if (shownProfile == null) {
                         UseSmileIDSampleKeyValueEditRow(
                             label = UseSmileIDSampleStrings.userDetailsProfileName,
                             value = organisation,
@@ -136,7 +150,7 @@ fun UserDetailsScreen(
                         .padding(horizontal = SmileDimens.spacingMd),
                 )
             }
-            if (details.satisfies(requirement) && (profile == null || details != profile.defaults)) {
+            if (details.satisfies(requirement) && (shownProfile == null || details != shownProfile.defaults)) {
                 item {
                     Surface(
                         modifier = Modifier
@@ -158,7 +172,7 @@ fun UserDetailsScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = profile?.let { UseSmileIDSampleStrings.userDetailsSaveTo(it.title) } ?: UseSmileIDSampleStrings.userDetailsSaveNew,
+                                text = shownProfile?.let { UseSmileIDSampleStrings.userDetailsSaveTo(it.title) } ?: UseSmileIDSampleStrings.userDetailsSaveNew,
                                 style = UseSmileIDSampleTheme.type.textStyleSubtitle.copy(fontSize = REMEMBER_TEXT_SIZE),
                                 color = UseSmileIDSampleTheme.colors.textBody,
                                 modifier = Modifier.weight(1f),
@@ -178,6 +192,7 @@ fun UserDetailsScreen(
             text = UseSmileIDSampleStrings.commonContinue,
             onClick = {
                 autofill?.cancel()
+                focusManager.clearFocus()
                 onContinue()
             },
             enabled = details.satisfies(requirement),
@@ -186,6 +201,9 @@ fun UserDetailsScreen(
         )
     }
 }
+
+/** The profile and avatar colour the form last showed on top. */
+private data class UseSmileIDSampleHeldProfile(val profile: UseSmileIDSampleProfile?, val color: Color)
 
 private val REMEMBER_TEXT_SIZE = 13.5.sp
 
