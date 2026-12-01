@@ -2,6 +2,11 @@ import { render } from "@testing-library/react-native";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { Dimensions, StyleSheet, View } from "react-native";
+import {
+  SafeAreaFrameContext,
+  useSafeAreaFrame,
+  type Rect,
+} from "react-native-safe-area-context";
 
 import {
   smileIDSampleFrameOn,
@@ -98,6 +103,26 @@ describe("UseSmileIDSampleLargeScreenFrame", () => {
       flex: 1,
       alignSelf: "stretch",
     });
+  });
+
+  it("a screen in the frame reads the frame as its safe-area frame", async () => {
+    Dimensions.set({
+      window: { width: 800, height: 1280, scale: 1, fontScale: 1 },
+      screen: { width: 800, height: 1280, scale: 1, fontScale: 1 },
+    });
+    let seen: Rect | null = null;
+    const Screen = () => {
+      seen = useSafeAreaFrame();
+      return null;
+    };
+    await render(
+      <SafeAreaFrameContext.Provider value={{ x: 0, y: 0, width: 800, height: 1280 }}>
+        <UseSmileIDSampleLargeScreenFrame framed>
+          <Screen />
+        </UseSmileIDSampleLargeScreenFrame>
+      </SafeAreaFrameContext.Provider>,
+    );
+    expect(seen).toEqual({ x: 0, y: 0, ...frame });
   });
 
   it("a phone fills its window", async () => {

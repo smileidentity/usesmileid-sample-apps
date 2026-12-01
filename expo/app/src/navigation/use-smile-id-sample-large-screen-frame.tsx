@@ -2,6 +2,7 @@ import { useSmileIDSampleTheme } from "@smileid/sample-ui";
 import { useContext, type ReactNode } from "react";
 import { Platform, View, useWindowDimensions } from "react-native";
 import {
+  SafeAreaFrameContext,
   SafeAreaInsetsContext,
   type EdgeInsets,
 } from "react-native-safe-area-context";
@@ -57,6 +58,7 @@ export function UseSmileIDSampleLargeScreenFrame({
   const theme = useSmileIDSampleTheme();
   const window = useWindowDimensions();
   const hostInsets = useContext(SafeAreaInsetsContext);
+  const hostFrame = useContext(SafeAreaFrameContext);
   const insets = hostInsets ?? noInsets;
   const frame = framed
     ? smileIDSampleLargeScreenFrameSize(
@@ -95,10 +97,12 @@ export function UseSmileIDSampleLargeScreenFrame({
               }
         }
       >
-        {/* The frame keeps the safe area outside it, so the screens inside pad for none. */}
-        <SafeAreaInsetsContext.Provider value={large ? noInsets : hostInsets}>
-          {children}
-        </SafeAreaInsetsContext.Provider>
+        {/* The frame keeps the safe area outside it, so the screens inside pad for none and size to the frame. */}
+        <SafeAreaFrameContext.Provider value={large ? { x: 0, y: 0, ...frame } : hostFrame}>
+          <SafeAreaInsetsContext.Provider value={large ? noInsets : hostInsets}>
+            {children}
+          </SafeAreaInsetsContext.Provider>
+        </SafeAreaFrameContext.Provider>
       </View>
     </View>
   );
