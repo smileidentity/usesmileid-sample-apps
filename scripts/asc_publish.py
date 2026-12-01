@@ -301,6 +301,14 @@ def revoke_new_dev_certs(asc: ASC, args):
 
 # ---- apply ---------------------------------------------------------------------------------------------
 
+def set_age_rating(asc: ASC, app_info_id: str) -> None:
+    """Write AGE_RATING to the app's age rating declaration, failing the run if Apple refuses it."""
+    rating = asc.get(f"appInfos/{app_info_id}/ageRatingDeclaration")["data"]
+    body = {"data": {"type": "ageRatingDeclarations", "id": rating["id"], "attributes": AGE_RATING}}
+    if asc.write("PATCH", f"ageRatingDeclarations/{rating['id']}", body, "age rating: all NONE") is None:
+        sys.exit("App Store Connect refused the age rating, so the submission would be blocked")
+
+
 def apply(asc: ASC, args):
     a = app(asc)
     app_id = a["id"]
@@ -357,8 +365,7 @@ def apply(asc: ASC, args):
     else:
         asc.write("POST", "appInfoLocalizations", {"data": {"type": "appInfoLocalizations", "attributes": {"locale": LOCALE, **iattrs},
                   "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}}}}, "subtitle + privacy policy url")
-    rating = asc.get(f"appInfos/{info['id']}/ageRatingDeclaration")["data"]
-    asc.write("PATCH", f"ageRatingDeclarations/{rating['id']}", {"data": {"type": "ageRatingDeclarations", "id": rating["id"], "attributes": AGE_RATING}}, "age rating: all NONE")
+    set_age_rating(asc, info["id"])
 
     print("price")
     points = asc.get(f"apps/{app_id}/appPricePoints", **{"filter[territory]": BASE_TERRITORY, "fields[appPricePoints]": "customerPrice", "limit": "200"})["data"]
