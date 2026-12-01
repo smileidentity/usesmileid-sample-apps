@@ -48,7 +48,7 @@ export const UseSmileIDSampleBottomSheet = ({ onDismiss, title, fullHeight = fal
         testID={testID}
         style={[
           styles.sheet,
-          { backgroundColor: theme.colors.surface, height: frame.height - top, paddingHorizontal: SHEET_PADDING_X },
+          { backgroundColor: theme.colors.surface, height: Math.max(frame.height - top, 0), paddingHorizontal: SHEET_PADDING_X },
         ]}
       >
         {title !== undefined ? (
