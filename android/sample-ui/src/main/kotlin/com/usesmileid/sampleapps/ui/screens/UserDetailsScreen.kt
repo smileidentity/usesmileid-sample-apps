@@ -44,7 +44,11 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 /** The Consent Details Form, shown for every product. Sample-owned and ahead of the flow, which is why it needs no SDK change. */
 @Composable
@@ -72,9 +76,10 @@ fun UserDetailsScreen(
     val autofill = LocalAutofillManager.current
     val focusManager = LocalFocusManager.current
     // Continue saves the details to the profile while this screen is still leaving, so off the top it keeps what it showed.
-    val held = remember { UseSmileIDSampleHeldProfile(profile, profileColor) }
-    if (onTop) held.hold(profile, profileColor)
-    val shownProfile = held.profile
+    var held by remember { mutableStateOf(UseSmileIDSampleHeldProfile(profile, profileColor)) }
+    if (onTop) SideEffect { held = UseSmileIDSampleHeldProfile(profile, profileColor) }
+    val shown = if (onTop) UseSmileIDSampleHeldProfile(profile, profileColor) else held
+    val shownProfile = shown.profile
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -93,7 +98,7 @@ fun UserDetailsScreen(
                     organisation = shownProfile?.title ?: UseSmileIDSampleStrings.profilesNoProfile,
                     supportingText = if (shownProfile == null) UseSmileIDSampleStrings.userDetailsNoProfile else UseSmileIDSampleStrings.userDetailsSwitchProfile,
                     initials = shownProfile?.initials.orEmpty(),
-                    avatarColor = held.color,
+                    avatarColor = shown.color,
                     selected = false,
                     onClick = onProfileClick,
                     modifier = Modifier.padding(horizontal = SmileDimens.spacingMd),
@@ -198,12 +203,7 @@ fun UserDetailsScreen(
 }
 
 /** The profile and avatar colour the form last showed on top. */
-private class UseSmileIDSampleHeldProfile(var profile: UseSmileIDSampleProfile?, var color: Color) {
-    fun hold(profile: UseSmileIDSampleProfile?, color: Color) {
-        this.profile = profile
-        this.color = color
-    }
-}
+private data class UseSmileIDSampleHeldProfile(val profile: UseSmileIDSampleProfile?, val color: Color)
 
 private val REMEMBER_TEXT_SIZE = 13.5.sp
 

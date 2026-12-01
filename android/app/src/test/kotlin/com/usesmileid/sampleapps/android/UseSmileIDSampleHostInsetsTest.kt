@@ -68,10 +68,12 @@ class UseSmileIDSampleHostInsetsTest {
     fun `the full-screen run takes the whole window`() {
         var run = Rect.Zero
         show {
-            UseSmileIDSampleHostBars { host ->
-                Box(host.fillMaxSize()) {
-                    UseSmileIDSampleStepInsets(fullScreen = true) {
-                        Box(Modifier.fillMaxSize().onGloballyPositioned { run = it.boundsInRoot() })
+            CompositionLocalProvider(LocalUseSmileIDSampleChrome provides UseSmileIDSampleChromeState()) {
+                UseSmileIDSampleHostBars { host ->
+                    Box(host.fillMaxSize()) {
+                        UseSmileIDSampleStepInsets(fullScreen = true) {
+                            Box(Modifier.fillMaxSize().onGloballyPositioned { run = it.boundsInRoot() })
+                        }
                     }
                 }
             }
