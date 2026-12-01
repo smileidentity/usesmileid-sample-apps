@@ -185,5 +185,11 @@ class CertificateTests(unittest.TestCase):
             self.revoke(Certificates([("new", "Created via API")], refuse=True), [])
 
 
+class AgeRatingTests(unittest.TestCase):
+    def test_answers_the_location_sharing_and_dating_questions(self):
+        self.assertIs(asc_module.AGE_RATING.get("sharedLocation"), False)
+        self.assertIs(asc_module.AGE_RATING.get("datingAndRelationships"), False)
+
+
 if __name__ == "__main__":
     unittest.main()

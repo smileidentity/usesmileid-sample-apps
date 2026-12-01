@@ -77,6 +77,8 @@ AGE_RATING = {
     "gambling": False,
     "lootBox": False,
     "unrestrictedWebAccess": False,
+    "sharedLocation": False,
+    "datingAndRelationships": False,
 }
 
 
