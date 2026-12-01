@@ -2,10 +2,9 @@ package com.usesmileid.sampleapps.ui.components
 
 import android.provider.Settings
 import androidx.compose.runtime.Recomposer
-import androidx.compose.ui.graphics.toPixelMap
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import com.usesmileid.sampleapps.ui.drawnPixels
 import com.usesmileid.sampleapps.ui.golden.ROBOLECTRIC_SDK
 import com.usesmileid.sampleapps.ui.theme.UseSmileIDSampleTheme
 import org.junit.Assert.assertEquals
@@ -48,7 +47,7 @@ class UseSmileIDSampleSkeletonTest {
 
     private fun recompositions(): Long = Recomposer.runningRecomposers.value.sumOf { it.changeCount }
 
-    private fun barPixel() = compose.onNodeWithTag(SKELETON).captureToImage().toPixelMap().let { it[it.width / 4, it.height / 12] }
+    private fun barPixel() = compose.onNodeWithTag(SKELETON).drawnPixels().let { it[it.width / 4, it.height / 12] }
 
     private companion object {
         const val SKELETON = "skeleton"

@@ -14,21 +14,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
 import com.smileid.designsystem.smileProductHues
+import com.usesmileid.sampleapps.ui.drawnPixels
 import com.usesmileid.sampleapps.ui.golden.ROBOLECTRIC_SDK
 import com.usesmileid.sampleapps.ui.model.UseSmileIDSampleProduct
 import com.usesmileid.sampleapps.ui.theme.UseSmileIDSampleTheme
-import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -249,17 +248,17 @@ class UseSmileIDSampleFeedbackTest {
     }
 
     private fun ComposeUiTest.centre(tag: String): Int {
-        val map = onNodeWithTag(tag).captureToImage().toPixelMap()
+        val map = onNodeWithTag(tag).drawnPixels()
         return map[map.width / 2, map.height / 2].toArgb()
     }
 
     private fun colours(node: SemanticsNodeInteraction): Set<Int> {
-        val map = node.captureToImage().toPixelMap()
+        val map = node.drawnPixels()
         return (0 until map.width).flatMap { x -> (0 until map.height).map { y -> map[x, y].toArgb() } }.toSet()
     }
 
     private fun ComposeUiTest.fill(): Int {
-        val map = onNodeWithTag(CHIP).captureToImage().toPixelMap()
+        val map = onNodeWithTag(CHIP).drawnPixels()
         return map[(map.width * 0.12f).toInt(), map.height / 2].toArgb()
     }
 
