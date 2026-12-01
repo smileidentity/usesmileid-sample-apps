@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/smileidentity/ios-spm",
       "state" : {
-        "revision" : "6dd965060fd5146a8ba32c2cf3f3371fffb3673a",
-        "version" : "12.4.0-SNAPSHOT.20261112220000.43313536729"
+        "revision" : "4bca3aece730d5a9a97b8a371a5f0962c5aad10c",
+        "version" : "12.4.1"
       }
     },
     {
@@ -14,8 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/smileidentity/kamera-spm",
       "state" : {
-        "revision" : "a7781ef0a8587f816b96d35d791fcd13fc1d71d1",
-        "version" : "1.3.1-SNAPSHOT.39"
+        "revision" : "a69c9200bb159614b885130253ae3ad202b62931",
+        "version" : "1.4.0"
       }
     },
     {

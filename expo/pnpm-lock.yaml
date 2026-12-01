@@ -39,26 +39,26 @@ importers:
         specifier: workspace:*
         version: link:../sample-ui
       '@smileid/usesmileid':
-        specifier: 12.4.1-SNAPSHOT.88
-        version: 12.4.1-SNAPSHOT.88(qkt7b367inrfvyg33iebe3mceq)
+        specifier: 12.4.1
+        version: 12.4.1(qkt7b367inrfvyg33iebe3mceq)
       '@smileid/usesmileid_huawei_document':
-        specifier: 12.4.1-SNAPSHOT.88
-        version: 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+        specifier: 12.4.1
+        version: 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       '@smileid/usesmileid_huawei_face':
-        specifier: 12.4.1-SNAPSHOT.88
-        version: 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+        specifier: 12.4.1
+        version: 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       '@smileid/usesmileid_mlkit_document':
-        specifier: 12.4.1-SNAPSHOT.88
-        version: 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+        specifier: 12.4.1
+        version: 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       '@smileid/usesmileid_mlkit_face':
-        specifier: 12.4.1-SNAPSHOT.88
-        version: 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+        specifier: 12.4.1
+        version: 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       '@smileid/usesmileid_vision_document':
-        specifier: 12.4.1-SNAPSHOT.88
-        version: 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+        specifier: 12.4.1
+        version: 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       '@smileid/usesmileid_vision_face':
-        specifier: 12.4.1-SNAPSHOT.88
-        version: 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+        specifier: 12.4.1
+        version: 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo:
         specifier: 58.0.23
         version: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
@@ -1642,28 +1642,28 @@ packages:
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
 
-  '@sentry/browser-utils@11.11.0':
-    resolution: {integrity: sha512-sL1BK7Z7ubIBp+cnz5VIQcVPn+t4PgWTWYaK/AWklPzeA75CJ5xeeCrx0RUvg65k0BbUcc/XvWVxg5v73RQqiQ==}
+  '@sentry/browser-utils@11.22.0':
+    resolution: {integrity: sha512-V8wYH5hm1oLKLOQDUGUQ99e0A73Y1HF366stJSOpx6rXf6FsYlMjHzmCEA06kwMbnLZ7TWX74dNaBB5PIp1HfQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/browser@11.11.0':
-    resolution: {integrity: sha512-UEq04DIcfCVUMF+T0rH9nLTEjVlymmZC8D/7JELJyZkpxMCtnf8iq3aPJ3DXICDCjSo7CuuOI9OIZ32KmmsyPA==}
+  '@sentry/browser@11.22.0':
+    resolution: {integrity: sha512-r3AwiuKyfCax7ryO6Mg9NBtTOz6qwBNzRQEHHAimGs7DCxCYN3H/2la0pOk2sHtXUEGh40UyIjpDjpVNhREQeA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/conventions@0.30.0':
-    resolution: {integrity: sha512-WTumd5A2iFmHTRubi6mc6gLHU8LswPQqoNaZu6T1cxiTUmy3WdEw0i8FAnVbcgxTlsumX5oh63/b4B9lY5wAPQ==}
+  '@sentry/conventions@0.37.0':
+    resolution: {integrity: sha512-5bJK79u1g3ATUn9pbv7v5DrBSBjc30Ae9NkjSj6YhR6PlZO80gHyppXnl7O6hsujwuRHhb9hVWIUA1dlkD1YFQ==}
     engines: {node: '>=14'}
 
-  '@sentry/core@11.11.0':
-    resolution: {integrity: sha512-PRrcEdPrTYuHcbDa6DhJZR9Qg2d+2gjKVXiv2QeiTgxvhvXDxYiaVSXH0lldKTR099Er5TAEChiX7aEu4yNlUw==}
+  '@sentry/core@11.22.0':
+    resolution: {integrity: sha512-geC4ZSe/hcSTZ1VhxOVjzny/zDOyHWBy55pr1RqYTufVdw5RNxtyA4SJoRV0ADZmTU+StF9gvkC9v1wXagL1ow==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/feedback@11.11.0':
-    resolution: {integrity: sha512-KP1AYilzLYLIDcDiUD8eaEV955x5rKnwdxpXE70sJpuHUWuEB28MyyDe+tPWU8/MZtdmFGrqCxRqGQN9dNuvtw==}
+  '@sentry/feedback@11.22.0':
+    resolution: {integrity: sha512-6Z/T/ut7TXNE54U+D1DI3T9Ip7+eF3dClbilNL3DMPD6gJXuiMgC8i9MkWnVcrbMSsyT7fMoLIep7L5YeTXUiw==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/react@11.11.0':
-    resolution: {integrity: sha512-c0Z+MPFIahsFximTIq4kmxldKY9XG1FWmIgblosRxqd5xEj27/TbfZsv2/yYg6jMNVvSkYwbZ3nm7xoBryGZWw==}
+  '@sentry/react@11.22.0':
+    resolution: {integrity: sha512-nien6KFOa9qZL0yT93DMXhtMJ9FU3CTxBZahOsIHcrO9Maj8ZuiV9X+ShraJyZnyMdIrjVP/tZgADTNZUXtYKA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
     peerDependencies:
       react: 17.x || 18.x || 19.x
@@ -1672,12 +1672,12 @@ packages:
       react-router:
         optional: true
 
-  '@sentry/replay-canvas@11.11.0':
-    resolution: {integrity: sha512-iVI8+Y+iC6/B6oEjDv63HzxzCsOIEiyb0MzyJiU45/IgQnriP1FUehqO6GitFtjEasl9//lWQL0RwPy97Eb7NQ==}
+  '@sentry/replay-canvas@11.22.0':
+    resolution: {integrity: sha512-QOnx8bcaRlEFoQLLfYqRAVIBJPpa3pyH3dZfcb4tcCPg5ZjF9gaU2AcYsQzcJwn2KRQaQx+qDqQoOw7t/8cEQg==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/replay@11.11.0':
-    resolution: {integrity: sha512-di2nOSxPOu9kgNb4G3Y0uAOCX4mKmTCfzyJxTQBKaj0F9ymugUO9Epu4n5Vez7x96KpfIZPA1AzbNVArYmVX2g==}
+  '@sentry/replay@11.22.0':
+    resolution: {integrity: sha512-Wt7xpEjAwbl0hSRObre0cpUdF7a8BYj0aHqeLHa0wnQ/WZyGfSTjFho2tYDsPUBnM3tZqQmwyPMI3koOz6eRMg==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@sinclair/typebox@0.27.12':
@@ -1695,8 +1695,8 @@ packages:
   '@sinonjs/fake-timers@15.4.0':
     resolution: {integrity: sha512-DsG+8/LscQIQg68J6Ef3dv10u6nVyetYn923s3/sus5eaGfTo1of5WMZSLf0UJc9KDuKPilPH0UDJCjvNbDNCA==}
 
-  '@smileid/kamera@1.3.1-SNAPSHOT.39':
-    resolution: {integrity: sha512-Jd7FXNz8KoCiSVRb/nMGH4UJfkLIO14e10xrSyB7iS7y04wZw2rLhGihbuEYrzFbzz7dLo0Rq4mE4rKi/AAUtQ==}
+  '@smileid/kamera@1.4.0':
+    resolution: {integrity: sha512-l7tRFV959RKt+KZE/GyMEn8qch3wY8nYu5s9c4dw6PVkarPe+qU0kKjjs9Cmh+QmJocLb/JoT7SRIBhnPahFIw==}
     peerDependencies:
       react: '>=19.2.0'
       react-native: '>=0.83.0'
@@ -1717,8 +1717,8 @@ packages:
       react-native:
         optional: true
 
-  '@smileid/usesmileid@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-a3BAjiX70cumyPkjYUdjZx8uDKU6QtuKjNWgD8V0OC4UqVd8y2HhK7xVramsVKZyxx6Bcvq4A1vbPXYvyIGhsw==}
+  '@smileid/usesmileid@12.4.1':
+    resolution: {integrity: sha512-unHPhvVjl8Bd580MwWxCpQl1JM9eBZnTS6S9jjNxbR8OU7fMtv4XFzh6eo43/fTzqERA83GSHgd5k0J5aqnmdg==}
     peerDependencies:
       '@react-native-async-storage/async-storage': '>=1.21.0'
       expo: '>=56.0.0'
@@ -1758,56 +1758,56 @@ packages:
       expo-sensors:
         optional: true
 
-  '@smileid/usesmileid_bridge@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-BgoFBca+5r6haK+s7ipHHFXuvxu6cfI7jdUspFtTEsmtEoprBZL7B96QP1Z1pWvZ1LSgSaqpD3GTLVDfpJUOvQ==}
+  '@smileid/usesmileid_bridge@12.4.1':
+    resolution: {integrity: sha512-MAP3+lphzIHlXYnOTfBEeXmE2mFFJOq/bjHYpWexog63V9k3kNTm7y1kLjFhOqvW7wf+d0rZhNBg/85iIJhfDg==}
     peerDependencies:
       expo: '>=56.0.0'
       react: '>=19.2.0'
       react-native: '>=0.83.0'
 
-  '@smileid/usesmileid_huawei_document@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-bW2j935i2vrlBYExNMJWuxj6y0X02S5ZTo9FT3HjjUNUJW5GSLRuKRZStqXiKHBlNmG0rRVaNMYRDqHpucJuOA==}
+  '@smileid/usesmileid_huawei_document@12.4.1':
+    resolution: {integrity: sha512-+AvsrcmoI62I5VRamyg6d/0ip3HH53jzvK5lR9Z/EPrkT7gl00wUzDA+eqCDm5a8L99aEFhDjjKMTL9xytb1cA==}
     peerDependencies:
       expo: '>=56.0.0'
       expo-modules-core: '>=56.0.0'
       react-native: '>=0.83.0'
 
-  '@smileid/usesmileid_huawei_face@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-U5wTEVXp/AJjGHvabQQ1Tq6U/RLXAhZtvfPnNfyxBnJVuEG7Q0EJqayjwVoxjZ+l2gH/H2A1TEKPtFpDq5KvXw==}
+  '@smileid/usesmileid_huawei_face@12.4.1':
+    resolution: {integrity: sha512-EBJXahB9wA4/HI/yX1KobcJ9o1jRgc1THZlnuZB79jw4aN6SLK/ppf4XNEIM125yHQ17KYUTjt6ityBh6BlqpQ==}
     peerDependencies:
       expo: '>=56.0.0'
       expo-modules-core: '>=56.0.0'
       react-native: '>=0.83.0'
 
-  '@smileid/usesmileid_mlkit_document@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-yNb8aRmJ60BUEXvQCbgZpFk9qDMUz4TKW9IXuQt9ZMUvpg+N4lmjAlXx9812z8s6BFblpnw2qR5cnMePsILerw==}
+  '@smileid/usesmileid_mlkit_document@12.4.1':
+    resolution: {integrity: sha512-B+VVETvC9GHCt6XOCoU1yx1/tam+k5ScXfjlP2BOcvzMvRnFtMJspfshtqVCxFI2sJ1M8JCgoXmjOtX75pNJhg==}
     peerDependencies:
       expo: '>=56.0.0'
       expo-modules-core: '>=56.0.0'
       react-native: '>=0.83.0'
 
-  '@smileid/usesmileid_mlkit_face@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-R2C2V1hue9P/2IMmgI6XMBq6YfH44Wq00qMXwRxWuxGX6buwADM+6p7kwGLa79w/5dLnyl0NiwLqdRTZ80upfA==}
+  '@smileid/usesmileid_mlkit_face@12.4.1':
+    resolution: {integrity: sha512-jQkMP19rOoV+B2CH86vdyNT/T8NBZtxy26C2ZVKfXYdbqqUcP4UzCJexBi4sEnTVofrBNbDk+4fv6rhYhk8UgQ==}
     peerDependencies:
       expo: '>=56.0.0'
       expo-modules-core: '>=56.0.0'
       react-native: '>=0.83.0'
 
-  '@smileid/usesmileid_platform_interface@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-lkDxv2g3CGXpuU0aAhqzLBYzgD0JRZdHacIAawDRgMRAj8c1xjzkvU2nyfPCqheCt88wUC3Y3u5hEVQ89gvSAA==}
+  '@smileid/usesmileid_platform_interface@12.4.1':
+    resolution: {integrity: sha512-B5e3GcUehHUwB8yy/lVABjYd1bdZb+W7ma9eFty3H/TpVqVjNMVBBdUU/hIet8sZ4zQ8y+qyVZU3B3Yk2ojJyw==}
     peerDependencies:
       expo-modules-core: '>=56.0.0'
       react-native: '>=0.83.0'
 
-  '@smileid/usesmileid_vision_document@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-79iH0fhEGj/RdBjgtp2GDEyR+LstKTFlpQPai5REHZQZPity6sjhcq0aqHpteBpnOaTXEGmuNToXsh5jAOqXhg==}
+  '@smileid/usesmileid_vision_document@12.4.1':
+    resolution: {integrity: sha512-lacMcJOgQdeLuZ0d7EYDFJ9rJxQdcfcffVDB4i0gRDKrXa/5uMbQKctxg8U7Xs5BP8hOVEyyCp/abm5m4/v7Gw==}
     peerDependencies:
       expo: '>=56.0.0'
       expo-modules-core: '>=56.0.0'
       react-native: '>=0.83.0'
 
-  '@smileid/usesmileid_vision_face@12.4.1-SNAPSHOT.88':
-    resolution: {integrity: sha512-5+sfv/0f+3ownF3ps7IJw2ltnJ0NNZ9nkQsZRnSFypND8/OY2vUGtJCcltuvgpKY+lB+on9p316abz9NC3/f/w==}
+  '@smileid/usesmileid_vision_face@12.4.1':
+    resolution: {integrity: sha512-D2Egj/nQOJvs2gfieX8blwLnRB2goAfIvztBViX417Sq9FJdxBl4rmgxroCiG/TMsaNqOhcmXWwcneuQvkagUQ==}
     peerDependencies:
       expo: '>=56.0.0'
       expo-modules-core: '>=56.0.0'
@@ -6993,47 +6993,47 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
-  '@sentry/browser-utils@11.11.0':
+  '@sentry/browser-utils@11.22.0':
     dependencies:
-      '@sentry/conventions': 0.30.0
-      '@sentry/core': 11.11.0
+      '@sentry/conventions': 0.37.0
+      '@sentry/core': 11.22.0
       web-vitals: 6.2.3
 
-  '@sentry/browser@11.11.0':
+  '@sentry/browser@11.22.0':
     dependencies:
-      '@sentry/browser-utils': 11.11.0
-      '@sentry/conventions': 0.30.0
-      '@sentry/core': 11.11.0
-      '@sentry/feedback': 11.11.0
-      '@sentry/replay': 11.11.0
-      '@sentry/replay-canvas': 11.11.0
+      '@sentry/browser-utils': 11.22.0
+      '@sentry/conventions': 0.37.0
+      '@sentry/core': 11.22.0
+      '@sentry/feedback': 11.22.0
+      '@sentry/replay': 11.22.0
+      '@sentry/replay-canvas': 11.22.0
 
-  '@sentry/conventions@0.30.0': {}
+  '@sentry/conventions@0.37.0': {}
 
-  '@sentry/core@11.11.0':
+  '@sentry/core@11.22.0':
     dependencies:
-      '@sentry/conventions': 0.30.0
+      '@sentry/conventions': 0.37.0
 
-  '@sentry/feedback@11.11.0':
+  '@sentry/feedback@11.22.0':
     dependencies:
-      '@sentry/core': 11.11.0
+      '@sentry/core': 11.22.0
 
-  '@sentry/react@11.11.0(react@19.3.0)':
+  '@sentry/react@11.22.0(react@19.3.0)':
     dependencies:
-      '@sentry/browser': 11.11.0
-      '@sentry/conventions': 0.30.0
-      '@sentry/core': 11.11.0
+      '@sentry/browser': 11.22.0
+      '@sentry/conventions': 0.37.0
+      '@sentry/core': 11.22.0
       react: 19.3.0
 
-  '@sentry/replay-canvas@11.11.0':
+  '@sentry/replay-canvas@11.22.0':
     dependencies:
-      '@sentry/core': 11.11.0
-      '@sentry/replay': 11.11.0
+      '@sentry/core': 11.22.0
+      '@sentry/replay': 11.22.0
 
-  '@sentry/replay@11.11.0':
+  '@sentry/replay@11.22.0':
     dependencies:
-      '@sentry/browser-utils': 11.11.0
-      '@sentry/core': 11.11.0
+      '@sentry/browser-utils': 11.22.0
+      '@sentry/core': 11.22.0
 
   '@sinclair/typebox@0.27.12': {}
 
@@ -7051,7 +7051,7 @@ snapshots:
     dependencies:
       '@sinonjs/commons': 3.0.1
 
-  '@smileid/kamera@1.3.1-SNAPSHOT.39(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/kamera@1.4.0(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
       react: 19.3.0
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
@@ -7065,12 +7065,12 @@ snapshots:
       react: 19.3.0
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
 
-  '@smileid/usesmileid@12.4.1-SNAPSHOT.88(qkt7b367inrfvyg33iebe3mceq)':
+  '@smileid/usesmileid@12.4.1(qkt7b367inrfvyg33iebe3mceq)':
     dependencies:
-      '@smileid/kamera': 1.3.1-SNAPSHOT.39(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/kamera': 1.4.0(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       '@smileid/njia': 1.0.0(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@smileid/usesmileid_bridge': 12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@smileid/usesmileid_platform_interface': 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_bridge': 12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_platform_interface': 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       expo-brightness: 58.0.2(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))
       expo-file-system: 58.0.13(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))
@@ -7092,9 +7092,9 @@ snapshots:
     transitivePeerDependencies:
       - react-router
 
-  '@smileid/usesmileid_bridge@12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/usesmileid_bridge@12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@sentry/react': 11.11.0(react@19.3.0)
+      '@sentry/react': 11.22.0(react@19.3.0)
       expo: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       react: 19.3.0
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
@@ -7102,10 +7102,10 @@ snapshots:
     transitivePeerDependencies:
       - react-router
 
-  '@smileid/usesmileid_huawei_document@12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/usesmileid_huawei_document@12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@smileid/usesmileid_bridge': 12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@smileid/usesmileid_platform_interface': 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_bridge': 12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_platform_interface': 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       expo-modules-core: 58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
@@ -7113,10 +7113,10 @@ snapshots:
       - react
       - react-router
 
-  '@smileid/usesmileid_huawei_face@12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/usesmileid_huawei_face@12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@smileid/usesmileid_bridge': 12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@smileid/usesmileid_platform_interface': 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_bridge': 12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_platform_interface': 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       expo-modules-core: 58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
@@ -7124,10 +7124,10 @@ snapshots:
       - react
       - react-router
 
-  '@smileid/usesmileid_mlkit_document@12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/usesmileid_mlkit_document@12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@smileid/usesmileid_bridge': 12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@smileid/usesmileid_platform_interface': 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_bridge': 12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_platform_interface': 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       expo-modules-core: 58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
@@ -7135,10 +7135,10 @@ snapshots:
       - react
       - react-router
 
-  '@smileid/usesmileid_mlkit_face@12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/usesmileid_mlkit_face@12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@smileid/usesmileid_bridge': 12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@smileid/usesmileid_platform_interface': 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_bridge': 12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_platform_interface': 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       expo-modules-core: 58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
@@ -7146,9 +7146,9 @@ snapshots:
       - react
       - react-router
 
-  '@smileid/usesmileid_platform_interface@12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/usesmileid_platform_interface@12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@smileid/usesmileid_bridge': 12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_bridge': 12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo-modules-core: 58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
     transitivePeerDependencies:
@@ -7156,10 +7156,10 @@ snapshots:
       - react
       - react-router
 
-  '@smileid/usesmileid_vision_document@12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/usesmileid_vision_document@12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@smileid/usesmileid_bridge': 12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@smileid/usesmileid_platform_interface': 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_bridge': 12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_platform_interface': 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       expo-modules-core: 58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
@@ -7167,10 +7167,10 @@ snapshots:
       - react
       - react-router
 
-  '@smileid/usesmileid_vision_face@12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
+  '@smileid/usesmileid_vision_face@12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@smileid/usesmileid_bridge': 12.4.1-SNAPSHOT.88(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
-      '@smileid/usesmileid_platform_interface': 12.4.1-SNAPSHOT.88(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_bridge': 12.4.1(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
+      '@smileid/usesmileid_platform_interface': 12.4.1(expo-modules-core@58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(expo@58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       expo: 58.0.23(@babel/core@7.29.7)(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       expo-modules-core: 58.0.30(react-native@0.88.1(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
       react-native: 0.88.1(@types/react@19.3.0)(react@19.3.0)
