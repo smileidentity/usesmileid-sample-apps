@@ -4,6 +4,7 @@ import { join } from "path";
 import { Dimensions, StyleSheet, View } from "react-native";
 import {
   SafeAreaFrameContext,
+  SafeAreaInsetsContext,
   useSafeAreaFrame,
   type Rect,
 } from "react-native-safe-area-context";
@@ -125,6 +126,32 @@ describe("UseSmileIDSampleLargeScreenFrame", () => {
     expect(seen).toEqual({
       x: (800 - frame.width) / 2,
       y: (1280 - frame.height) / 2,
+      ...frame,
+    });
+  });
+
+  it("the frame's origin is where it sits in the host, past the safe area", async () => {
+    Dimensions.set({
+      window: { width: 800, height: 1280, scale: 1, fontScale: 1 },
+      screen: { width: 800, height: 1280, scale: 1, fontScale: 1 },
+    });
+    let seen: Rect | null = null;
+    const Screen = () => {
+      seen = useSafeAreaFrame();
+      return null;
+    };
+    await render(
+      <SafeAreaFrameContext.Provider value={{ x: 0, y: 24, width: 800, height: 1256 }}>
+        <SafeAreaInsetsContext.Provider value={{ top: 30, right: 0, bottom: 20, left: 0 }}>
+          <UseSmileIDSampleLargeScreenFrame framed>
+            <Screen />
+          </UseSmileIDSampleLargeScreenFrame>
+        </SafeAreaInsetsContext.Provider>
+      </SafeAreaFrameContext.Provider>,
+    );
+    expect(seen).toEqual({
+      x: (800 - frame.width) / 2,
+      y: 24 + 30 + (1256 - 30 - 20 - frame.height) / 2,
       ...frame,
     });
   });
