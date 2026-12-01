@@ -3,9 +3,7 @@ package com.usesmileid.sampleapps.ui.screens
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -17,6 +15,7 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.unit.Dp
 import com.usesmileid.sampleapps.ui.UseSmileIDSampleTestIds
 import com.usesmileid.sampleapps.ui.data.UseSmileIDSampleJobStore
+import com.usesmileid.sampleapps.ui.drawnPixels
 import com.usesmileid.sampleapps.ui.model.UseSmileIDSampleJob
 import com.usesmileid.sampleapps.ui.model.UseSmileIDSampleJobFilter
 import com.usesmileid.sampleapps.ui.model.startOfDayMillis
@@ -159,7 +158,7 @@ class VerificationsHeaderTest {
 
     private fun selectInk(): Int {
         val ink = lightColors.primary.toArgb()
-        val map = compose.onNodeWithTag(UseSmileIDSampleTestIds.SELECT_TOGGLE).captureToImage().toPixelMap()
+        val map = compose.onNodeWithTag(UseSmileIDSampleTestIds.SELECT_TOGGLE).drawnPixels()
         return (0 until map.width).sumOf { x -> (0 until map.height).count { y -> map[x, y].toArgb() == ink } }
     }
 
