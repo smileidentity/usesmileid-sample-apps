@@ -73,12 +73,15 @@ export function UseSmileIDSampleLargeScreenFrame({
   const large = frame !== null;
   const frameWidth = frame?.width;
   const frameHeight = frame?.height;
+  // Where the frame sits in the window: centred in the safe area, so a screen can place itself against the keyboard.
+  const frameX = frameWidth === undefined ? 0 : insets.left + (window.width - insets.left - insets.right - frameWidth) / 2;
+  const frameY = frameHeight === undefined ? 0 : insets.top + (window.height - insets.top - insets.bottom - frameHeight) / 2;
   const screenFrame = useMemo(
     () =>
       frameWidth === undefined || frameHeight === undefined
         ? hostFrame
-        : { x: 0, y: 0, width: frameWidth, height: frameHeight },
-    [frameWidth, frameHeight, hostFrame],
+        : { x: frameX, y: frameY, width: frameWidth, height: frameHeight },
+    [frameX, frameY, frameWidth, frameHeight, hostFrame],
   );
   return (
     <View

@@ -20,6 +20,9 @@ const SHEET_TOP_GAP = 56;
 const PARTIAL_TITLE_SIZE = 18;
 const FULL_TITLE_SIZE = 16;
 
+/// Where a full-height sheet's top sits in the window, from its frame's origin and the top inset inside it.
+export const smileIDSampleSheetTopInWindow = (frameY: number, insetTop: number): number => frameY + insetTop + SHEET_TOP_GAP;
+
 type Props = {
   onDismiss: () => void;
   title?: string;
@@ -41,7 +44,7 @@ export const UseSmileIDSampleBottomSheet = ({ onDismiss, title, fullHeight = fal
     return (
       <UseSmileIDSampleKeyboardAvoidingScreen
         // njia lays the panel out at its own origin, so the keyboard's overlap needs where it sits in the window.
-        topInWindow={top}
+        topInWindow={smileIDSampleSheetTopInWindow(frame.y, insets.top)}
         testID={testID}
         style={[
           styles.sheet,

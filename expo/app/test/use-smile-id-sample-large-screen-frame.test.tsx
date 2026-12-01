@@ -122,7 +122,11 @@ describe("UseSmileIDSampleLargeScreenFrame", () => {
         </UseSmileIDSampleLargeScreenFrame>
       </SafeAreaFrameContext.Provider>,
     );
-    expect(seen).toEqual({ x: 0, y: 0, ...frame });
+    expect(seen).toEqual({
+      x: (800 - frame.width) / 2,
+      y: (1280 - frame.height) / 2,
+      ...frame,
+    });
   });
 
   it("a screen on a phone reads the host's safe-area frame", async () => {
