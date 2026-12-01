@@ -11,12 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -100,45 +95,41 @@ fun UseSmileIDSampleShell() {
     AutostartFlowOnce(model)
 
     val top = state.entries.lastOrNull()?.let(engine::stepOf)
-    // The fullscreen flow handles its own insets, so the host contributes none (R3).
-    val fullscreenFlow = top?.kind == UseSmileIDSampleStep.SdkFlowFullScreen
+    // The fullscreen flow handles its own insets and frame (R3), until it has finished leaving.
+    val fullscreenFlow = top?.kind == UseSmileIDSampleStep.SdkFlowFullScreen || chrome.fullScreenStepsDrawn > 0
 
-    // The full-screen SDK run draws in the SDK's own large-screen frame, so the app's frame steps aside for it.
-    UseSmileIDSampleLargeScreenFrame(framed = !fullscreenFlow, modifier = Modifier.fillMaxSize()) {
-        Scaffold(
-            // UI automation only sees Compose test tags once they are published as resource ids.
-            modifier = Modifier.semantics { testTagsAsResourceId = true },
-            contentWindowInsets = if (fullscreenFlow) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
-            bottomBar = {
-                // Only select mode gets the slot: the slot insets the content, and the nav bar must not.
-                chrome.selection?.let { selection ->
-                    UseSmileIDSampleRiseIn {
-                        UseSmileIDSampleSelectionBar(selectedCount = selection.count, onRemove = selection.onRemove)
-                    }
+    UseSmileIDSampleHostScaffold(
+        fullscreenFlow = fullscreenFlow,
+        // UI automation only sees Compose test tags once they are published as resource ids.
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        bottomBar = {
+            // Only select mode gets the slot: the slot insets the content, and the nav bar must not.
+            chrome.selection?.let { selection ->
+                UseSmileIDSampleRiseIn {
+                    UseSmileIDSampleSelectionBar(selectedCount = selection.count, onRemove = selection.onRemove)
                 }
-            },
-        ) { contentPadding ->
-            Box(modifier = Modifier.fillMaxSize()) {
-                CompositionLocalProvider(
-                    LocalUseSmileIDSampleChrome provides chrome,
-                    LocalUseSmileIDSampleEngine provides engine,
-                    // Only automation passes one; without it the local's default is the product's.
-                    LocalUseSmileIDSampleNoticeWindow provides noticeWindowMillis,
-                ) {
-                    ProvideUseSmileIDSampleUrlOpener {
-                        if (galleryOpen) {
-                            BackHandler { galleryOpen = false }
-                            Box(Modifier.padding(contentPadding).consumeWindowInsets(contentPadding)) { ComponentGalleryScreen() }
-                        } else {
-                            NjiaHost(
-                                engine = engine,
-                                steps = UseSmileIDSampleSteps,
-                                // The design's own scrim and corners, which njia's default sheet style would replace.
-                                sheetStyle = NjiaSheetStyle(UseSmileIDSampleTheme.colors.overlayScrim, UseSmileIDSampleTheme.shapes.sheet),
-                                // Consumed, or every screen and the SDK under the shell pad the same inset again.
-                                modifier = Modifier.padding(contentPadding).consumeWindowInsets(contentPadding),
-                            )
-                        }
+            }
+        },
+    ) { host ->
+        Box(modifier = Modifier.fillMaxSize()) {
+            CompositionLocalProvider(
+                LocalUseSmileIDSampleChrome provides chrome,
+                LocalUseSmileIDSampleEngine provides engine,
+                // Only automation passes one; without it the local's default is the product's.
+                LocalUseSmileIDSampleNoticeWindow provides noticeWindowMillis,
+            ) {
+                ProvideUseSmileIDSampleUrlOpener {
+                    if (galleryOpen) {
+                        BackHandler { galleryOpen = false }
+                        Box(host) { UseSmileIDSampleStepInsets(fullScreen = false) { ComponentGalleryScreen() } }
+                    } else {
+                        NjiaHost(
+                            engine = engine,
+                            steps = UseSmileIDSampleSteps,
+                            // The design's own scrim and corners, which njia's default sheet style would replace.
+                            sheetStyle = NjiaSheetStyle(UseSmileIDSampleTheme.colors.overlayScrim, UseSmileIDSampleTheme.shapes.sheet),
+                            modifier = host,
+                        )
                     }
                 }
             }

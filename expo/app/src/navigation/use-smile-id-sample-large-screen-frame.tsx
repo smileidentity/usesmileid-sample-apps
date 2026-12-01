@@ -1,7 +1,8 @@
 import { useSmileIDSampleTheme } from "@smileid/sample-ui";
-import { useContext, type ReactNode } from "react";
+import { useContext, useMemo, type ReactNode } from "react";
 import { Platform, View, useWindowDimensions } from "react-native";
 import {
+  SafeAreaFrameContext,
   SafeAreaInsetsContext,
   type EdgeInsets,
 } from "react-native-safe-area-context";
@@ -57,18 +58,32 @@ export function UseSmileIDSampleLargeScreenFrame({
   const theme = useSmileIDSampleTheme();
   const window = useWindowDimensions();
   const hostInsets = useContext(SafeAreaInsetsContext);
+  const hostFrame = useContext(SafeAreaFrameContext);
   const insets = hostInsets ?? noInsets;
+  const host = hostFrame ?? { x: 0, y: 0, width: window.width, height: window.height };
   const frame = framed
     ? smileIDSampleLargeScreenFrameSize(
         window,
         {
-          width: window.width - insets.left - insets.right,
-          height: window.height - insets.top - insets.bottom,
+          width: host.width - insets.left - insets.right,
+          height: host.height - insets.top - insets.bottom,
         },
         Platform.OS,
       )
     : null;
   const large = frame !== null;
+  const frameWidth = frame?.width;
+  const frameHeight = frame?.height;
+  // Where the frame sits in the window: centred in the safe area, so a screen can place itself against the keyboard.
+  const frameX = frameWidth === undefined ? 0 : host.x + insets.left + (host.width - insets.left - insets.right - frameWidth) / 2;
+  const frameY = frameHeight === undefined ? 0 : host.y + insets.top + (host.height - insets.top - insets.bottom - frameHeight) / 2;
+  const screenFrame = useMemo(
+    () =>
+      frameWidth === undefined || frameHeight === undefined
+        ? hostFrame
+        : { x: frameX, y: frameY, width: frameWidth, height: frameHeight },
+    [frameX, frameY, frameWidth, frameHeight, hostFrame],
+  );
   return (
     <View
       style={{
@@ -95,10 +110,12 @@ export function UseSmileIDSampleLargeScreenFrame({
               }
         }
       >
-        {/* The frame keeps the safe area outside it, so the screens inside pad for none. */}
-        <SafeAreaInsetsContext.Provider value={large ? noInsets : hostInsets}>
-          {children}
-        </SafeAreaInsetsContext.Provider>
+        {/* The frame keeps the safe area outside it, so the screens inside pad for none and size to the frame. */}
+        <SafeAreaFrameContext.Provider value={screenFrame}>
+          <SafeAreaInsetsContext.Provider value={large ? noInsets : hostInsets}>
+            {children}
+          </SafeAreaInsetsContext.Provider>
+        </SafeAreaFrameContext.Provider>
       </View>
     </View>
   );

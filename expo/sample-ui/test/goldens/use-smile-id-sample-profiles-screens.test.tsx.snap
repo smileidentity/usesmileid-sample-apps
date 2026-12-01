@@ -76,6 +76,7 @@ exports[`newProfileSheet dark empty 1`] = `
           "rowGap": 12,
         }
       }
+      keyboardShouldPersistTaps="handled"
       style={
         {
           "marginTop": 12,
@@ -1034,6 +1035,7 @@ exports[`newProfileSheet dark filled 1`] = `
           "rowGap": 12,
         }
       }
+      keyboardShouldPersistTaps="handled"
       style={
         {
           "marginTop": 12,
@@ -1992,6 +1994,7 @@ exports[`newProfileSheet light empty 1`] = `
           "rowGap": 12,
         }
       }
+      keyboardShouldPersistTaps="handled"
       style={
         {
           "marginTop": 12,
@@ -2950,6 +2953,7 @@ exports[`newProfileSheet light filled 1`] = `
           "rowGap": 12,
         }
       }
+      keyboardShouldPersistTaps="handled"
       style={
         {
           "marginTop": 12,
@@ -9470,6 +9474,7 @@ exports[`profileSwitchSheet dark default 1`] = `
           "rowGap": 12,
         }
       }
+      keyboardShouldPersistTaps="handled"
       style={
         {
           "marginTop": 12,
@@ -10109,6 +10114,7 @@ exports[`profileSwitchSheet light default 1`] = `
           "rowGap": 12,
         }
       }
+      keyboardShouldPersistTaps="handled"
       style={
         {
           "marginTop": 12,

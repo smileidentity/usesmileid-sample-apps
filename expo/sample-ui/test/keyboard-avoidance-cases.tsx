@@ -16,7 +16,7 @@ import { PINNED_FRAME, renderInTheme, withoutHarness } from './render-in-theme';
 const noop = () => {};
 
 /// A phone keyboard with its suggestion bar.
-const KEYBOARD_HEIGHT = 336;
+export const KEYBOARD_HEIGHT = 336;
 
 /// Each screen with a field, the id its root carries and the action that must stay above the keyboard.
 const screens: { name: string; root: string; action: string; element: () => ReactElement }[] = [
@@ -97,7 +97,7 @@ const screens: { name: string; root: string; action: string; element: () => Reac
 ];
 
 /// The laid-out box carrying [testID], with its top and bottom in the frame's coordinates.
-const placed = (
+export const placed = (
   node: LaidOutNode,
   testID: string,
   originTop = 0,
@@ -122,7 +122,7 @@ const withScrollViewFlex = (node: RenderedNode): RenderedNode => {
 };
 
 /// Renders [element] in the pinned frame, raises a keyboard as this platform announces one, and lays the result out.
-const withKeyboard = async (element: ReactElement, root: string): Promise<LaidOutNode> => {
+export const withKeyboard = async (element: ReactElement, root: string): Promise<LaidOutNode> => {
   // iOS announces the keyboard as it starts to rise, Android once it is up.
   const shown = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
   const listeners: { event: string; listener: (event: KeyboardEvent) => void }[] = [];

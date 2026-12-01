@@ -7,21 +7,28 @@ import androidx.compose.ui.Modifier
 import com.usesmileid.sampleapps.android.UseSmileIDSampleTabRootBar
 import com.usesmileid.sampleapps.android.step
 import com.usesmileid.sampleapps.ui.components.UseSmileIDSampleNavItem
+import com.usesmileid.njia.NjiaPresentation
 import com.usesmileid.njia.compose.NjiaSteps
 import com.usesmileid.njia.compose.njiaSteps
+import com.usesmileid.sampleapps.android.UseSmileIDSampleStepInsets
 import com.usesmileid.sampleapps.android.flow.SdkFlowScreen
 
 /** What draws each of the graph's step kinds; a kind with no screen here fails before the first frame. */
 internal val UseSmileIDSampleSteps: NjiaSteps<UseSmileIDSampleStep, UseSmileIDSampleFact> = njiaSteps {
     // Inside the tab's root rather than over the display, so a sheet over the root covers the bar too.
     decorate { content ->
-        val tab = UseSmileIDSampleNavItem.entries.firstOrNull { it.step == step.kind }
-        if (tab == null) {
-            content()
-        } else {
-            Box(Modifier.fillMaxSize()) {
+        UseSmileIDSampleStepInsets(
+            fullScreen = step.kind == UseSmileIDSampleStep.SdkFlowFullScreen,
+            sheet = step.presentation == NjiaPresentation.Sheet,
+        ) {
+            val tab = UseSmileIDSampleNavItem.entries.firstOrNull { it.step == step.kind }
+            if (tab == null) {
                 content()
-                UseSmileIDSampleTabRootBar(tab, navigator, Modifier.align(Alignment.BottomCenter))
+            } else {
+                Box(Modifier.fillMaxSize()) {
+                    content()
+                    UseSmileIDSampleTabRootBar(tab, navigator, Modifier.align(Alignment.BottomCenter))
+                }
             }
         }
     }
