@@ -108,7 +108,7 @@ export const UseSmileIDSampleCataloguePicker = <T,>({
       return (
         <>
           {search}
-          <UseSmileIDSampleFadeIn key="ready">
+          <UseSmileIDSampleFadeIn key="ready" style={{ flexShrink: 1 }}>
             <UseSmileIDSamplePickerList
               empty={matches.length === 0}
               emptyLabel={emptyLabel(query)}

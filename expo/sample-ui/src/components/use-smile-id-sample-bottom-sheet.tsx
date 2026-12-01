@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaFrame, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { UseSmileIDSampleIcon } from './use-smile-id-sample-icon';
+import { UseSmileIDSampleKeyboardAvoidingScreen } from './use-smile-id-sample-keyboard-avoiding-screen';
 import { UseSmileIDSampleTopAppBarButton } from './use-smile-id-sample-top-app-bar';
 import { atSize } from '../theme/smile-type';
 import { useSmileIDSampleTheme } from '../theme/use-smile-id-sample-theme';
@@ -14,6 +15,8 @@ const SHEET_PADDING_X = 20;
 const SHEET_HEADER_GAP = 10;
 /// The Compose app's 44×4 grab handle, which no size token names.
 const GRAB_HANDLE = { width: 44, height: 4 } as const;
+/// The scrim njia leaves between the status bar and a full-height sheet.
+const SHEET_TOP_GAP = 56;
 const PARTIAL_TITLE_SIZE = 18;
 const FULL_TITLE_SIZE = 16;
 
@@ -26,17 +29,23 @@ type Props = {
   children: ReactNode;
 };
 
-/// A sheet's panel, sized to its content; njia's sheet step draws the scrim and the dismiss gestures around it.
+/// A sheet's panel, sized to its content or, at full height, filling njia's panel above the keyboard; njia draws the scrim and gestures.
 export const UseSmileIDSampleBottomSheet = ({ onDismiss, title, fullHeight = false, testID, children }: Props) => {
   const strings = useSmileIDSampleStrings();
   const theme = useSmileIDSampleTheme();
   const insets = useSafeAreaInsets();
+  const frame = useSafeAreaFrame();
 
-  return (
-    <View style={[styles.panel, { backgroundColor: theme.colors.surface }]}>
-      <View testID={testID} style={[styles.sheet, { paddingHorizontal: SHEET_PADDING_X }]}>
-        {fullHeight ? null : <GrabHandle />}
-        {fullHeight && title !== undefined ? (
+  if (fullHeight) {
+    return (
+      <UseSmileIDSampleKeyboardAvoidingScreen
+        testID={testID}
+        style={[
+          styles.sheet,
+          { backgroundColor: theme.colors.surface, height: frame.height - insets.top - SHEET_TOP_GAP, paddingHorizontal: SHEET_PADDING_X },
+        ]}
+      >
+        {title !== undefined ? (
           <View style={[styles.header, { columnGap: SHEET_HEADER_GAP, paddingVertical: theme.dimens.spacing.xs }]}>
             <UseSmileIDSampleTopAppBarButton
               accessibilityLabel={strings.commonBack}
@@ -49,7 +58,16 @@ export const UseSmileIDSampleBottomSheet = ({ onDismiss, title, fullHeight = fal
             </Text>
           </View>
         ) : null}
-        {!fullHeight && title !== undefined ? (
+        <View style={[styles.fill, { rowGap: theme.dimens.spacing.sm }]}>{children}</View>
+      </UseSmileIDSampleKeyboardAvoidingScreen>
+    );
+  }
+
+  return (
+    <View style={[styles.panel, { backgroundColor: theme.colors.surface }]}>
+      <View testID={testID} style={[styles.sheet, { paddingHorizontal: SHEET_PADDING_X }]}>
+        <GrabHandle />
+        {title !== undefined ? (
           <Text style={[atSize(theme.type.textStyleTitle, PARTIAL_TITLE_SIZE), { color: theme.colors.textTitle }]}>
             {title}
           </Text>
@@ -57,7 +75,8 @@ export const UseSmileIDSampleBottomSheet = ({ onDismiss, title, fullHeight = fal
         {/* Scrolls rather than clips, so enlarged type cannot strand a call to action below the fold. */}
         {/* njia pins the panel to the screen's bottom edge, so the content clears the system bar itself. */}
         <ScrollView
-          style={!fullHeight && title !== undefined ? { marginTop: theme.dimens.spacing.sm } : undefined}
+          keyboardShouldPersistTaps="handled"
+          style={title !== undefined ? { marginTop: theme.dimens.spacing.sm } : undefined}
           contentContainerStyle={{
             paddingBottom: theme.dimens.spacing.lg + insets.bottom,
             rowGap: theme.dimens.spacing.sm,
@@ -92,5 +111,6 @@ const styles = StyleSheet.create({
   // The host's panel takes the content's height, so the sheet shrinks to fit rather than filling it.
   panel: { flexShrink: 1, width: '100%' },
   sheet: { width: '100%' },
+  fill: { flex: 1 },
   header: { alignItems: 'center', flexDirection: 'row' },
 });
