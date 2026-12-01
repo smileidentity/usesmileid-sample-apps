@@ -44,7 +44,10 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.platform.LocalAutofillManager
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 /** The Consent Details Form, shown for every product. Sample-owned and ahead of the flow, which is why it needs no SDK change. */
 @Composable
@@ -69,8 +72,9 @@ fun UserDetailsScreen(
 ) {
     val autofill = LocalAutofillManager.current
     val focusManager = LocalFocusManager.current
-    // Continue saves the details to the profile while this screen is still leaving, so the row keeps the profile it opened with.
-    val openedWith = remember(profile?.id) { profile?.defaults }
+    // Continue saves the details to the profile while this screen is still leaving, so the screen keeps the profile it had at the tap.
+    var leaving by remember { mutableStateOf<UseSmileIDSampleLeavingProfile?>(null) }
+    val shownProfile = leaving.let { if (it == null) profile else it.profile }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -86,9 +90,9 @@ fun UserDetailsScreen(
         ) {
             item {
                 UseSmileIDSampleProfileRow(
-                    organisation = profile?.title ?: UseSmileIDSampleStrings.profilesNoProfile,
-                    supportingText = if (profile == null) UseSmileIDSampleStrings.userDetailsNoProfile else UseSmileIDSampleStrings.userDetailsSwitchProfile,
-                    initials = profile?.initials.orEmpty(),
+                    organisation = shownProfile?.title ?: UseSmileIDSampleStrings.profilesNoProfile,
+                    supportingText = if (shownProfile == null) UseSmileIDSampleStrings.userDetailsNoProfile else UseSmileIDSampleStrings.userDetailsSwitchProfile,
+                    initials = shownProfile?.initials.orEmpty(),
                     avatarColor = profileColor,
                     selected = false,
                     onClick = onProfileClick,
@@ -102,7 +106,7 @@ fun UserDetailsScreen(
                     modifier = Modifier.padding(horizontal = SmileDimens.spacingMd),
                     label = UseSmileIDSampleStrings.userDetailsSection,
                 ) {
-                    if (profile == null) {
+                    if (shownProfile == null) {
                         UseSmileIDSampleKeyValueEditRow(
                             label = UseSmileIDSampleStrings.userDetailsProfileName,
                             value = organisation,
@@ -141,7 +145,7 @@ fun UserDetailsScreen(
                         .padding(horizontal = SmileDimens.spacingMd),
                 )
             }
-            if (details.satisfies(requirement) && (profile == null || details != openedWith)) {
+            if (details.satisfies(requirement) && (shownProfile == null || details != shownProfile.defaults)) {
                 item {
                     Surface(
                         modifier = Modifier
@@ -163,7 +167,7 @@ fun UserDetailsScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = profile?.let { UseSmileIDSampleStrings.userDetailsSaveTo(it.title) } ?: UseSmileIDSampleStrings.userDetailsSaveNew,
+                                text = shownProfile?.let { UseSmileIDSampleStrings.userDetailsSaveTo(it.title) } ?: UseSmileIDSampleStrings.userDetailsSaveNew,
                                 style = UseSmileIDSampleTheme.type.textStyleSubtitle.copy(fontSize = REMEMBER_TEXT_SIZE),
                                 color = UseSmileIDSampleTheme.colors.textBody,
                                 modifier = Modifier.weight(1f),
@@ -184,6 +188,7 @@ fun UserDetailsScreen(
             onClick = {
                 autofill?.cancel()
                 focusManager.clearFocus()
+                leaving = UseSmileIDSampleLeavingProfile(profile)
                 onContinue()
             },
             enabled = details.satisfies(requirement),
@@ -192,6 +197,9 @@ fun UserDetailsScreen(
         )
     }
 }
+
+/** The profile the form showed when Continue was tapped. */
+private class UseSmileIDSampleLeavingProfile(val profile: UseSmileIDSampleProfile?)
 
 private val REMEMBER_TEXT_SIZE = 13.5.sp
 

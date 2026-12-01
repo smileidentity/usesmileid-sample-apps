@@ -41,10 +41,22 @@ class UseSmileIDSampleFormContinueTest {
         show { UserDetails(profile = profile) }
         compose.onAllNodesWithTag(UseSmileIDSampleTestIds.REMEMBER_DETAILS_SWITCH, useUnmergedTree = true).assertCountEquals(1)
 
+        compose.onNodeWithTag(UseSmileIDSampleTestIds.USER_DETAILS_CONTINUE, useUnmergedTree = true).performClick()
         profile = PROFILE.copy(defaults = EDITED)
         compose.waitForIdle()
 
         compose.onAllNodesWithTag(UseSmileIDSampleTestIds.REMEMBER_DETAILS_SWITCH, useUnmergedTree = true).assertCountEquals(1)
+    }
+
+    @Test
+    fun the_save_row_follows_the_profile_until_continue() {
+        var profile by mutableStateOf(PROFILE)
+        show { UserDetails(profile = profile) }
+
+        profile = PROFILE.copy(defaults = EDITED)
+        compose.waitForIdle()
+
+        compose.onAllNodesWithTag(UseSmileIDSampleTestIds.REMEMBER_DETAILS_SWITCH, useUnmergedTree = true).assertCountEquals(0)
     }
 
     @Test
