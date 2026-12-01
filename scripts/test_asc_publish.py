@@ -185,5 +185,41 @@ class CertificateTests(unittest.TestCase):
             self.revoke(Certificates([("new", "Created via API")], refuse=True), [])
 
 
+class AgeRating(asc_module.ASC):
+    """A client that holds one age rating declaration and records the PATCH sent to it."""
+
+    def __init__(self, refuse: bool = False):
+        self.refuse = refuse
+        self.sent: list[tuple[str, dict]] = []
+
+    def call(self, method, path, body=None, raw=None, headers=None, **query):
+        if method == "GET":
+            assert path == "appInfos/info1/ageRatingDeclaration", path
+            return 200, {"data": {"id": "rating1"}}
+        self.sent.append((path, body))
+        if self.refuse:
+            return 409, {"errors": [{"title": "ENTITY_ERROR", "detail": "refused by the fake"}]}
+        return 200, {"data": {"id": "rating1"}}
+
+
+class AgeRatingTests(unittest.TestCase):
+    def set(self, asc: AgeRating) -> None:
+        with contextlib.redirect_stdout(io.StringIO()):
+            asc_module.set_age_rating(asc, "info1")
+
+    def test_sends_no_for_location_sharing_and_dating(self):
+        asc = AgeRating()
+        self.set(asc)
+        [(path, body)] = asc.sent
+        self.assertEqual(path, "ageRatingDeclarations/rating1")
+        attributes = body["data"]["attributes"]
+        self.assertIs(attributes["sharedLocation"], False)
+        self.assertIs(attributes["datingAndRelationships"], False)
+
+    def test_a_refused_age_rating_fails_the_run(self):
+        with self.assertRaises(SystemExit):
+            self.set(AgeRating(refuse=True))
+
+
 if __name__ == "__main__":
     unittest.main()
