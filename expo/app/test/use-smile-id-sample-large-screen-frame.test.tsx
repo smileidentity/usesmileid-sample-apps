@@ -125,6 +125,27 @@ describe("UseSmileIDSampleLargeScreenFrame", () => {
     expect(seen).toEqual({ x: 0, y: 0, ...frame });
   });
 
+  it("a screen on a phone reads the host's safe-area frame", async () => {
+    Dimensions.set({
+      window: { width: frame.width, height: frame.height, scale: 1, fontScale: 1 },
+      screen: { width: frame.width, height: frame.height, scale: 1, fontScale: 1 },
+    });
+    const host = { x: 0, y: 0, ...frame };
+    let seen: Rect | null = null;
+    const Screen = () => {
+      seen = useSafeAreaFrame();
+      return null;
+    };
+    await render(
+      <SafeAreaFrameContext.Provider value={host}>
+        <UseSmileIDSampleLargeScreenFrame framed>
+          <Screen />
+        </UseSmileIDSampleLargeScreenFrame>
+      </SafeAreaFrameContext.Provider>,
+    );
+    expect(seen).toBe(host);
+  });
+
   it("a phone fills its window", async () => {
     expect(await frameStyle(frame.width, frame.height)).toEqual({
       flex: 1,

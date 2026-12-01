@@ -37,12 +37,15 @@ export const UseSmileIDSampleBottomSheet = ({ onDismiss, title, fullHeight = fal
   const frame = useSafeAreaFrame();
 
   if (fullHeight) {
+    const top = insets.top + SHEET_TOP_GAP;
     return (
       <UseSmileIDSampleKeyboardAvoidingScreen
+        // njia lays the panel out at its own origin, so the keyboard's overlap needs where it sits in the window.
+        topInWindow={top}
         testID={testID}
         style={[
           styles.sheet,
-          { backgroundColor: theme.colors.surface, height: frame.height - insets.top - SHEET_TOP_GAP, paddingHorizontal: SHEET_PADDING_X },
+          { backgroundColor: theme.colors.surface, height: frame.height - top, paddingHorizontal: SHEET_PADDING_X },
         ]}
       >
         {title !== undefined ? (
