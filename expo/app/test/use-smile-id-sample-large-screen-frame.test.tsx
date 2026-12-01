@@ -2,6 +2,12 @@ import { render } from "@testing-library/react-native";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { Dimensions, StyleSheet, View } from "react-native";
+import {
+  SafeAreaFrameContext,
+  SafeAreaInsetsContext,
+  useSafeAreaFrame,
+  type Rect,
+} from "react-native-safe-area-context";
 
 import {
   smileIDSampleFrameOn,
@@ -98,6 +104,77 @@ describe("UseSmileIDSampleLargeScreenFrame", () => {
       flex: 1,
       alignSelf: "stretch",
     });
+  });
+
+  it("a screen in the frame reads the frame as its safe-area frame", async () => {
+    Dimensions.set({
+      window: { width: 800, height: 1280, scale: 1, fontScale: 1 },
+      screen: { width: 800, height: 1280, scale: 1, fontScale: 1 },
+    });
+    let seen: Rect | null = null;
+    const Screen = () => {
+      seen = useSafeAreaFrame();
+      return null;
+    };
+    await render(
+      <SafeAreaFrameContext.Provider value={{ x: 0, y: 0, width: 800, height: 1280 }}>
+        <UseSmileIDSampleLargeScreenFrame framed>
+          <Screen />
+        </UseSmileIDSampleLargeScreenFrame>
+      </SafeAreaFrameContext.Provider>,
+    );
+    expect(seen).toEqual({
+      x: (800 - frame.width) / 2,
+      y: (1280 - frame.height) / 2,
+      ...frame,
+    });
+  });
+
+  it("the frame's origin is where it sits in the host, past the safe area", async () => {
+    Dimensions.set({
+      window: { width: 800, height: 1280, scale: 1, fontScale: 1 },
+      screen: { width: 800, height: 1280, scale: 1, fontScale: 1 },
+    });
+    let seen: Rect | null = null;
+    const Screen = () => {
+      seen = useSafeAreaFrame();
+      return null;
+    };
+    await render(
+      <SafeAreaFrameContext.Provider value={{ x: 0, y: 24, width: 800, height: 1256 }}>
+        <SafeAreaInsetsContext.Provider value={{ top: 30, right: 0, bottom: 20, left: 0 }}>
+          <UseSmileIDSampleLargeScreenFrame framed>
+            <Screen />
+          </UseSmileIDSampleLargeScreenFrame>
+        </SafeAreaInsetsContext.Provider>
+      </SafeAreaFrameContext.Provider>,
+    );
+    expect(seen).toEqual({
+      x: (800 - frame.width) / 2,
+      y: 24 + 30 + (1256 - 30 - 20 - frame.height) / 2,
+      ...frame,
+    });
+  });
+
+  it("a screen on a phone reads the host's safe-area frame", async () => {
+    Dimensions.set({
+      window: { width: frame.width, height: frame.height, scale: 1, fontScale: 1 },
+      screen: { width: frame.width, height: frame.height, scale: 1, fontScale: 1 },
+    });
+    const host = { x: 0, y: 0, ...frame };
+    let seen: Rect | null = null;
+    const Screen = () => {
+      seen = useSafeAreaFrame();
+      return null;
+    };
+    await render(
+      <SafeAreaFrameContext.Provider value={host}>
+        <UseSmileIDSampleLargeScreenFrame framed>
+          <Screen />
+        </UseSmileIDSampleLargeScreenFrame>
+      </SafeAreaFrameContext.Provider>,
+    );
+    expect(seen).toBe(host);
   });
 
   it("a phone fills its window", async () => {
