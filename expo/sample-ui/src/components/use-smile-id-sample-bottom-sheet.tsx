@@ -26,7 +26,7 @@ export const smileIDSampleSheetTopInWindow = (frameY: number, insetTop: number):
 type Props = {
   onDismiss: () => void;
   title?: string;
-  /// A full-height sheet drops the grabber and takes a back header; a partial one keeps the grabber.
+  /// A full-height sheet drops the grabber, takes a back header and leaves scrolling to its content; a partial one keeps the grabber and scrolls.
   fullHeight?: boolean;
   testID?: string;
   children: ReactNode;
