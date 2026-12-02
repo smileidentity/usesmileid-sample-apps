@@ -42,7 +42,7 @@ android {
             raw.toIntOrNull()?.takeIf { it > 0 }
                 ?: throw GradleException("VERSION_CODE must be a positive integer, got '$raw'")
         } ?: 1
-        versionName = "1.0.3"
+        versionName = "1.0.4"
 
         // The registry identity; an SDK repo's source build passes its own (spec/app-identity.json).
         val registryScheme = "usesmileid-sample-android"
