@@ -23,6 +23,7 @@ class UseSmileIDSampleCountryPickerStep extends StatelessWidget {
   Widget build(BuildContext context) => _UseSmileIDSampleCatalogueSheet(
     scope: scope,
     testId: UseSmileIDSampleTestIds.countrySheet,
+    title: (BuildContext context) => context.strings.pickerCountryTitle,
     body:
         (
           UseSmileIDSampleCatalogueStore catalogue,
@@ -56,6 +57,7 @@ class UseSmileIDSampleIdTypePickerStep extends StatelessWidget {
   Widget build(BuildContext context) => _UseSmileIDSampleCatalogueSheet(
     scope: scope,
     testId: UseSmileIDSampleTestIds.idTypeSheet,
+    title: (BuildContext context) => context.strings.pickerIdTypeTitle,
     needs: (UseSmileIDSampleIdDetails details) => details.country != null,
     body:
         (
@@ -88,6 +90,7 @@ class UseSmileIDSampleDocumentPickerStep extends StatelessWidget {
   Widget build(BuildContext context) => _UseSmileIDSampleCatalogueSheet(
     scope: scope,
     testId: UseSmileIDSampleTestIds.documentSheet,
+    title: (BuildContext context) => context.strings.pickerDocumentTitle,
     needs: (UseSmileIDSampleIdDetails details) => details.country != null,
     body:
         (
@@ -197,6 +200,7 @@ class _UseSmileIDSampleCatalogueSheet extends ConsumerStatefulWidget {
   const _UseSmileIDSampleCatalogueSheet({
     required this.scope,
     required this.testId,
+    required this.title,
     required this.body,
     this.needs,
   });
@@ -204,6 +208,9 @@ class _UseSmileIDSampleCatalogueSheet extends ConsumerStatefulWidget {
   final UseSmileIDSampleStepScope scope;
 
   final String testId;
+
+  /// The sheet's title, as the other apps' pickers show it.
+  final String Function(BuildContext context) title;
 
   final _UseSmileIDSampleCatalogueBody body;
 
@@ -245,7 +252,9 @@ class _UseSmileIDSampleCatalogueSheetState
     final UseSmileIDSampleCatalogueStore catalogue = ref.read(
       useSmileIDSampleCatalogueStoreProvider,
     );
-    return UseSmileIDSamplePartialSheetBody(
+    return UseSmileIDSampleFullHeightSheetBody(
+      title: widget.title(context),
+      onClose: () => unawaited(widget.scope.navigator.back()),
       testId: widget.testId,
       child: ListenableBuilder(
         listenable: catalogue,

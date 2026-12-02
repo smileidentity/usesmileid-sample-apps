@@ -403,6 +403,54 @@ void main() {
       );
     });
 
+    testWidgets(
+      'a picker keeps its full height and title while its search filters',
+      (WidgetTester tester) async {
+        await pumpAt(
+          tester,
+          UseSmileIDSampleRoutes.countryPicker('biometricKyc'),
+        );
+        final double opened = tester
+            .getSize(byId(UseSmileIDSampleTestIds.countrySheet))
+            .height;
+        expect(find.text('Country'), findsOne);
+
+        await tester.enterText(
+          byId(UseSmileIDSampleTestIds.countrySearch),
+          'ke',
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          tester.getSize(byId(UseSmileIDSampleTestIds.countrySheet)).height,
+          opened,
+        );
+      },
+    );
+
+    testWidgets('a picker sits above a raised keyboard', (
+      WidgetTester tester,
+    ) async {
+      await pumpAt(
+        tester,
+        UseSmileIDSampleRoutes.countryPicker('biometricKyc'),
+      );
+      const double keyboard = 300;
+      tester.view.viewInsets = FakeViewPadding(
+        bottom: keyboard * tester.view.devicePixelRatio,
+      );
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+
+      final double keyboardTop =
+          tester.view.physicalSize.height / tester.view.devicePixelRatio -
+          keyboard;
+      expect(
+        tester.getRect(byId(UseSmileIDSampleTestIds.countrySheet)).bottom,
+        lessThanOrEqualTo(keyboardTop),
+      );
+    });
+
     testWidgets('a search matching nothing says what it looked for', (
       WidgetTester tester,
     ) async {

@@ -7,6 +7,7 @@ import '../components/use_smileid_sample_search_field.dart';
 import '../components/use_smileid_sample_skeleton.dart';
 import '../state/use_smileid_sample_catalogue.dart';
 import '../state/use_smileid_sample_id_details.dart';
+import '../tokens/smile_tokens.dart';
 import '../use_smileid_sample_strings_scope.dart';
 import '../use_smileid_sample_test_ids.dart';
 
@@ -235,6 +236,9 @@ class _UseSmileIDSampleCataloguePickerState<T>
     extends State<UseSmileIDSampleCataloguePicker<T>> {
   final UseSmileIDSampleSkeletonGate _gate = UseSmileIDSampleSkeletonGate();
   String _query = '';
+  List<T>? _filteredFrom;
+  String? _filteredBy;
+  List<T> _filtered = <T>[];
 
   @override
   void initState() {
@@ -261,39 +265,93 @@ class _UseSmileIDSampleCataloguePickerState<T>
 
   void _rebuild() => setState(() {});
 
+  /// The items whose label holds the search, kept until the list or the search changes.
+  List<T> _matches(List<T> items) {
+    if (!identical(items, _filteredFrom) || _query != _filteredBy) {
+      final String needle = _query.trim().toLowerCase();
+      _filtered = items
+          .where((T it) => widget.label(it).toLowerCase().contains(needle))
+          .toList();
+      _filteredFrom = items;
+      _filteredBy = _query;
+    }
+    return _filtered;
+  }
+
   @override
   Widget build(BuildContext context) {
     final UseSmileIDSampleCatalogue<T> catalogue = widget.catalogue;
-    return Column(
+    final Widget search = UseSmileIDSampleSearchField(
+      query: _query,
+      onQueryChanged: (String value) => setState(() => _query = value),
+      placeholder: widget.searchPlaceholder,
+      testId: widget.searchTestId,
+      enabled: catalogue is UseSmileIDSampleCatalogueReady<T> && !_gate.visible,
+    );
+    final Widget skeleton = UseSmileIDSampleSkeletonRows(
+      announcement: widget.loadingLabel,
+      leadingCircle: widget.leadingCircle,
+      testId: UseSmileIDSampleTestIds.catalogueLoading,
+    );
+    Widget fade(Widget child) => UseSmileIDSampleFadeIn(
+      key: ValueKey<Type>(catalogue.runtimeType),
+      child: child,
+    );
+    Widget column() => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        UseSmileIDSampleSearchField(
-          query: _query,
-          onQueryChanged: (String value) => setState(() => _query = value),
-          placeholder: widget.searchPlaceholder,
-          testId: widget.searchTestId,
-          enabled:
-              catalogue is UseSmileIDSampleCatalogueReady<T> && !_gate.visible,
-        ),
-        if (_gate.visible)
-          UseSmileIDSampleSkeletonRows(
-            announcement: widget.loadingLabel,
-            leadingCircle: widget.leadingCircle,
-            testId: UseSmileIDSampleTestIds.catalogueLoading,
-          )
-        else
-          UseSmileIDSampleFadeIn(
-            key: ValueKey<Type>(catalogue.runtimeType),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: _content(catalogue),
-            ),
-          ),
-      ],
+      children: _content(catalogue),
+    );
+    // A fixed height fills and lists lazily; a maximum only scrolls past it, so a golden keeps its content's size.
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          search,
+          if (constraints.hasTightHeight)
+            Expanded(
+              child: _gate.visible
+                  ? _scrolling(skeleton, bottom: SmileDimens.spacingLg)
+                  : fade(
+                      _list(catalogue) ??
+                          _scrolling(column(), bottom: SmileDimens.spacingLg),
+                    ),
+            )
+          else if (constraints.hasBoundedHeight)
+            Flexible(
+              child: _scrolling(
+                _gate.visible ? skeleton : fade(column()),
+                bottom: 0,
+              ),
+            )
+          else
+            _gate.visible ? skeleton : fade(column()),
+        ],
+      ),
     );
   }
+
+  /// The ready list's matches built as they scroll into view, or null when there are none to list.
+  Widget? _list(UseSmileIDSampleCatalogue<T> catalogue) {
+    if (catalogue is! UseSmileIDSampleCatalogueReady<T>) return null;
+    final List<T> rows = _matches(catalogue.items);
+    if (rows.isEmpty) return null;
+    return ListView.builder(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: const EdgeInsets.only(bottom: SmileDimens.spacingLg),
+      itemCount: rows.length,
+      itemBuilder: (BuildContext context, int index) => widget.row(rows[index]),
+    );
+  }
+
+  /// [body] scrolling under the search with [bottom] below it, closing the keyboard when dragged.
+  Widget _scrolling(Widget body, {required double bottom}) =>
+      SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.only(bottom: bottom),
+        child: body,
+      );
 
   List<Widget> _content(UseSmileIDSampleCatalogue<T> catalogue) {
     switch (catalogue) {
@@ -321,10 +379,7 @@ class _UseSmileIDSampleCataloguePickerState<T>
           ),
         ];
       case UseSmileIDSampleCatalogueReady<T>(:final List<T> items):
-        final String needle = _query.trim().toLowerCase();
-        final List<T> shown = items
-            .where((T it) => widget.label(it).toLowerCase().contains(needle))
-            .toList();
+        final List<T> shown = _matches(items);
         if (shown.isEmpty) {
           return <Widget>[
             UseSmileIDSampleEmptyState(
