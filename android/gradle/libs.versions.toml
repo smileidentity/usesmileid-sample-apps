@@ -9,7 +9,7 @@ usesmileid-huawei-document = "12.4.1"
 # The four apps' navigation engine, at the exact release the SDK depends on.
 njia = "1.0.0"
 
-android-gradle-plugin = "9.5.2"
+android-gradle-plugin = "9.5.3"
 kotlin = "2.4.21"
 ksp = "2.3.14"
 
