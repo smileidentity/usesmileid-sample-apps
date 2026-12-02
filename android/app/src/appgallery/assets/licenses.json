@@ -2054,7 +2054,7 @@
     },
     {
       "artifact": "io.sentry:sentry-android-timber",
-      "version": "8.63.0",
+      "version": "8.66.0",
       "licenses": [
         {
           "id": "MIT",
@@ -2065,7 +2065,7 @@
     },
     {
       "artifact": "io.sentry:sentry",
-      "version": "8.63.0",
+      "version": "8.66.0",
       "licenses": [
         {
           "id": "MIT",
@@ -2093,17 +2093,6 @@
           "id": "Apache-2.0",
           "name": "The Apache Software License, Version 2.0",
           "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
-        }
-      ]
-    },
-    {
-      "artifact": "org.bouncycastle:bcprov-jdk18on",
-      "version": "1.86",
-      "licenses": [
-        {
-          "id": "Bouncy Castle Licence",
-          "name": "Bouncy Castle Licence",
-          "url": "https://www.bouncycastle.org/licence.html"
         }
       ]
     },
