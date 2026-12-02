@@ -236,6 +236,9 @@ class _UseSmileIDSampleCataloguePickerState<T>
     extends State<UseSmileIDSampleCataloguePicker<T>> {
   final UseSmileIDSampleSkeletonGate _gate = UseSmileIDSampleSkeletonGate();
   String _query = '';
+  List<T>? _filteredFrom;
+  String? _filteredBy;
+  List<T> _filtered = <T>[];
 
   @override
   void initState() {
@@ -262,6 +265,19 @@ class _UseSmileIDSampleCataloguePickerState<T>
 
   void _rebuild() => setState(() {});
 
+  /// The items whose label holds the search, kept until the list or the search changes.
+  List<T> _matches(List<T> items) {
+    if (!identical(items, _filteredFrom) || _query != _filteredBy) {
+      final String needle = _query.trim().toLowerCase();
+      _filtered = items
+          .where((T it) => widget.label(it).toLowerCase().contains(needle))
+          .toList();
+      _filteredFrom = items;
+      _filteredBy = _query;
+    }
+    return _filtered;
+  }
+
   @override
   Widget build(BuildContext context) {
     final UseSmileIDSampleCatalogue<T> catalogue = widget.catalogue;
@@ -286,28 +302,49 @@ class _UseSmileIDSampleCataloguePickerState<T>
       testId: widget.searchTestId,
       enabled: catalogue is UseSmileIDSampleCatalogueReady<T> && !_gate.visible,
     );
-    // Only a full-height sheet fixes the height; a golden's host lays the picker out at its content.
+    final List<T> rows =
+        !_gate.visible && catalogue is UseSmileIDSampleCatalogueReady<T>
+        ? _matches(catalogue.items)
+        : <T>[];
+    // A fixed height fills and lists lazily; a maximum only scrolls past it, so a golden keeps its content's size.
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           search,
-          if (constraints.hasTightHeight)
+          if (constraints.hasTightHeight && rows.isNotEmpty)
             Expanded(
-              child: SingleChildScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: const EdgeInsets.only(bottom: SmileDimens.spacingLg),
-                child: body,
+              child: UseSmileIDSampleFadeIn(
+                key: ValueKey<Type>(catalogue.runtimeType),
+                child: ListView.builder(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsets.only(bottom: SmileDimens.spacingLg),
+                  itemCount: rows.length,
+                  itemBuilder: (BuildContext context, int index) =>
+                      widget.row(rows[index]),
+                ),
               ),
             )
+          else if (constraints.hasTightHeight)
+            Expanded(child: _scrolling(body, bottom: SmileDimens.spacingLg))
+          else if (constraints.hasBoundedHeight)
+            Flexible(child: _scrolling(body, bottom: 0))
           else
             body,
         ],
       ),
     );
   }
+
+  /// [body] scrolling under the search with [bottom] below it, closing the keyboard when dragged.
+  Widget _scrolling(Widget body, {required double bottom}) =>
+      SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.only(bottom: bottom),
+        child: body,
+      );
 
   List<Widget> _content(UseSmileIDSampleCatalogue<T> catalogue) {
     switch (catalogue) {
@@ -335,10 +372,7 @@ class _UseSmileIDSampleCataloguePickerState<T>
           ),
         ];
       case UseSmileIDSampleCatalogueReady<T>(:final List<T> items):
-        final String needle = _query.trim().toLowerCase();
-        final List<T> shown = items
-            .where((T it) => widget.label(it).toLowerCase().contains(needle))
-            .toList();
+        final List<T> shown = _matches(items);
         if (shown.isEmpty) {
           return <Widget>[
             UseSmileIDSampleEmptyState(

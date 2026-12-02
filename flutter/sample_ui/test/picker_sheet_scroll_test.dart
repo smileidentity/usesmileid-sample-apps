@@ -63,7 +63,7 @@ void main() {
         200,
         scrollable: find
             .descendant(
-              of: find.byType(SingleChildScrollView),
+              of: find.byType(ListView),
               matching: find.byType(Scrollable),
             )
             .first,
@@ -88,5 +88,36 @@ void main() {
       ),
       isTrue,
     );
+  });
+
+  testWidgets('a picker under a maximum height scrolls too', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: UseSmileIDSampleTheme.light(),
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 360),
+              child: UseSmileIDSampleCountryPickerSheet(
+                catalogue:
+                    UseSmileIDSampleCatalogueReady<UseSmileIDSampleCountry>(
+                      many,
+                    ),
+                selected: null,
+                onSelect: (UseSmileIDSampleCountry _) {},
+                onRetry: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(scrolls(tester, find.text('Country 0')), isTrue);
   });
 }
