@@ -281,20 +281,6 @@ class _UseSmileIDSampleCataloguePickerState<T>
   @override
   Widget build(BuildContext context) {
     final UseSmileIDSampleCatalogue<T> catalogue = widget.catalogue;
-    final Widget body = _gate.visible
-        ? UseSmileIDSampleSkeletonRows(
-            announcement: widget.loadingLabel,
-            leadingCircle: widget.leadingCircle,
-            testId: UseSmileIDSampleTestIds.catalogueLoading,
-          )
-        : UseSmileIDSampleFadeIn(
-            key: ValueKey<Type>(catalogue.runtimeType),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: _content(catalogue),
-            ),
-          );
     final Widget search = UseSmileIDSampleSearchField(
       query: _query,
       onQueryChanged: (String value) => setState(() => _query = value),
@@ -302,10 +288,20 @@ class _UseSmileIDSampleCataloguePickerState<T>
       testId: widget.searchTestId,
       enabled: catalogue is UseSmileIDSampleCatalogueReady<T> && !_gate.visible,
     );
-    final List<T> rows =
-        !_gate.visible && catalogue is UseSmileIDSampleCatalogueReady<T>
-        ? _matches(catalogue.items)
-        : <T>[];
+    final Widget skeleton = UseSmileIDSampleSkeletonRows(
+      announcement: widget.loadingLabel,
+      leadingCircle: widget.leadingCircle,
+      testId: UseSmileIDSampleTestIds.catalogueLoading,
+    );
+    Widget fade(Widget child) => UseSmileIDSampleFadeIn(
+      key: ValueKey<Type>(catalogue.runtimeType),
+      child: child,
+    );
+    Widget column() => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: _content(catalogue),
+    );
     // A fixed height fills and lists lazily; a maximum only scrolls past it, so a golden keeps its content's size.
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) => Column(
@@ -313,28 +309,39 @@ class _UseSmileIDSampleCataloguePickerState<T>
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           search,
-          if (constraints.hasTightHeight && rows.isNotEmpty)
+          if (constraints.hasTightHeight)
             Expanded(
-              child: UseSmileIDSampleFadeIn(
-                key: ValueKey<Type>(catalogue.runtimeType),
-                child: ListView.builder(
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: const EdgeInsets.only(bottom: SmileDimens.spacingLg),
-                  itemCount: rows.length,
-                  itemBuilder: (BuildContext context, int index) =>
-                      widget.row(rows[index]),
-                ),
+              child: _gate.visible
+                  ? _scrolling(skeleton, bottom: SmileDimens.spacingLg)
+                  : fade(
+                      _list(catalogue) ??
+                          _scrolling(column(), bottom: SmileDimens.spacingLg),
+                    ),
+            )
+          else if (constraints.hasBoundedHeight)
+            Flexible(
+              child: _scrolling(
+                _gate.visible ? skeleton : fade(column()),
+                bottom: 0,
               ),
             )
-          else if (constraints.hasTightHeight)
-            Expanded(child: _scrolling(body, bottom: SmileDimens.spacingLg))
-          else if (constraints.hasBoundedHeight)
-            Flexible(child: _scrolling(body, bottom: 0))
           else
-            body,
+            _gate.visible ? skeleton : fade(column()),
         ],
       ),
+    );
+  }
+
+  /// The ready list's matches built as they scroll into view, or null when there are none to list.
+  Widget? _list(UseSmileIDSampleCatalogue<T> catalogue) {
+    if (catalogue is! UseSmileIDSampleCatalogueReady<T>) return null;
+    final List<T> rows = _matches(catalogue.items);
+    if (rows.isEmpty) return null;
+    return ListView.builder(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: const EdgeInsets.only(bottom: SmileDimens.spacingLg),
+      itemCount: rows.length,
+      itemBuilder: (BuildContext context, int index) => widget.row(rows[index]),
     );
   }
 
