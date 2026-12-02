@@ -403,6 +403,31 @@ void main() {
       );
     });
 
+    testWidgets(
+      'a picker keeps its full height and title while its search filters',
+      (WidgetTester tester) async {
+        await pumpAt(
+          tester,
+          UseSmileIDSampleRoutes.countryPicker('biometricKyc'),
+        );
+        final double opened = tester
+            .getSize(byId(UseSmileIDSampleTestIds.countrySheet))
+            .height;
+        expect(find.text('Country'), findsOne);
+
+        await tester.enterText(
+          byId(UseSmileIDSampleTestIds.countrySearch),
+          'ke',
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          tester.getSize(byId(UseSmileIDSampleTestIds.countrySheet)).height,
+          opened,
+        );
+      },
+    );
+
     testWidgets('a search matching nothing says what it looked for', (
       WidgetTester tester,
     ) async {
