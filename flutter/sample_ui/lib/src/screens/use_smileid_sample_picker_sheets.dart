@@ -7,6 +7,7 @@ import '../components/use_smileid_sample_search_field.dart';
 import '../components/use_smileid_sample_skeleton.dart';
 import '../state/use_smileid_sample_catalogue.dart';
 import '../state/use_smileid_sample_id_details.dart';
+import '../tokens/smile_tokens.dart';
 import '../use_smileid_sample_strings_scope.dart';
 import '../use_smileid_sample_test_ids.dart';
 
@@ -264,34 +265,47 @@ class _UseSmileIDSampleCataloguePickerState<T>
   @override
   Widget build(BuildContext context) {
     final UseSmileIDSampleCatalogue<T> catalogue = widget.catalogue;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        UseSmileIDSampleSearchField(
-          query: _query,
-          onQueryChanged: (String value) => setState(() => _query = value),
-          placeholder: widget.searchPlaceholder,
-          testId: widget.searchTestId,
-          enabled:
-              catalogue is UseSmileIDSampleCatalogueReady<T> && !_gate.visible,
-        ),
-        if (_gate.visible)
-          UseSmileIDSampleSkeletonRows(
+    final Widget body = _gate.visible
+        ? UseSmileIDSampleSkeletonRows(
             announcement: widget.loadingLabel,
             leadingCircle: widget.leadingCircle,
             testId: UseSmileIDSampleTestIds.catalogueLoading,
           )
-        else
-          UseSmileIDSampleFadeIn(
+        : UseSmileIDSampleFadeIn(
             key: ValueKey<Type>(catalogue.runtimeType),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: _content(catalogue),
             ),
-          ),
-      ],
+          );
+    final Widget search = UseSmileIDSampleSearchField(
+      query: _query,
+      onQueryChanged: (String value) => setState(() => _query = value),
+      placeholder: widget.searchPlaceholder,
+      testId: widget.searchTestId,
+      enabled: catalogue is UseSmileIDSampleCatalogueReady<T> && !_gate.visible,
+    );
+    // Only a full-height sheet fixes the height; a golden's host lays the picker out at its content.
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          search,
+          if (constraints.hasTightHeight)
+            Expanded(
+              child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.only(bottom: SmileDimens.spacingLg),
+                child: body,
+              ),
+            )
+          else
+            body,
+        ],
+      ),
     );
   }
 
