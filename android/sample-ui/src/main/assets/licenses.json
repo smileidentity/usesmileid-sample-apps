@@ -294,7 +294,7 @@
     },
     {
       "artifact": "androidx.compose.animation:animation-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -305,7 +305,7 @@
     },
     {
       "artifact": "androidx.compose.animation:animation-core-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -316,7 +316,7 @@
     },
     {
       "artifact": "androidx.compose.animation:animation-core",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -327,7 +327,7 @@
     },
     {
       "artifact": "androidx.compose.animation:animation-graphics-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -338,7 +338,7 @@
     },
     {
       "artifact": "androidx.compose.animation:animation-graphics",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -349,7 +349,7 @@
     },
     {
       "artifact": "androidx.compose.animation:animation",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -360,7 +360,7 @@
     },
     {
       "artifact": "androidx.compose.foundation:foundation-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -371,7 +371,7 @@
     },
     {
       "artifact": "androidx.compose.foundation:foundation-layout-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -382,7 +382,7 @@
     },
     {
       "artifact": "androidx.compose.foundation:foundation-layout",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -393,7 +393,7 @@
     },
     {
       "artifact": "androidx.compose.foundation:foundation",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -448,7 +448,7 @@
     },
     {
       "artifact": "androidx.compose.material:material-ripple-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -459,7 +459,7 @@
     },
     {
       "artifact": "androidx.compose.material:material-ripple",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -470,7 +470,7 @@
     },
     {
       "artifact": "androidx.compose.runtime:runtime-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -481,7 +481,7 @@
     },
     {
       "artifact": "androidx.compose.runtime:runtime-annotation-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -492,7 +492,7 @@
     },
     {
       "artifact": "androidx.compose.runtime:runtime-annotation",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -503,7 +503,7 @@
     },
     {
       "artifact": "androidx.compose.runtime:runtime-retain-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -514,7 +514,7 @@
     },
     {
       "artifact": "androidx.compose.runtime:runtime-retain",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -525,7 +525,7 @@
     },
     {
       "artifact": "androidx.compose.runtime:runtime-saveable-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -536,7 +536,7 @@
     },
     {
       "artifact": "androidx.compose.runtime:runtime-saveable",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -547,7 +547,7 @@
     },
     {
       "artifact": "androidx.compose.runtime:runtime",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -558,7 +558,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -569,7 +569,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-geometry-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -580,7 +580,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-geometry",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -591,7 +591,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-graphics-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -602,7 +602,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-graphics",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -613,7 +613,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-text-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -624,7 +624,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-text-google-fonts",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -635,7 +635,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-text",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -646,7 +646,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-unit-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -657,7 +657,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-unit",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -668,7 +668,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-util-android",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -679,7 +679,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui-util",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -690,7 +690,7 @@
     },
     {
       "artifact": "androidx.compose.ui:ui",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "licenses": [
         {
           "id": "Apache-2.0",
