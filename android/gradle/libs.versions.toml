@@ -10,8 +10,8 @@ usesmileid-huawei-document = "12.4.1"
 njia = "1.0.0"
 
 android-gradle-plugin = "9.5.3"
-kotlin = "2.4.21"
-ksp = "2.3.14"
+kotlin = "2.5.0"
+ksp = "2.3.15"
 
 androidx-activity = "1.13.0"
 # Custom Tabs for the Settings links: the page keeps the user's own browser rather than a WebView.
