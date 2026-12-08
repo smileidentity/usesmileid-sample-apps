@@ -867,6 +867,18 @@ public enum UseSmileIDSampleStrings {
     text("error_id_number_invalid")
   }
 
+  public static var errorPhoneInvalid: String {
+    text("error_phone_invalid")
+  }
+
+  public static var errorEmailInvalid: String {
+    text("error_email_invalid")
+  }
+
+  public static var errorContactRequired: String {
+    text("error_contact_required")
+  }
+
   public static var errorServiceNotSetUp: String {
     text("error_service_not_set_up")
   }
@@ -961,6 +973,10 @@ public enum UseSmileIDSampleStrings {
 
   public static var errorActionEditIdNumber: String {
     text("error_action_edit_id_number")
+  }
+
+  public static var errorActionEditDetails: String {
+    text("error_action_edit_details")
   }
 
   public static var errorActionStartAgain: String {

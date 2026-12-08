@@ -217,6 +217,9 @@
     <string name="sample_error_could_not_start">לא הצלחנו להתחיל את האימות הזה. נסו שוב או פנו לתמיכה של האפליקציה.</string>
     <string name="sample_error_ended_early">האימות הזה נעצר לפני שהסתיים.</string>
     <string name="sample_error_id_number_invalid">מספר התעודה הזה לא נראה תקין. בדקו אותו ונסו שוב.</string>
+    <string name="sample_error_phone_invalid">הזינו את מספר הטלפון עם קידומת המדינה, החל מהסימן +.</string>
+    <string name="sample_error_email_invalid">כתובת האימייל הזו לא נראית תקינה. בדקו אותה ונסו שוב.</string>
+    <string name="sample_error_contact_required">הוסיפו אימייל או מספר טלפון ונסו שוב.</string>
     <string name="sample_error_service_not_set_up">השירות הזה עדיין לא מוגדר להשלמת אימותים. פנו לתמיכה של האפליקציה.</string>
     <string name="sample_error_session_expired">פג תוקף ההפעלה שלכם. התחילו מחדש.</string>
     <string name="sample_error_service_unavailable">השירות הזה אינו זמין זמנית. נסו שוב מאוחר יותר.</string>
@@ -241,6 +244,7 @@
     <string name="sample_error_not_verified">לא הצלחנו לאמת את זהותכם.</string>
     <string name="sample_error_action_retake_photo">צילום מחדש</string>
     <string name="sample_error_action_edit_id_number">עריכת מספר התעודה</string>
+    <string name="sample_error_action_edit_details">עריכת הפרטים</string>
     <string name="sample_error_action_start_again">התחלה מחדש</string>
     <string name="sample_error_action_close">סגירה</string>
     <string name="sample_error_title_not_completed">האימות לא הושלם</string>

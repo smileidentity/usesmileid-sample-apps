@@ -47,6 +47,21 @@ const submissionRows: readonly Row[] = [
     statuses: [400],
     serverMessageContains: ['callback'],
   },
+  {
+    resolution: resolution('phoneInvalid', Message.PhoneInvalid, Action.FixContact),
+    statuses: [400],
+    serverMessageContains: ["user_details.phone_number' is invalid"],
+  },
+  {
+    resolution: resolution('emailInvalid', Message.EmailInvalid, Action.FixContact),
+    statuses: [400],
+    serverMessageContains: ["email' is invalid"],
+  },
+  {
+    resolution: resolution('contactMissing', Message.ContactRequired, Action.FixContact),
+    statuses: [400],
+    serverMessageContains: ['phone_number is required'],
+  },
   { resolution: requestInvalid, statuses: [400] },
   { resolution: resolution('sessionExpired', Message.SessionExpired, Action.NewSession), statuses: [401] },
   { resolution: resolution('insufficientBalance', Message.ServiceUnavailable, Action.Exit), statuses: [402] },

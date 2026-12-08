@@ -11,6 +11,9 @@ public enum UseSmileIDSampleErrorHandling {
   private static let submissionRows: [Row] = [
     Row(.init("idNumberInvalid", .idNumberInvalid, .fixInput), statuses: [400], serverMessageContains: ["id number format", "id_number", "id_type"]),
     Row(.init("callbackUrlMissing", .serviceNotSetUp, .exit), statuses: [400], serverMessageContains: ["callback"]),
+    Row(.init("phoneInvalid", .phoneInvalid, .fixContact), statuses: [400], serverMessageContains: ["user_details.phone_number' is invalid"]),
+    Row(.init("emailInvalid", .emailInvalid, .fixContact), statuses: [400], serverMessageContains: ["email' is invalid"]),
+    Row(.init("contactMissing", .contactRequired, .fixContact), statuses: [400], serverMessageContains: ["phone_number is required"]),
     Row(requestInvalid, statuses: [400]),
     Row(.init("sessionExpired", .sessionExpired, .newSession), statuses: [401]),
     Row(.init("insufficientBalance", .serviceUnavailable, .exit), statuses: [402]),

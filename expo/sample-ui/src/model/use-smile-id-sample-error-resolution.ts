@@ -4,6 +4,7 @@ export const UseSmileIDSampleErrorAction = {
   RetryLater: 'retryLater',
   Recapture: 'recapture',
   FixInput: 'fixInput',
+  FixContact: 'fixContact',
   NewSession: 'newSession',
   Exit: 'exit',
 } as const;
@@ -18,6 +19,7 @@ export const smileIDSampleErrorActions: Readonly<
   retryLater: { buttonKey: 'common_try_again' },
   recapture: { buttonKey: 'error_action_retake_photo', maxUses: 3 },
   fixInput: { buttonKey: 'error_action_edit_id_number' },
+  fixContact: { buttonKey: 'error_action_edit_details' },
   newSession: { buttonKey: 'error_action_start_again', maxUses: 1 },
   exit: { buttonKey: 'error_action_close' },
 };
@@ -27,6 +29,9 @@ export const UseSmileIDSampleErrorMessage = {
   CouldNotStart: 'error_could_not_start',
   EndedEarly: 'error_ended_early',
   IdNumberInvalid: 'error_id_number_invalid',
+  PhoneInvalid: 'error_phone_invalid',
+  EmailInvalid: 'error_email_invalid',
+  ContactRequired: 'error_contact_required',
   ServiceNotSetUp: 'error_service_not_set_up',
   SessionExpired: 'error_session_expired',
   ServiceUnavailable: 'error_service_unavailable',

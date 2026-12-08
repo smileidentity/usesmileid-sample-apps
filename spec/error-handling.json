@@ -20,6 +20,10 @@
       "button": "error_action_edit_id_number",
       "does": "Returns to the ID form. No new capture."
     },
+    "fixContact": {
+      "button": "error_action_edit_details",
+      "does": "Returns to the details form to correct the phone number or email. No new capture."
+    },
     "newSession": {
       "button": "error_action_start_again",
       "maxUses": 1,
@@ -35,6 +39,9 @@
   "submission": [
     { "id": "idNumberInvalid", "status": [400], "serverMessageContains": ["id number format", "id_number", "id_type"], "message": "error_id_number_invalid", "action": "fixInput" },
     { "id": "callbackUrlMissing", "status": [400], "serverMessageContains": ["callback"], "message": "error_service_not_set_up", "action": "exit" },
+    { "id": "phoneInvalid", "status": [400], "serverMessageContains": ["user_details.phone_number' is invalid"], "message": "error_phone_invalid", "action": "fixContact" },
+    { "id": "emailInvalid", "status": [400], "serverMessageContains": ["email' is invalid"], "message": "error_email_invalid", "action": "fixContact" },
+    { "id": "contactMissing", "status": [400], "serverMessageContains": ["phone_number is required"], "message": "error_contact_required", "action": "fixContact" },
     { "id": "requestInvalid", "status": [400], "message": "error_could_not_start", "action": "exit" },
     { "id": "sessionExpired", "status": [401], "message": "error_session_expired", "action": "newSession" },
     { "id": "insufficientBalance", "status": [402], "message": "error_service_unavailable", "action": "exit" },
@@ -95,12 +102,16 @@
   "cases": [
     { "status": 400, "serverMessage": "Required field 'country' is missing or invalid.", "resolves": "requestInvalid" },
     { "status": 400, "serverMessage": "Header 'SmileID-Token' is required.", "resolves": "requestInvalid" },
-    { "status": 400, "serverMessage": "Either email or phone_number is required.", "resolves": "requestInvalid" },
+    { "status": 400, "serverMessage": "Either email or phone_number is required.", "resolves": "contactMissing" },
+    { "status": 400, "serverMessage": "Either user_details.email or user_details.phone_number is required.", "resolves": "contactMissing" },
     { "status": 400, "resolves": "requestInvalid" },
     { "status": 400, "serverMessage": "Invalid ID number format for the specified country and ID type.", "resolves": "idNumberInvalid" },
     { "status": 400, "serverMessage": "Required field 'id_number' is missing or invalid.", "resolves": "idNumberInvalid" },
     { "status": 400, "serverMessage": "INVALID ID NUMBER FORMAT", "resolves": "idNumberInvalid" },
-    { "status": 400, "serverMessage": "Required field 'phone_number' is not a valid number.", "resolves": "requestInvalid" },
+    { "status": 400, "serverMessage": "Field 'user_details.phone_number' is invalid.", "resolves": "phoneInvalid" },
+    { "status": 400, "serverMessage": "Field 'phone_number' is invalid.", "resolves": "requestInvalid" },
+    { "status": 400, "serverMessage": "Field 'user_details.email' is invalid.", "resolves": "emailInvalid" },
+    { "status": 400, "serverMessage": "Field 'email' is invalid.", "resolves": "emailInvalid" },
     { "status": 400, "serverMessage": "A valid callback_url is required in the request or a default callback URL must be configured in the portal.", "resolves": "callbackUrlMissing" },
     { "status": 401, "serverMessage": "Invalid authentication credentials.", "resolves": "sessionExpired" },
     { "status": 402, "serverMessage": "Insufficient wallet balance.", "resolves": "insufficientBalance" },

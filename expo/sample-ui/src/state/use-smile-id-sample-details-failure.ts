@@ -47,6 +47,12 @@ export const smileIDSampleErrorMessageText = (
       return strings.errorEndedEarly;
     case UseSmileIDSampleErrorMessage.IdNumberInvalid:
       return strings.errorIdNumberInvalid;
+    case UseSmileIDSampleErrorMessage.PhoneInvalid:
+      return strings.errorPhoneInvalid;
+    case UseSmileIDSampleErrorMessage.EmailInvalid:
+      return strings.errorEmailInvalid;
+    case UseSmileIDSampleErrorMessage.ContactRequired:
+      return strings.errorContactRequired;
     case UseSmileIDSampleErrorMessage.ServiceNotSetUp:
       return strings.errorServiceNotSetUp;
     case UseSmileIDSampleErrorMessage.SessionExpired:

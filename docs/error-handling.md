@@ -20,8 +20,8 @@ that shows the message. The banner offers no action: section 7 says why.
 
 - Show your own text, never the server's. A server message is written for developers and can name a
   provider. The apps use it only to tell two rows apart, and never show it.
-- Explain only what the user can fix: photo quality, a mistyped ID number, the connection, an expired
-  session, an out-of-date app.
+- Explain only what the user can fix: photo quality, a mistyped ID number, a phone number without its
+  country code or a malformed email, the connection, an expired session, an out-of-date app.
 - Give every security, fraud and compliance outcome the same message, "We couldn't verify your identity."
   A different message for each tells a bad actor which check they failed.
 - Offer one action. Do not offer a retry that fails the same way: show the message and Close.
@@ -43,7 +43,7 @@ resolves it as the fallback.
 
 | Section | Holds |
 |---|---|
-| `actions` | The six actions, each with its button's string key and, where it has one, a limit |
+| `actions` | The seven actions, each with its button's string key and, where it has one, a limit |
 | `submission` | One row for each failure at submission, matched on `status` or `transport` |
 | `result` | One row for each failure after acceptance, matched on `reasons` |
 | `fallback` | The row a status or reason the table does not name resolves as |
@@ -66,6 +66,7 @@ apps ship.
 | `retryLater` | Try again | The same, with a longer delay and a single use | The row's `maxUses` |
 | `recapture` | Retake photo | Restarts capture, then submits a new job | Three in a session |
 | `fixInput` | Edit ID number | Returns to the ID form | None |
+| `fixContact` | Edit details | Returns to the details form to correct the phone number or email | None |
 | `newSession` | Start again | Takes a new token and restarts the flow | One for each error |
 | `exit` | Close | Ends the flow | None |
 

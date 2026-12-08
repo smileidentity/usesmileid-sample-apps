@@ -8,6 +8,7 @@ enum class UseSmileIDSampleErrorAction(val id: String, val buttonKey: String, va
     RetryLater("retryLater", "common_try_again"),
     Recapture("recapture", "error_action_retake_photo", maxUses = 3),
     FixInput("fixInput", "error_action_edit_id_number"),
+    FixContact("fixContact", "error_action_edit_details"),
     NewSession("newSession", "error_action_start_again", maxUses = 1),
     Exit("exit", "error_action_close"),
 }
@@ -17,6 +18,9 @@ enum class UseSmileIDSampleErrorMessage(val key: String) {
     CouldNotStart("error_could_not_start"),
     EndedEarly("error_ended_early"),
     IdNumberInvalid("error_id_number_invalid"),
+    PhoneInvalid("error_phone_invalid"),
+    EmailInvalid("error_email_invalid"),
+    ContactRequired("error_contact_required"),
     ServiceNotSetUp("error_service_not_set_up"),
     SessionExpired("error_session_expired"),
     ServiceUnavailable("error_service_unavailable"),

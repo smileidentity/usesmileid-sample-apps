@@ -53,6 +53,10 @@ extension UseSmileIDSampleErrorMessageText on UseSmileIDSampleErrorMessage {
     UseSmileIDSampleErrorMessage.endedEarly => strings.errorEndedEarly,
     UseSmileIDSampleErrorMessage.idNumberInvalid =>
       strings.errorIdNumberInvalid,
+    UseSmileIDSampleErrorMessage.phoneInvalid => strings.errorPhoneInvalid,
+    UseSmileIDSampleErrorMessage.emailInvalid => strings.errorEmailInvalid,
+    UseSmileIDSampleErrorMessage.contactRequired =>
+      strings.errorContactRequired,
     UseSmileIDSampleErrorMessage.serviceNotSetUp =>
       strings.errorServiceNotSetUp,
     UseSmileIDSampleErrorMessage.sessionExpired => strings.errorSessionExpired,

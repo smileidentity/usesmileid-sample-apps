@@ -217,6 +217,9 @@
     <string name="sample_error_could_not_start">Nous n’avons pas pu démarrer cette vérification. Veuillez réessayer ou contacter l’assistance de l’application.</string>
     <string name="sample_error_ended_early">Cette vérification s’est arrêtée avant la fin.</string>
     <string name="sample_error_id_number_invalid">Ce numéro de pièce semble incorrect. Vérifiez-le et réessayez.</string>
+    <string name="sample_error_phone_invalid">Saisissez le numéro de téléphone avec son indicatif pays, en commençant par +.</string>
+    <string name="sample_error_email_invalid">Cette adresse e-mail semble incorrecte. Vérifiez-la et réessayez.</string>
+    <string name="sample_error_contact_required">Ajoutez une adresse e-mail ou un numéro de téléphone, puis réessayez.</string>
     <string name="sample_error_service_not_set_up">Ce service n’est pas encore configuré pour effectuer des vérifications. Veuillez contacter l’assistance de l’application.</string>
     <string name="sample_error_session_expired">Votre session a expiré. Veuillez recommencer.</string>
     <string name="sample_error_service_unavailable">Ce service est temporairement indisponible. Veuillez réessayer plus tard.</string>
@@ -241,6 +244,7 @@
     <string name="sample_error_not_verified">Nous n’avons pas pu vérifier votre identité.</string>
     <string name="sample_error_action_retake_photo">Reprendre la photo</string>
     <string name="sample_error_action_edit_id_number">Modifier le numéro de pièce</string>
+    <string name="sample_error_action_edit_details">Modifier les informations</string>
     <string name="sample_error_action_start_again">Recommencer</string>
     <string name="sample_error_action_close">Fermer</string>
     <string name="sample_error_title_not_completed">Vérification non terminée</string>

@@ -72,6 +72,9 @@ fun UseSmileIDSampleErrorMessage.text(): String = when (this) {
     UseSmileIDSampleErrorMessage.CouldNotStart -> UseSmileIDSampleStrings.errorCouldNotStart
     UseSmileIDSampleErrorMessage.EndedEarly -> UseSmileIDSampleStrings.errorEndedEarly
     UseSmileIDSampleErrorMessage.IdNumberInvalid -> UseSmileIDSampleStrings.errorIdNumberInvalid
+    UseSmileIDSampleErrorMessage.PhoneInvalid -> UseSmileIDSampleStrings.errorPhoneInvalid
+    UseSmileIDSampleErrorMessage.EmailInvalid -> UseSmileIDSampleStrings.errorEmailInvalid
+    UseSmileIDSampleErrorMessage.ContactRequired -> UseSmileIDSampleStrings.errorContactRequired
     UseSmileIDSampleErrorMessage.ServiceNotSetUp -> UseSmileIDSampleStrings.errorServiceNotSetUp
     UseSmileIDSampleErrorMessage.SessionExpired -> UseSmileIDSampleStrings.errorSessionExpired
     UseSmileIDSampleErrorMessage.ServiceUnavailable -> UseSmileIDSampleStrings.errorServiceUnavailable

@@ -12,6 +12,9 @@ enum UseSmileIDSampleErrorAction {
   /// Returns to the ID form.
   fixInput('error_action_edit_id_number'),
 
+  /// Returns to the details form to correct the phone number or email.
+  fixContact('error_action_edit_details'),
+
   /// Takes a new token and restarts the flow.
   newSession('error_action_start_again', maxUses: 1),
 
@@ -37,6 +40,15 @@ enum UseSmileIDSampleErrorMessage {
 
   /// The ID number was refused at submission.
   idNumberInvalid('error_id_number_invalid'),
+
+  /// The phone number was refused at submission.
+  phoneInvalid('error_phone_invalid'),
+
+  /// The email address was refused at submission.
+  emailInvalid('error_email_invalid'),
+
+  /// Neither an email address nor a phone number was sent.
+  contactRequired('error_contact_required'),
 
   /// The partner has no callback URL.
   serviceNotSetUp('error_service_not_set_up'),
