@@ -253,6 +253,11 @@ class ApplyTests(unittest.TestCase):
         self.apply(asc)
         self.assertEqual(asc.writes, [])
 
+    def test_stops_before_any_write_while_the_version_is_in_review(self):
+        asc = Locked("IN_REVIEW", ["READY_FOR_DISTRIBUTION", "IN_REVIEW"])
+        self.apply(asc)
+        self.assertEqual(asc.writes, [])
+
     def test_stops_before_any_write_when_only_the_live_app_info_is_listed(self):
         asc = Locked("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"])
         self.apply(asc)
@@ -269,6 +274,8 @@ class Publishable(asc_module.ASC):
 
     def call(self, method, path, body=None, raw=None, headers=None, **query):
         self.log.append((method, path))
+        if method != "GET" and path in getattr(self, "refuse", ()):
+            return 409, {"errors": [{"title": "STATE_ERROR", "detail": "refused by the fake"}]}
         if method != "GET":
             if path == "appScreenshots":
                 return 201, {"data": {"id": "shot", "attributes": {"uploadOperations": []}}}
@@ -313,9 +320,9 @@ class ApplyWritesTests(unittest.TestCase):
     def test_a_new_version_finds_its_app_info_before_writing_any_copy(self):
         asc = Publishable(["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"], has_version=False)
         self.apply(asc)
+        created = asc.log.index(("POST", "appStoreVersions"))
         first_copy = asc.log.index(("POST", "appStoreVersionLocalizations"))
-        self.assertLess(asc.log.index(("POST", "appStoreVersions")), asc.log.index(("GET", "apps/app1/appInfos")))
-        self.assertLess(asc.log.index(("GET", "apps/app1/appInfos")), first_copy)
+        self.assertIn(("GET", "apps/app1/appInfos"), asc.log[created:first_copy])
         self.assertEqual(asc.writes_to("appInfos/"), ["appInfos/info1"])
 
     def test_a_new_version_without_an_app_info_stops_before_writing_any_copy(self):
@@ -323,13 +330,21 @@ class ApplyWritesTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.apply(asc)
         self.assertEqual([path for method, path in asc.log if method != "GET"], ["appStoreVersions"])
-        self.assertEqual(asc.log.count(("GET", "apps/app1/appInfos")), 6)
+        self.assertEqual(asc.log[asc.log.index(("POST", "appStoreVersions")):].count(("GET", "apps/app1/appInfos")), 6)
 
-    def test_a_new_version_stops_polling_once_its_app_info_is_in_review(self):
-        asc = Publishable(["READY_FOR_DISTRIBUTION", "WAITING_FOR_REVIEW"], has_version=False)
-        with self.assertRaises(SystemExit):
+    def test_creates_no_version_while_an_approved_one_waits_for_release(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION", "PENDING_RELEASE"], has_version=False)
+        with self.assertRaises(SystemExit) as stop:
             self.apply(asc)
-        self.assertEqual(asc.log.count(("GET", "apps/app1/appInfos")), 1)
+        self.assertEqual([path for method, path in asc.log if method != "GET"], [])
+        self.assertIn("waits for release", str(stop.exception.code))
+
+    def test_a_refused_new_version_fails_the_run(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION"], has_version=False)
+        asc.refuse = {"appStoreVersions"}
+        with self.assertRaises(SystemExit) as stop:
+            self.apply(asc)
+        self.assertIn("refused the new version", str(stop.exception.code))
 
     def test_a_new_version_without_an_app_info_says_it_was_created(self):
         with self.assertRaises(SystemExit) as stop:
@@ -350,6 +365,15 @@ class PlanTests(unittest.TestCase):
         self.assertIn("app info: locked", out)
         self.assertNotIn("from review", out)
 
+    def test_finds_a_version_in_review(self):
+        self.assertIn("remove the submission from review", self.plan("IN_REVIEW", ["READY_FOR_DISTRIBUTION", "IN_REVIEW"]))
+
+    def test_warns_that_no_version_can_be_created_while_one_waits_for_release(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            asc_module.plan(Publishable(["READY_FOR_DISTRIBUTION", "PENDING_RELEASE"], has_version=False), argparse.Namespace(build=None, release="manual"))
+        self.assertIn("would stop before creating one", out.getvalue())
+
     def test_advises_removing_the_submission_while_it_waits_for_review(self):
         self.assertIn("remove the submission from review", self.plan("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"]))
 
@@ -361,6 +385,9 @@ class LockedAdviceTests(unittest.TestCase):
 
     def test_names_an_approved_version_waiting_for_release(self):
         self.assertIn("waits for release", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION", "PENDING_RELEASE"]))
+
+    def test_a_waiting_release_wins_over_a_just_created_version(self):
+        self.assertNotIn("re-run", asc_module.locked_app_info_advice(["PENDING_RELEASE"], created=True))
 
     def test_a_review_lock_wins_over_a_just_created_version(self):
         self.assertIn("from review", asc_module.locked_app_info_advice(["IN_REVIEW"], created=True))

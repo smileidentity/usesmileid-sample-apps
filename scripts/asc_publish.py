@@ -192,12 +192,13 @@ def has_live_version(asc: ASC, app_id: str) -> bool:
 EDITABLE_STATES = ("PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "WAITING_FOR_REVIEW")
 # A version waiting for review is still found, so apply stops on it instead of creating another; Apple locks it and its app info.
 LOCKED_FOR_REVIEW = ("WAITING_FOR_REVIEW", "IN_REVIEW")
+AWAITING_RELEASE = ("PENDING_RELEASE", "ACCEPTED")
 APP_INFO_EDITABLE_STATES = tuple(state for state in EDITABLE_STATES if state not in LOCKED_FOR_REVIEW)
 
 
 def editable_version(asc: ASC, app_id: str) -> dict | None:
     versions = asc.get(f"apps/{app_id}/appStoreVersions", **{
-        "filter[appStoreState]": ",".join(EDITABLE_STATES),
+        "filter[appStoreState]": ",".join(EDITABLE_STATES + ("IN_REVIEW",)),
         "fields[appStoreVersions]": "versionString,appStoreState,releaseType,build", "include": "build", "fields[builds]": "version",
     })
     return versions["data"][0] if versions["data"] else None
@@ -216,7 +217,11 @@ def plan(asc: ASC, args):
             info, states = find_app_info(asc, a["id"])
             print(f"app info: {'writable' if info else 'locked — apply would stop before writing: ' + locked_app_info_advice(states)} (states {states})")
     else:
-        print("editable version: none — apply would create one")
+        _, states = find_app_info(asc, a["id"])
+        if any(state in LOCKED_FOR_REVIEW + AWAITING_RELEASE for state in states):
+            print(f"editable version: none — apply would stop before creating one: {locked_app_info_advice(states)} (states {states})")
+        else:
+            print("editable version: none — apply would create one")
     if args.build:
         b = build_by_number(asc, a["id"], args.build)
         print(f"build {args.build}: {b['attributes']['processingState']}, marketing version {b['attributes']['version_string']}" if b else f"build {args.build}: NOT FOUND")
@@ -323,10 +328,10 @@ def locked_app_info_advice(states: list, created: bool = False) -> str:
     """What to do when no app info can be written, judged from the states App Store Connect lists."""
     if any(state in LOCKED_FOR_REVIEW for state in states):
         return "remove the submission from review first"
+    if any(state in AWAITING_RELEASE for state in states):
+        return "release or remove the approved version that waits for release first"
     if created:
         return "the new version was created, but App Store Connect has not listed its app info yet; re-run apply"
-    if any(state in ("PENDING_RELEASE", "ACCEPTED") for state in states):
-        return "release or remove the approved version that waits for release first"
     return "App Store Connect lists no editable app info for this version"
 
 
@@ -336,7 +341,7 @@ def editable_app_info(asc: ASC, app_id: str, attempts: int = 1, delay: float = 5
         info, states = find_app_info(asc, app_id)
         if info is not None:
             return info
-        if any(state in LOCKED_FOR_REVIEW for state in states):
+        if any(state in LOCKED_FOR_REVIEW + AWAITING_RELEASE for state in states):
             break
         if attempt + 1 < attempts:
             time.sleep(delay)
@@ -374,9 +379,15 @@ def apply(asc: ASC, args):
         asc.write("PATCH", f"appStoreVersions/{v['id']}", {"data": {"type": "appStoreVersions", "id": v["id"], "attributes": attrs}},
                   f"version {v['attributes']['versionString']} → {version_string or v['attributes']['versionString']}, release {release}")
     else:
-        v = asc.write("POST", "appStoreVersions", {"data": {"type": "appStoreVersions",
+        _, states = find_app_info(asc, app_id)
+        if any(state in LOCKED_FOR_REVIEW + AWAITING_RELEASE for state in states):
+            sys.exit(f"no version can be created: {locked_app_info_advice(states)}; App Store Connect lists the app infos as {states}")
+        created = asc.write("POST", "appStoreVersions", {"data": {"type": "appStoreVersions",
             "attributes": {"platform": "IOS", "versionString": version_string, "releaseType": release, "copyright": COPYRIGHT},
-            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}, f"create version {version_string}")["data"]
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}, f"create version {version_string}")
+        if created is None:
+            sys.exit("App Store Connect refused the new version")
+        v = created["data"]
         info = editable_app_info(asc, app_id, attempts=6, created=True)
     vid = v["id"]
 
