@@ -189,8 +189,9 @@ def has_live_version(asc: ASC, app_id: str) -> bool:
     return bool(asc.get(f"apps/{app_id}/appStoreVersions", **{"filter[appStoreState]": "READY_FOR_SALE,PENDING_DEVELOPER_RELEASE,PROCESSING_FOR_APP_STORE", "limit": "1"})["data"])
 
 
-# The states in which a version, and the app info that rides with it, can still be written.
 EDITABLE_STATES = ("PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "WAITING_FOR_REVIEW")
+# Apple locks the app info once its version waits for review, unlike the version itself.
+APP_INFO_EDITABLE_STATES = tuple(state for state in EDITABLE_STATES if state != "WAITING_FOR_REVIEW")
 
 
 def editable_version(asc: ASC, app_id: str) -> dict | None:
@@ -310,9 +311,9 @@ def editable_app_info(asc: ASC, app_id: str) -> dict:
     infos = asc.get(f"apps/{app_id}/appInfos", **{"fields[appInfos]": "state,appStoreState"})["data"]
     states = [i["attributes"].get("state") or i["attributes"].get("appStoreState") for i in infos]
     for candidate, state in zip(infos, states):
-        if state in EDITABLE_STATES:
+        if state in APP_INFO_EDITABLE_STATES:
             return candidate
-    sys.exit(f"no app info can be written; App Store Connect lists them as {states}")
+    sys.exit(f"no app info can be written (remove a waiting submission from review first); App Store Connect lists them as {states}")
 
 
 def set_age_rating(asc: ASC, app_info_id: str) -> None:

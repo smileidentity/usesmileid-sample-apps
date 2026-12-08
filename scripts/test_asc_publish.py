@@ -254,6 +254,11 @@ class EditableAppInfoTests(unittest.TestCase):
         asc = AppInfos([info("pending", "PENDING_RELEASE"), info("next", "DEVELOPER_REJECTED")])
         self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
 
+    def test_fails_the_run_while_the_submission_waits_for_review(self):
+        asc = AppInfos([info("live", "READY_FOR_DISTRIBUTION"), info("queued", "WAITING_FOR_REVIEW")])
+        with self.assertRaises(SystemExit):
+            asc_module.editable_app_info(asc, "app1")
+
     def test_fails_the_run_when_no_state_is_given(self):
         with self.assertRaises(SystemExit):
             asc_module.editable_app_info(AppInfos([info("unknown", None)]), "app1")
