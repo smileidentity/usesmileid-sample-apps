@@ -210,7 +210,7 @@ def plan(asc: ASC, args):
         build = (v.get("relationships", {}).get("build", {}).get("data") or {}).get("id")
         print(f"editable version: {v['attributes']['versionString']} ({v['attributes']['appStoreState']}, release {v['attributes']['releaseType']}, build {'attached' if build else 'none'})")
         info, states = find_app_info(asc, a["id"])
-        print(f"app info: {'writable' if info else 'locked — apply would stop before writing; remove the submission from review first'} (states {states})")
+        print(f"app info: {'writable' if info else 'locked — apply would stop before writing: ' + locked_app_info_advice(states)} (states {states})")
     else:
         print("editable version: none — apply would create one")
     if args.build:
@@ -315,7 +315,14 @@ def find_app_info(asc: ASC, app_id: str) -> tuple[dict | None, list]:
     return next((i for i, state in zip(infos, states) if state in APP_INFO_EDITABLE_STATES), None), states
 
 
-def editable_app_info(asc: ASC, app_id: str, attempts: int = 1, delay: float = 5.0) -> dict:
+def locked_app_info_advice(states: list) -> str:
+    """What to do when no app info can be written, judged from the states App Store Connect lists."""
+    if any(state in ("WAITING_FOR_REVIEW", "IN_REVIEW") for state in states):
+        return "remove the submission from review first"
+    return "App Store Connect lists no editable app info for this version yet; re-run apply"
+
+
+def editable_app_info(asc: ASC, app_id: str, attempts: int = 1, delay: float = 5.0, context: str = "") -> dict:
     """The app info to write, asking up to `attempts` times and failing the run when Apple has locked every one."""
     for attempt in range(attempts):
         info, states = find_app_info(asc, app_id)
@@ -323,7 +330,7 @@ def editable_app_info(asc: ASC, app_id: str, attempts: int = 1, delay: float = 5
             return info
         if attempt + 1 < attempts:
             time.sleep(delay)
-    sys.exit(f"no app info can be written (remove a waiting submission from review first); App Store Connect lists them as {states}")
+    sys.exit(f"{context}no app info can be written ({locked_app_info_advice(states)}); App Store Connect lists them as {states}")
 
 
 def set_age_rating(asc: ASC, app_info_id: str) -> None:
@@ -358,7 +365,7 @@ def apply(asc: ASC, args):
         v = asc.write("POST", "appStoreVersions", {"data": {"type": "appStoreVersions",
             "attributes": {"platform": "IOS", "versionString": version_string, "releaseType": release, "copyright": COPYRIGHT},
             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}, f"create version {version_string}")["data"]
-        info = editable_app_info(asc, app_id, attempts=6)
+        info = editable_app_info(asc, app_id, attempts=6, context=f"version {version_string} was created, but ")
     vid = v["id"]
 
     print("version localisation")

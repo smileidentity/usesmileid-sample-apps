@@ -320,13 +320,27 @@ class ApplyWritesTests(unittest.TestCase):
         self.assertEqual([path for method, path in asc.log if method != "GET"], ["appStoreVersions"])
         self.assertEqual(asc.log.count(("GET", "apps/app1/appInfos")), 6)
 
+    def test_a_new_version_without_an_app_info_says_it_was_created(self):
+        with self.assertRaises(SystemExit) as stop:
+            self.apply(Publishable(["READY_FOR_DISTRIBUTION"], has_version=False))
+        self.assertIn("was created", str(stop.exception.code))
+        self.assertNotIn("from review", str(stop.exception.code))
+
 
 class PlanTests(unittest.TestCase):
-    def test_reports_a_locked_app_info(self):
+    def plan(self, version_state: str, info_states: list[str]) -> str:
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            asc_module.plan(Locked("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"]), argparse.Namespace(build=None, release="manual"))
-        self.assertIn("app info: locked", out.getvalue())
+            asc_module.plan(Locked(version_state, info_states), argparse.Namespace(build=None, release="manual"))
+        return out.getvalue()
+
+    def test_reports_a_locked_app_info_without_blaming_review(self):
+        out = self.plan("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"])
+        self.assertIn("app info: locked", out)
+        self.assertNotIn("from review", out)
+
+    def test_advises_removing_the_submission_while_it_waits_for_review(self):
+        self.assertIn("remove the submission from review", self.plan("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "WAITING_FOR_REVIEW"]))
 
 
 def info(info_id: str, state: str | None) -> dict:
