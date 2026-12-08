@@ -353,6 +353,16 @@ class ApplyWritesTests(unittest.TestCase):
         self.assertNotIn("from review", str(stop.exception.code))
 
 
+class SubmitLockTests(unittest.TestCase):
+    def test_writes_nothing_for_a_version_already_in_review(self):
+        for state in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
+            asc = Locked(state, ["READY_FOR_DISTRIBUTION", state])
+            with self.subTest(state), self.assertRaises(SystemExit) as stop:
+                run_submit(asc)
+            self.assertEqual(asc.writes, [])
+            self.assertIn("already submitted", str(stop.exception.code))
+
+
 class PlanTests(unittest.TestCase):
     def plan(self, version_state: str, info_states: list[str]) -> str:
         out = io.StringIO()

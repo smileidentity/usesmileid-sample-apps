@@ -524,6 +524,8 @@ def submit(asc: ASC, args):
     v = editable_version(asc, a["id"])
     if not v:
         sys.exit("no editable version to submit")
+    if v["attributes"]["appStoreState"] in LOCKED_FOR_REVIEW:
+        sys.exit(f"version {v['attributes']['versionString']} is {v['attributes']['appStoreState']}: it is already submitted")
     if not (v.get("relationships", {}).get("build", {}).get("data")):
         sys.exit("the version has no build attached — run apply --build first")
     drafts = [x for x in asc.get("reviewSubmissions", **{"filter[app]": a["id"], "filter[state]": "READY_FOR_REVIEW,UNRESOLVED_ISSUES", "fields[reviewSubmissions]": "state,platform"})["data"]]
