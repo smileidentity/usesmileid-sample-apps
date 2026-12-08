@@ -221,5 +221,35 @@ class AgeRatingTests(unittest.TestCase):
             self.set(AgeRating(refuse=True))
 
 
+
+def info(info_id: str, state: str) -> dict:
+    return {"id": info_id, "attributes": {"appStoreState": state}}
+
+
+class AppInfos(asc_module.ASC):
+    """A client that lists the app's app infos in the order Apple returns them."""
+
+    def __init__(self, infos: list[dict]):
+        self.infos = infos
+
+    def call(self, method, path, body=None, raw=None, headers=None, **query):
+        assert method == "GET" and path == "apps/app1/appInfos", (method, path)
+        return 200, {"data": self.infos}
+
+
+class EditableAppInfoTests(unittest.TestCase):
+    def test_skips_the_live_app_info_listed_first(self):
+        asc = AppInfos([info("live", "READY_FOR_SALE"), info("next", "PREPARE_FOR_SUBMISSION")])
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
+
+    def test_takes_the_only_app_info_of_a_first_release(self):
+        asc = AppInfos([info("first", "PREPARE_FOR_SUBMISSION")])
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "first")
+
+    def test_fails_the_run_when_every_app_info_is_live(self):
+        with self.assertRaises(SystemExit):
+            asc_module.editable_app_info(AppInfos([info("live", "READY_FOR_SALE")]), "app1")
+
+
 if __name__ == "__main__":
     unittest.main()

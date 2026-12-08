@@ -301,6 +301,15 @@ def revoke_new_dev_certs(asc: ASC, args):
 
 # ---- apply ---------------------------------------------------------------------------------------------
 
+def editable_app_info(asc: ASC, app_id: str) -> dict:
+    """The app info that rides with the version being prepared; Apple lists the live, locked one first."""
+    infos = asc.get(f"apps/{app_id}/appInfos", **{"fields[appInfos]": "appStoreState"})["data"]
+    info = next((i for i in infos if i["attributes"].get("appStoreState") != "READY_FOR_SALE"), None)
+    if info is None:
+        sys.exit("every app info is live, so there is no version to write the app information to")
+    return info
+
+
 def set_age_rating(asc: ASC, app_info_id: str) -> None:
     """Write AGE_RATING to the app's age rating declaration, failing the run if Apple refuses it."""
     rating = asc.get(f"appInfos/{app_info_id}/ageRatingDeclaration")["data"]
@@ -349,8 +358,7 @@ def apply(asc: ASC, args):
                         "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}}, f"{LOCALE} copy")["data"]
 
     print("app information")
-    infos = asc.get(f"apps/{app_id}/appInfos", **{"fields[appInfos]": "appStoreState"})["data"]
-    info = infos[0]
+    info = editable_app_info(asc, app_id)
     asc.write("PATCH", f"appInfos/{info['id']}", {"data": {"type": "appInfos", "id": info["id"],
         "relationships": {"primaryCategory": {"data": {"type": "appCategories", "id": PRIMARY_CATEGORY}},
                           "secondaryCategory": {"data": {"type": "appCategories", "id": SECONDARY_CATEGORY}}}}},
