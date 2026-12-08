@@ -248,6 +248,11 @@ class ApplyTests(unittest.TestCase):
         self.apply(asc)
         self.assertEqual(asc.writes, [])
 
+    def test_stops_before_any_write_while_the_version_waits_even_if_its_app_info_lags(self):
+        asc = Locked("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"])
+        self.apply(asc)
+        self.assertEqual(asc.writes, [])
+
     def test_stops_before_any_write_when_only_the_live_app_info_is_listed(self):
         asc = Locked("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"])
         self.apply(asc)
@@ -320,6 +325,12 @@ class ApplyWritesTests(unittest.TestCase):
         self.assertEqual([path for method, path in asc.log if method != "GET"], ["appStoreVersions"])
         self.assertEqual(asc.log.count(("GET", "apps/app1/appInfos")), 6)
 
+    def test_a_new_version_stops_polling_once_its_app_info_is_in_review(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION", "WAITING_FOR_REVIEW"], has_version=False)
+        with self.assertRaises(SystemExit):
+            self.apply(asc)
+        self.assertEqual(asc.log.count(("GET", "apps/app1/appInfos")), 1)
+
     def test_a_new_version_without_an_app_info_says_it_was_created(self):
         with self.assertRaises(SystemExit) as stop:
             self.apply(Publishable(["READY_FOR_DISTRIBUTION"], has_version=False))
@@ -340,7 +351,19 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn("from review", out)
 
     def test_advises_removing_the_submission_while_it_waits_for_review(self):
-        self.assertIn("remove the submission from review", self.plan("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "WAITING_FOR_REVIEW"]))
+        self.assertIn("remove the submission from review", self.plan("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"]))
+
+
+class LockedAdviceTests(unittest.TestCase):
+    def test_only_a_just_created_version_is_told_to_re_run(self):
+        self.assertIn("re-run apply", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION"], created=True))
+        self.assertNotIn("re-run", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION"]))
+
+    def test_names_an_approved_version_waiting_for_release(self):
+        self.assertIn("waits for release", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION", "PENDING_RELEASE"]))
+
+    def test_a_review_lock_wins_over_a_just_created_version(self):
+        self.assertIn("from review", asc_module.locked_app_info_advice(["IN_REVIEW"], created=True))
 
 
 def info(info_id: str, state: str | None) -> dict:
