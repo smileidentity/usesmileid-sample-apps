@@ -750,7 +750,7 @@ final class UseSmileIDSampleStrings {
       'error_id_number_invalid':
           'That ID number doesn\'t look right. Check it and try again.',
       'error_phone_invalid':
-          'Enter the phone number with its country code, starting with +.',
+          'That phone number doesn\'t look right. Enter it with its country code, starting with +.',
       'error_email_invalid':
           'That email address doesn\'t look right. Check it and try again.',
       'error_contact_required':
@@ -1175,7 +1175,7 @@ final class UseSmileIDSampleStrings {
       'error_id_number_invalid':
           'Ce numéro de pièce semble incorrect. Vérifiez-le et réessayez.',
       'error_phone_invalid':
-          'Saisissez le numéro de téléphone avec son indicatif pays, en commençant par +.',
+          'Ce numéro de téléphone semble incorrect. Saisissez-le avec son indicatif pays, en commençant par +.',
       'error_email_invalid':
           'Cette adresse e-mail semble incorrecte. Vérifiez-la et réessayez.',
       'error_contact_required':
@@ -1599,7 +1599,8 @@ final class UseSmileIDSampleStrings {
       'error_ended_early': 'توقّف هذا التحقق قبل اكتماله.',
       'error_id_number_invalid':
           'يبدو أن رقم الهوية هذا غير صحيح. تحقّق منه وحاول مرة أخرى.',
-      'error_phone_invalid': 'أدخل رقم الهاتف مع رمز البلد، بدءًا بالرمز +.',
+      'error_phone_invalid':
+          'يبدو أن رقم الهاتف هذا غير صحيح. أدخله مع رمز البلد، بدءًا بالرمز +.',
       'error_email_invalid':
           'يبدو أن عنوان البريد الإلكتروني هذا غير صحيح. تحقّق منه وحاول مرة أخرى.',
       'error_contact_required':
@@ -2007,7 +2008,7 @@ final class UseSmileIDSampleStrings {
       'error_id_number_invalid':
           'מספר התעודה הזה לא נראה תקין. בדקו אותו ונסו שוב.',
       'error_phone_invalid':
-          'הזינו את מספר הטלפון עם קידומת המדינה, החל מהסימן +.',
+          'מספר הטלפון הזה לא נראה תקין. הזינו אותו עם קידומת המדינה, החל מהסימן +.',
       'error_email_invalid':
           'כתובת האימייל הזו לא נראית תקינה. בדקו אותה ונסו שוב.',
       'error_contact_required': 'הוסיפו אימייל או מספר טלפון ונסו שוב.',

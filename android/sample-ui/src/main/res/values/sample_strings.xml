@@ -217,7 +217,7 @@
     <string name="sample_error_could_not_start">We couldn\'t start this verification. Please try again, or contact the app\'s support.</string>
     <string name="sample_error_ended_early">This verification stopped before it finished.</string>
     <string name="sample_error_id_number_invalid">That ID number doesn\'t look right. Check it and try again.</string>
-    <string name="sample_error_phone_invalid">Enter the phone number with its country code, starting with +.</string>
+    <string name="sample_error_phone_invalid">That phone number doesn\'t look right. Enter it with its country code, starting with +.</string>
     <string name="sample_error_email_invalid">That email address doesn\'t look right. Check it and try again.</string>
     <string name="sample_error_contact_required">Add an email address or a phone number, then try again.</string>
     <string name="sample_error_service_not_set_up">This service isn\'t set up to complete verifications yet. Please contact the app\'s support.</string>

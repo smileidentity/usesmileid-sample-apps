@@ -32,12 +32,12 @@ object UseSmileIDSampleErrorHandling {
         Row(
             Resolution("emailInvalid", Message.EmailInvalid, Action.FixContact),
             statuses = listOf(400),
-            serverMessageContains = listOf("email' is invalid"),
+            serverMessageContains = listOf("user_details.email' is invalid"),
         ),
         Row(
             Resolution("contactMissing", Message.ContactRequired, Action.FixContact),
             statuses = listOf(400),
-            serverMessageContains = listOf("phone_number is required"),
+            serverMessageContains = listOf("user_details.phone_number is required"),
         ),
         Row(requestInvalid, statuses = listOf(400)),
         Row(Resolution("sessionExpired", Message.SessionExpired, Action.NewSession), statuses = listOf(401)),

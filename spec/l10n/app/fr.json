@@ -226,7 +226,7 @@
   "error_could_not_start": "Nous n’avons pas pu démarrer cette vérification. Veuillez réessayer ou contacter l’assistance de l’application.",
   "error_ended_early": "Cette vérification s’est arrêtée avant la fin.",
   "error_id_number_invalid": "Ce numéro de pièce semble incorrect. Vérifiez-le et réessayez.",
-  "error_phone_invalid": "Saisissez le numéro de téléphone avec son indicatif pays, en commençant par +.",
+  "error_phone_invalid": "Ce numéro de téléphone semble incorrect. Saisissez-le avec son indicatif pays, en commençant par +.",
   "error_email_invalid": "Cette adresse e-mail semble incorrecte. Vérifiez-la et réessayez.",
   "error_contact_required": "Ajoutez une adresse e-mail ou un numéro de téléphone, puis réessayez.",
   "error_service_not_set_up": "Ce service n’est pas encore configuré pour effectuer des vérifications. Veuillez contacter l’assistance de l’application.",

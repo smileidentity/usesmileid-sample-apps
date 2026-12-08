@@ -43,7 +43,7 @@ abstract final class UseSmileIDSampleErrorHandling {
     _Row(
       _Resolution('emailInvalid', _Message.emailInvalid, _Action.fixContact),
       statuses: <int>[400],
-      serverMessageContains: <String>["email' is invalid"],
+      serverMessageContains: <String>["user_details.email' is invalid"],
     ),
     _Row(
       _Resolution(
@@ -52,7 +52,7 @@ abstract final class UseSmileIDSampleErrorHandling {
         _Action.fixContact,
       ),
       statuses: <int>[400],
-      serverMessageContains: <String>['phone_number is required'],
+      serverMessageContains: <String>['user_details.phone_number is required'],
     ),
     _Row(_requestInvalid, statuses: <int>[400]),
     _Row(
