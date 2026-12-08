@@ -221,6 +221,23 @@ class AgeRatingTests(unittest.TestCase):
             self.set(AgeRating(refuse=True))
 
 
+class Waiting(FakeASC):
+    """A client whose editable version is already waiting for review."""
+
+    def read(self, path: str) -> dict:
+        if path == "apps/app1/appStoreVersions":
+            return {"data": [{**VERSION, "attributes": {**VERSION["attributes"], "appStoreState": "WAITING_FOR_REVIEW"}}]}
+        return super().read(path)
+
+
+class ApplyTests(unittest.TestCase):
+    def test_stops_before_any_write_while_the_version_waits_for_review(self):
+        asc = Waiting([])
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            asc_module.apply(asc, argparse.Namespace(build=None, release="manual"))
+        self.assertEqual(asc.writes, [])
+
+
 def info(info_id: str, state: str | None) -> dict:
     return {"id": info_id, "attributes": {"state": state, "appStoreState": None}}
 

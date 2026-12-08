@@ -209,6 +209,8 @@ def plan(asc: ASC, args):
     if v:
         build = (v.get("relationships", {}).get("build", {}).get("data") or {}).get("id")
         print(f"editable version: {v['attributes']['versionString']} ({v['attributes']['appStoreState']}, release {v['attributes']['releaseType']}, build {'attached' if build else 'none'})")
+        if v["attributes"]["appStoreState"] not in APP_INFO_EDITABLE_STATES:
+            print("app info: locked while the version waits for review — apply would stop; remove it from review first")
     else:
         print("editable version: none — apply would create one")
     if args.build:
@@ -336,6 +338,8 @@ def apply(asc: ASC, args):
 
     print("version")
     v = editable_version(asc, app_id)
+    if v and v["attributes"]["appStoreState"] not in APP_INFO_EDITABLE_STATES:
+        sys.exit(f"version {v['attributes']['versionString']} is {v['attributes']['appStoreState']}, so its app info is locked; remove it from review first")
     release = "MANUAL" if args.release == "manual" else "AFTER_APPROVAL"
     if v:
         attrs = {"releaseType": release, "copyright": COPYRIGHT}
