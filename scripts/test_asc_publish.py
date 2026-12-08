@@ -221,21 +221,44 @@ class AgeRatingTests(unittest.TestCase):
             self.set(AgeRating(refuse=True))
 
 
-class Waiting(FakeASC):
-    """A client whose editable version is already waiting for review."""
+class Locked(FakeASC):
+    """A client whose editable version is in `version_state` while every app info is in `info_states`."""
+
+    def __init__(self, version_state: str, info_states: list[str]):
+        super().__init__([])
+        self.version_state = version_state
+        self.info_states = info_states
 
     def read(self, path: str) -> dict:
         if path == "apps/app1/appStoreVersions":
-            return {"data": [{**VERSION, "attributes": {**VERSION["attributes"], "appStoreState": "WAITING_FOR_REVIEW"}}]}
+            return {"data": [{**VERSION, "attributes": {**VERSION["attributes"], "appStoreState": self.version_state}}]}
+        if path == "apps/app1/appInfos":
+            return {"data": [info(f"info{n}", state) for n, state in enumerate(self.info_states)]}
         return super().read(path)
 
 
 class ApplyTests(unittest.TestCase):
-    def test_stops_before_any_write_while_the_version_waits_for_review(self):
-        asc = Waiting([])
+    def apply(self, asc: Locked) -> None:
         with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
             asc_module.apply(asc, argparse.Namespace(build=None, release="manual"))
+
+    def test_stops_before_any_write_while_the_version_waits_for_review(self):
+        asc = Locked("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "WAITING_FOR_REVIEW"])
+        self.apply(asc)
         self.assertEqual(asc.writes, [])
+
+    def test_stops_before_any_write_when_only_the_live_app_info_is_listed(self):
+        asc = Locked("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"])
+        self.apply(asc)
+        self.assertEqual(asc.writes, [])
+
+
+class PlanTests(unittest.TestCase):
+    def test_reports_a_locked_app_info(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            asc_module.plan(Locked("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"]), argparse.Namespace(build=None, release="manual"))
+        self.assertIn("app info: locked", out.getvalue())
 
 
 def info(info_id: str, state: str | None) -> dict:

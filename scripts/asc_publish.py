@@ -209,8 +209,8 @@ def plan(asc: ASC, args):
     if v:
         build = (v.get("relationships", {}).get("build", {}).get("data") or {}).get("id")
         print(f"editable version: {v['attributes']['versionString']} ({v['attributes']['appStoreState']}, release {v['attributes']['releaseType']}, build {'attached' if build else 'none'})")
-        if v["attributes"]["appStoreState"] not in APP_INFO_EDITABLE_STATES:
-            print("app info: locked while the version waits for review — apply would stop; remove it from review first")
+        info, states = find_app_info(asc, a["id"])
+        print(f"app info: {'writable' if info else 'locked — apply would stop before writing; remove the submission from review first'} (states {states})")
     else:
         print("editable version: none — apply would create one")
     if args.build:
@@ -308,14 +308,19 @@ def revoke_new_dev_certs(asc: ASC, args):
 
 # ---- apply ---------------------------------------------------------------------------------------------
 
-def editable_app_info(asc: ASC, app_id: str) -> dict:
-    """The app info that rides with the version being prepared; Apple lists the live, locked one first."""
+def find_app_info(asc: ASC, app_id: str) -> tuple[dict | None, list]:
+    """The app info that rides with the version being prepared, or None, with every app info's state."""
     infos = asc.get(f"apps/{app_id}/appInfos", **{"fields[appInfos]": "state,appStoreState"})["data"]
     states = [i["attributes"].get("state") or i["attributes"].get("appStoreState") for i in infos]
-    for candidate, state in zip(infos, states):
-        if state in APP_INFO_EDITABLE_STATES:
-            return candidate
-    sys.exit(f"no app info can be written (remove a waiting submission from review first); App Store Connect lists them as {states}")
+    return next((i for i, state in zip(infos, states) if state in APP_INFO_EDITABLE_STATES), None), states
+
+
+def editable_app_info(asc: ASC, app_id: str) -> dict:
+    """The app info to write, failing the run when Apple has locked every one; it lists the live one first."""
+    info, states = find_app_info(asc, app_id)
+    if info is None:
+        sys.exit(f"no app info can be written (remove a waiting submission from review first); App Store Connect lists them as {states}")
+    return info
 
 
 def set_age_rating(asc: ASC, app_info_id: str) -> None:
@@ -338,8 +343,8 @@ def apply(asc: ASC, args):
 
     print("version")
     v = editable_version(asc, app_id)
-    if v and v["attributes"]["appStoreState"] not in APP_INFO_EDITABLE_STATES:
-        sys.exit(f"version {v['attributes']['versionString']} is {v['attributes']['appStoreState']}, so its app info is locked; remove it from review first")
+    # A new version brings its own app info, so only an existing one can be checked before the first write.
+    info = editable_app_info(asc, app_id) if v else None
     release = "MANUAL" if args.release == "manual" else "AFTER_APPROVAL"
     if v:
         attrs = {"releaseType": release, "copyright": COPYRIGHT}
@@ -368,7 +373,7 @@ def apply(asc: ASC, args):
                         "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}}, f"{LOCALE} copy")["data"]
 
     print("app information")
-    info = editable_app_info(asc, app_id)
+    info = info or editable_app_info(asc, app_id)
     asc.write("PATCH", f"appInfos/{info['id']}", {"data": {"type": "appInfos", "id": info["id"],
         "relationships": {"primaryCategory": {"data": {"type": "appCategories", "id": PRIMARY_CATEGORY}},
                           "secondaryCategory": {"data": {"type": "appCategories", "id": SECONDARY_CATEGORY}}}}},
