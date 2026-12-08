@@ -15,6 +15,7 @@ import io
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -219,6 +220,246 @@ class AgeRatingTests(unittest.TestCase):
     def test_a_refused_age_rating_fails_the_run(self):
         with self.assertRaises(SystemExit):
             self.set(AgeRating(refuse=True))
+
+
+class Locked(FakeASC):
+    """A client whose editable version is in `version_state` while every app info is in `info_states`."""
+
+    def __init__(self, version_state: str, info_states: list[str]):
+        super().__init__([])
+        self.version_state = version_state
+        self.info_states = info_states
+
+    def read(self, path: str) -> dict:
+        if path == "apps/app1/appStoreVersions":
+            return {"data": [{**VERSION, "attributes": {**VERSION["attributes"], "appStoreState": self.version_state}}]}
+        if path == "apps/app1/appInfos":
+            return {"data": [info(f"info{n}", state) for n, state in enumerate(self.info_states)]}
+        return super().read(path)
+
+
+class ApplyTests(unittest.TestCase):
+    def apply(self, asc: Locked) -> None:
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            asc_module.apply(asc, argparse.Namespace(build=None, release="manual"))
+
+    def test_stops_before_any_write_while_the_version_waits_for_review(self):
+        asc = Locked("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "WAITING_FOR_REVIEW"])
+        self.apply(asc)
+        self.assertEqual(asc.writes, [])
+
+    def test_stops_before_any_write_while_the_version_waits_even_if_its_app_info_lags(self):
+        asc = Locked("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"])
+        self.apply(asc)
+        self.assertEqual(asc.writes, [])
+
+    def test_stops_before_any_write_while_the_version_is_in_review(self):
+        asc = Locked("IN_REVIEW", ["READY_FOR_DISTRIBUTION", "IN_REVIEW"])
+        self.apply(asc)
+        self.assertEqual(asc.writes, [])
+
+    def test_stops_before_any_write_when_only_the_live_app_info_is_listed(self):
+        asc = Locked("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"])
+        self.apply(asc)
+        self.assertEqual(asc.writes, [])
+
+
+class Publishable(asc_module.ASC):
+    """A client that answers every read apply makes and logs reads and writes in the order they happen."""
+
+    def __init__(self, info_states: list[str], has_version: bool = True):
+        self.info_states = info_states
+        self.has_version = has_version
+        self.log: list[tuple[str, str]] = []
+
+    def call(self, method, path, body=None, raw=None, headers=None, **query):
+        self.log.append((method, path))
+        if method != "GET" and path in getattr(self, "refuse", ()):
+            return 409, {"errors": [{"title": "STATE_ERROR", "detail": "refused by the fake"}]}
+        if method != "GET":
+            if path == "appScreenshots":
+                return 201, {"data": {"id": "shot", "attributes": {"uploadOperations": []}}}
+            return (201 if method == "POST" else 200), {"data": {"id": "written"}}
+        if path == "apps":
+            return 200, {"data": [APP]}
+        if path == "apps/app1/appStoreVersions":
+            editable = "PREPARE_FOR_SUBMISSION" in query.get("filter[appStoreState]", "")
+            return 200, {"data": [VERSION] if self.has_version or not editable else []}
+        if path == "apps/app1/appInfos":
+            return 200, {"data": [info(f"info{n}", state) for n, state in enumerate(self.info_states)]}
+        if path.endswith("/ageRatingDeclaration"):
+            return 200, {"data": {"id": "rating1"}}
+        if path == "apps/app1/appPricePoints":
+            return 200, {"data": [{"id": "free", "attributes": {"customerPrice": "0.0"}}]}
+        if path == "territories":
+            return 200, {"data": [{"id": "USA"}]}
+        if path.endswith("/appStoreReviewDetail"):
+            return 200, {"data": None}
+        if path.endswith(("Localizations", "/appScreenshotSets", "/appScreenshots")) or path == "reviewSubmissions":
+            return 200, {"data": [], "included": []}
+        raise AssertionError(f"unexpected read {path}")
+
+    def writes_to(self, prefix: str) -> list[str]:
+        return [path for method, path in self.log if method != "GET" and path.startswith(prefix)]
+
+
+REVIEW_CONTACT = {"ASC_REVIEW_NAME": "Placeholder Reviewer", "ASC_REVIEW_PHONE": "+10000000000", "ASC_REVIEW_EMAIL": "review@example.com"}
+
+
+class ApplyWritesTests(unittest.TestCase):
+    def apply(self, asc: Publishable) -> None:
+        with contextlib.redirect_stdout(io.StringIO()), mock.patch.dict(os.environ, REVIEW_CONTACT):
+            asc_module.apply(asc, argparse.Namespace(build=None, release="manual"))
+
+    def test_writes_the_editable_app_info_and_never_the_live_one(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"])
+        self.apply(asc)
+        self.assertEqual(asc.writes_to("appInfos/"), ["appInfos/info1"])
+        self.assertNotIn("info0", " ".join(path for _, path in asc.log if not path.startswith("apps/app1/appInfos")))
+
+    def test_a_new_version_finds_its_app_info_before_writing_any_copy(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"], has_version=False)
+        self.apply(asc)
+        created = asc.log.index(("POST", "appStoreVersions"))
+        first_copy = asc.log.index(("POST", "appStoreVersionLocalizations"))
+        self.assertIn(("GET", "apps/app1/appInfos"), asc.log[created:first_copy])
+        self.assertEqual(asc.writes_to("appInfos/"), ["appInfos/info1"])
+
+    def test_a_new_version_without_an_app_info_stops_before_writing_any_copy(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION"], has_version=False)
+        with self.assertRaises(SystemExit):
+            self.apply(asc)
+        self.assertEqual([path for method, path in asc.log if method != "GET"], ["appStoreVersions"])
+        self.assertEqual(asc.log[asc.log.index(("POST", "appStoreVersions")):].count(("GET", "apps/app1/appInfos")), 6)
+
+    def test_creates_no_version_while_an_approved_one_waits_for_release(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION", "PENDING_RELEASE"], has_version=False)
+        with self.assertRaises(SystemExit) as stop:
+            self.apply(asc)
+        self.assertEqual([path for method, path in asc.log if method != "GET"], [])
+        self.assertIn("waits for release", str(stop.exception.code))
+
+    def test_a_refused_new_version_fails_the_run(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION"], has_version=False)
+        asc.refuse = {"appStoreVersions"}
+        with self.assertRaises(SystemExit) as stop:
+            self.apply(asc)
+        self.assertIn("refused the new version", str(stop.exception.code))
+
+    def test_a_new_version_without_an_app_info_says_to_re_run(self):
+        with self.assertRaises(SystemExit) as stop:
+            self.apply(Publishable(["READY_FOR_DISTRIBUTION"], has_version=False))
+        self.assertIn("re-run apply", str(stop.exception.code))
+        self.assertNotIn("from review", str(stop.exception.code))
+
+
+class SubmitLockTests(unittest.TestCase):
+    def test_writes_nothing_for_a_version_already_in_review(self):
+        for state in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
+            asc = Locked(state, ["READY_FOR_DISTRIBUTION", state])
+            with self.subTest(state), self.assertRaises(SystemExit) as stop:
+                run_submit(asc)
+            self.assertEqual(asc.writes, [])
+            self.assertIn("already submitted", str(stop.exception.code))
+
+
+class PlanTests(unittest.TestCase):
+    def plan(self, version_state: str, info_states: list[str]) -> str:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            asc_module.plan(Locked(version_state, info_states), argparse.Namespace(build=None, release="manual"))
+        return out.getvalue()
+
+    def test_reports_a_locked_app_info_without_blaming_review(self):
+        out = self.plan("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"])
+        self.assertIn("app info: locked", out)
+        self.assertNotIn("from review", out)
+
+    def test_finds_a_version_in_review(self):
+        self.assertIn("remove the submission from review", self.plan("IN_REVIEW", ["READY_FOR_DISTRIBUTION", "IN_REVIEW"]))
+
+    def test_warns_that_no_version_can_be_created_while_one_waits_for_release(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            asc_module.plan(Publishable(["READY_FOR_DISTRIBUTION", "PENDING_RELEASE"], has_version=False), argparse.Namespace(build=None, release="manual"))
+        self.assertIn("would stop before creating one", out.getvalue())
+
+    def test_advises_removing_the_submission_while_it_waits_for_review(self):
+        self.assertIn("remove the submission from review", self.plan("WAITING_FOR_REVIEW", ["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"]))
+
+
+class LockedAdviceTests(unittest.TestCase):
+    def test_a_missing_app_info_is_told_to_wait_and_re_run(self):
+        self.assertIn("re-run apply", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION"]))
+
+    def test_names_an_approved_version_waiting_for_release(self):
+        self.assertIn("waits for release", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION", "PENDING_RELEASE"]))
+
+    def test_a_lock_that_will_not_clear_is_not_told_to_re_run(self):
+        for state in ("PENDING_RELEASE", "IN_REVIEW"):
+            self.assertNotIn("re-run", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION", state]))
+
+
+def info(info_id: str, state: str | None) -> dict:
+    return {"id": info_id, "attributes": {"state": state}}
+
+
+class AppInfos(asc_module.ASC):
+    """A client that lists the app's app infos in the order Apple returns them."""
+
+    def __init__(self, infos: list[dict], listed_after: int = 0):
+        self.infos = infos
+        self.listed_after = listed_after
+        self.reads = 0
+
+    def call(self, method, path, body=None, raw=None, headers=None, **query):
+        assert method == "GET" and path == "apps/app1/appInfos", (method, path)
+        assert "state" in query.get("fields[appInfos]", "").split(","), query
+        self.reads += 1
+        return 200, {"data": self.infos if self.reads > self.listed_after else self.infos[:1]}
+
+
+class EditableAppInfoTests(unittest.TestCase):
+    def test_skips_the_live_app_info_listed_first(self):
+        asc = AppInfos([info("live", "READY_FOR_DISTRIBUTION"), info("next", "PREPARE_FOR_SUBMISSION")])
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
+
+    def test_waits_for_an_app_info_that_app_store_connect_lists_late(self):
+        asc = AppInfos([info("live", "READY_FOR_DISTRIBUTION"), info("next", "PREPARE_FOR_SUBMISSION")], listed_after=2)
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
+        self.assertEqual(asc.reads, 3)
+
+    def test_takes_the_only_app_info_of_a_first_release(self):
+        asc = AppInfos([info("first", "PREPARE_FOR_SUBMISSION")])
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "first")
+
+    def test_fails_the_run_when_every_app_info_is_live(self):
+        with self.assertRaises(SystemExit):
+            asc_module.editable_app_info(AppInfos([info("live", "READY_FOR_DISTRIBUTION")]), "app1")
+
+    def test_skips_a_locked_app_info_that_is_not_on_sale(self):
+        asc = AppInfos([info("pending", "PENDING_RELEASE"), info("next", "DEVELOPER_REJECTED")])
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
+
+    def test_fails_the_run_while_the_submission_waits_for_review(self):
+        asc = AppInfos([info("live", "READY_FOR_DISTRIBUTION"), info("queued", "WAITING_FOR_REVIEW")])
+        with self.assertRaises(SystemExit):
+            asc_module.editable_app_info(asc, "app1")
+
+    def test_fails_the_run_when_no_state_is_given(self):
+        with self.assertRaises(SystemExit):
+            asc_module.editable_app_info(AppInfos([info("unknown", None)]), "app1")
+
+    def test_ignores_the_deprecated_state_field(self):
+        legacy = {"id": "legacy", "attributes": {"appStoreState": "PREPARE_FOR_SUBMISSION"}}
+        with self.assertRaises(SystemExit):
+            asc_module.editable_app_info(AppInfos([legacy]), "app1")
+
+
+def setUpModule():
+    patcher = mock.patch.object(asc_module.time, "sleep")
+    patcher.start()
+    unittest.addModuleCleanup(patcher.stop)
 
 
 if __name__ == "__main__":
