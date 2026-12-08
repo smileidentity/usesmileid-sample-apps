@@ -319,8 +319,8 @@ def revoke_new_dev_certs(asc: ASC, args):
 
 def find_app_info(asc: ASC, app_id: str) -> tuple[dict | None, list]:
     """The app info that rides with the version being prepared, or None, with every app info's state."""
-    infos = asc.get(f"apps/{app_id}/appInfos", **{"fields[appInfos]": "state,appStoreState"})["data"]
-    states = [i["attributes"].get("state") or i["attributes"].get("appStoreState") for i in infos]
+    infos = asc.get(f"apps/{app_id}/appInfos", **{"fields[appInfos]": "state"})["data"]
+    states = [i["attributes"].get("state") for i in infos]
     return next((i for i, state in zip(infos, states) if state in APP_INFO_EDITABLE_STATES), None), states
 
 

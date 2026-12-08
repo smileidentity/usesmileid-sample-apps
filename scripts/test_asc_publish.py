@@ -404,7 +404,7 @@ class LockedAdviceTests(unittest.TestCase):
 
 
 def info(info_id: str, state: str | None) -> dict:
-    return {"id": info_id, "attributes": {"state": state, "appStoreState": None}}
+    return {"id": info_id, "attributes": {"state": state}}
 
 
 class AppInfos(asc_module.ASC):
@@ -445,10 +445,10 @@ class EditableAppInfoTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             asc_module.editable_app_info(AppInfos([info("unknown", None)]), "app1")
 
-    def test_falls_back_to_the_deprecated_state_field(self):
+    def test_ignores_the_deprecated_state_field(self):
         legacy = {"id": "legacy", "attributes": {"appStoreState": "PREPARE_FOR_SUBMISSION"}}
-        asc = AppInfos([{"id": "live", "attributes": {"appStoreState": "READY_FOR_SALE"}}, legacy])
-        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "legacy")
+        with self.assertRaises(SystemExit):
+            asc_module.editable_app_info(AppInfos([legacy]), "app1")
 
 
 if __name__ == "__main__":
