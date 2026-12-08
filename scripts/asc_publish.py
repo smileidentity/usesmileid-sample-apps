@@ -315,12 +315,15 @@ def find_app_info(asc: ASC, app_id: str) -> tuple[dict | None, list]:
     return next((i for i, state in zip(infos, states) if state in APP_INFO_EDITABLE_STATES), None), states
 
 
-def editable_app_info(asc: ASC, app_id: str) -> dict:
-    """The app info to write, failing the run when Apple has locked every one; it lists the live one first."""
-    info, states = find_app_info(asc, app_id)
-    if info is None:
-        sys.exit(f"no app info can be written (remove a waiting submission from review first); App Store Connect lists them as {states}")
-    return info
+def editable_app_info(asc: ASC, app_id: str, attempts: int = 1, delay: float = 5.0) -> dict:
+    """The app info to write, asking up to `attempts` times and failing the run when Apple has locked every one."""
+    for attempt in range(attempts):
+        info, states = find_app_info(asc, app_id)
+        if info is not None:
+            return info
+        if attempt + 1 < attempts:
+            time.sleep(delay)
+    sys.exit(f"no app info can be written (remove a waiting submission from review first); App Store Connect lists them as {states}")
 
 
 def set_age_rating(asc: ASC, app_info_id: str) -> None:
@@ -343,7 +346,6 @@ def apply(asc: ASC, args):
 
     print("version")
     v = editable_version(asc, app_id)
-    # A new version brings its own app info, so only an existing one can be checked before the first write.
     info = editable_app_info(asc, app_id) if v else None
     release = "MANUAL" if args.release == "manual" else "AFTER_APPROVAL"
     if v:
@@ -356,6 +358,7 @@ def apply(asc: ASC, args):
         v = asc.write("POST", "appStoreVersions", {"data": {"type": "appStoreVersions",
             "attributes": {"platform": "IOS", "versionString": version_string, "releaseType": release, "copyright": COPYRIGHT},
             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}, f"create version {version_string}")["data"]
+        info = editable_app_info(asc, app_id, attempts=6)
     vid = v["id"]
 
     print("version localisation")
@@ -373,7 +376,6 @@ def apply(asc: ASC, args):
                         "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}}, f"{LOCALE} copy")["data"]
 
     print("app information")
-    info = info or editable_app_info(asc, app_id)
     asc.write("PATCH", f"appInfos/{info['id']}", {"data": {"type": "appInfos", "id": info["id"],
         "relationships": {"primaryCategory": {"data": {"type": "appCategories", "id": PRIMARY_CATEGORY}},
                           "secondaryCategory": {"data": {"type": "appCategories", "id": SECONDARY_CATEGORY}}}}},

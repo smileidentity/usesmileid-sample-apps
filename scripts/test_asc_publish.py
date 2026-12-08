@@ -15,6 +15,7 @@ import io
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -251,6 +252,73 @@ class ApplyTests(unittest.TestCase):
         asc = Locked("PREPARE_FOR_SUBMISSION", ["READY_FOR_DISTRIBUTION"])
         self.apply(asc)
         self.assertEqual(asc.writes, [])
+
+
+class Publishable(asc_module.ASC):
+    """A client that answers every read apply makes and logs reads and writes in the order they happen."""
+
+    def __init__(self, info_states: list[str], has_version: bool = True):
+        self.info_states = info_states
+        self.has_version = has_version
+        self.log: list[tuple[str, str]] = []
+
+    def call(self, method, path, body=None, raw=None, headers=None, **query):
+        self.log.append((method, path))
+        if method != "GET":
+            if path == "appScreenshots":
+                return 201, {"data": {"id": "shot", "attributes": {"uploadOperations": []}}}
+            return (201 if method == "POST" else 200), {"data": {"id": "written"}}
+        if path == "apps":
+            return 200, {"data": [APP]}
+        if path == "apps/app1/appStoreVersions":
+            editable = "PREPARE_FOR_SUBMISSION" in query.get("filter[appStoreState]", "")
+            return 200, {"data": [VERSION] if self.has_version or not editable else []}
+        if path == "apps/app1/appInfos":
+            return 200, {"data": [info(f"info{n}", state) for n, state in enumerate(self.info_states)]}
+        if path.endswith("/ageRatingDeclaration"):
+            return 200, {"data": {"id": "rating1"}}
+        if path == "apps/app1/appPricePoints":
+            return 200, {"data": [{"id": "free", "attributes": {"customerPrice": "0.0"}}]}
+        if path == "territories":
+            return 200, {"data": [{"id": "USA"}]}
+        if path.endswith("/appStoreReviewDetail"):
+            return 200, {"data": None}
+        if path.endswith(("Localizations", "/appScreenshotSets", "/appScreenshots")) or path == "reviewSubmissions":
+            return 200, {"data": [], "included": []}
+        raise AssertionError(f"unexpected read {path}")
+
+    def writes_to(self, prefix: str) -> list[str]:
+        return [path for method, path in self.log if method != "GET" and path.startswith(prefix)]
+
+
+REVIEW_CONTACT = {"ASC_REVIEW_NAME": "Placeholder Reviewer", "ASC_REVIEW_PHONE": "+10000000000", "ASC_REVIEW_EMAIL": "review@example.com"}
+
+
+class ApplyWritesTests(unittest.TestCase):
+    def apply(self, asc: Publishable) -> None:
+        with contextlib.redirect_stdout(io.StringIO()), mock.patch.dict(os.environ, REVIEW_CONTACT), mock.patch.object(asc_module.time, "sleep"):
+            asc_module.apply(asc, argparse.Namespace(build=None, release="manual"))
+
+    def test_writes_the_editable_app_info_and_never_the_live_one(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"])
+        self.apply(asc)
+        self.assertEqual(asc.writes_to("appInfos/"), ["appInfos/info1"])
+        self.assertNotIn("info0", " ".join(path for _, path in asc.log if not path.startswith("apps/app1/appInfos")))
+
+    def test_a_new_version_finds_its_app_info_before_writing_any_copy(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION", "PREPARE_FOR_SUBMISSION"], has_version=False)
+        self.apply(asc)
+        first_copy = asc.log.index(("POST", "appStoreVersionLocalizations"))
+        self.assertLess(asc.log.index(("POST", "appStoreVersions")), asc.log.index(("GET", "apps/app1/appInfos")))
+        self.assertLess(asc.log.index(("GET", "apps/app1/appInfos")), first_copy)
+        self.assertEqual(asc.writes_to("appInfos/"), ["appInfos/info1"])
+
+    def test_a_new_version_without_an_app_info_stops_before_writing_any_copy(self):
+        asc = Publishable(["READY_FOR_DISTRIBUTION"], has_version=False)
+        with self.assertRaises(SystemExit):
+            self.apply(asc)
+        self.assertEqual([path for method, path in asc.log if method != "GET"], ["appStoreVersions"])
+        self.assertEqual(asc.log.count(("GET", "apps/app1/appInfos")), 6)
 
 
 class PlanTests(unittest.TestCase):
