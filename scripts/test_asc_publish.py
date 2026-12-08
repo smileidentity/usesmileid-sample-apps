@@ -221,9 +221,8 @@ class AgeRatingTests(unittest.TestCase):
             self.set(AgeRating(refuse=True))
 
 
-
-def info(info_id: str, state: str) -> dict:
-    return {"id": info_id, "attributes": {"appStoreState": state}}
+def info(info_id: str, state: str | None) -> dict:
+    return {"id": info_id, "attributes": {"state": state, "appStoreState": None}}
 
 
 class AppInfos(asc_module.ASC):
@@ -234,12 +233,13 @@ class AppInfos(asc_module.ASC):
 
     def call(self, method, path, body=None, raw=None, headers=None, **query):
         assert method == "GET" and path == "apps/app1/appInfos", (method, path)
+        assert "state" in query.get("fields[appInfos]", "").split(","), query
         return 200, {"data": self.infos}
 
 
 class EditableAppInfoTests(unittest.TestCase):
     def test_skips_the_live_app_info_listed_first(self):
-        asc = AppInfos([info("live", "READY_FOR_SALE"), info("next", "PREPARE_FOR_SUBMISSION")])
+        asc = AppInfos([info("live", "READY_FOR_DISTRIBUTION"), info("next", "PREPARE_FOR_SUBMISSION")])
         self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
 
     def test_takes_the_only_app_info_of_a_first_release(self):
@@ -248,7 +248,20 @@ class EditableAppInfoTests(unittest.TestCase):
 
     def test_fails_the_run_when_every_app_info_is_live(self):
         with self.assertRaises(SystemExit):
-            asc_module.editable_app_info(AppInfos([info("live", "READY_FOR_SALE")]), "app1")
+            asc_module.editable_app_info(AppInfos([info("live", "READY_FOR_DISTRIBUTION")]), "app1")
+
+    def test_skips_a_locked_app_info_that_is_not_on_sale(self):
+        asc = AppInfos([info("pending", "PENDING_RELEASE"), info("next", "DEVELOPER_REJECTED")])
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
+
+    def test_fails_the_run_when_no_state_is_given(self):
+        with self.assertRaises(SystemExit):
+            asc_module.editable_app_info(AppInfos([info("unknown", None)]), "app1")
+
+    def test_falls_back_to_the_deprecated_state_field(self):
+        legacy = {"id": "legacy", "attributes": {"appStoreState": "PREPARE_FOR_SUBMISSION"}}
+        asc = AppInfos([{"id": "live", "attributes": {"appStoreState": "READY_FOR_SALE"}}, legacy])
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "legacy")
 
 
 if __name__ == "__main__":

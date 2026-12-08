@@ -189,9 +189,13 @@ def has_live_version(asc: ASC, app_id: str) -> bool:
     return bool(asc.get(f"apps/{app_id}/appStoreVersions", **{"filter[appStoreState]": "READY_FOR_SALE,PENDING_DEVELOPER_RELEASE,PROCESSING_FOR_APP_STORE", "limit": "1"})["data"])
 
 
+# The states in which a version, and the app info that rides with it, can still be written.
+EDITABLE_STATES = ("PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "WAITING_FOR_REVIEW")
+
+
 def editable_version(asc: ASC, app_id: str) -> dict | None:
     versions = asc.get(f"apps/{app_id}/appStoreVersions", **{
-        "filter[appStoreState]": "PREPARE_FOR_SUBMISSION,READY_FOR_REVIEW,DEVELOPER_REJECTED,REJECTED,METADATA_REJECTED,WAITING_FOR_REVIEW",
+        "filter[appStoreState]": ",".join(EDITABLE_STATES),
         "fields[appStoreVersions]": "versionString,appStoreState,releaseType,build", "include": "build", "fields[builds]": "version",
     })
     return versions["data"][0] if versions["data"] else None
@@ -303,11 +307,12 @@ def revoke_new_dev_certs(asc: ASC, args):
 
 def editable_app_info(asc: ASC, app_id: str) -> dict:
     """The app info that rides with the version being prepared; Apple lists the live, locked one first."""
-    infos = asc.get(f"apps/{app_id}/appInfos", **{"fields[appInfos]": "appStoreState"})["data"]
-    info = next((i for i in infos if i["attributes"].get("appStoreState") != "READY_FOR_SALE"), None)
-    if info is None:
-        sys.exit("every app info is live, so there is no version to write the app information to")
-    return info
+    infos = asc.get(f"apps/{app_id}/appInfos", **{"fields[appInfos]": "state,appStoreState"})["data"]
+    states = [i["attributes"].get("state") or i["attributes"].get("appStoreState") for i in infos]
+    for candidate, state in zip(infos, states):
+        if state in EDITABLE_STATES:
+            return candidate
+    sys.exit(f"no app info can be written; App Store Connect lists them as {states}")
 
 
 def set_age_rating(asc: ASC, app_info_id: str) -> None:
