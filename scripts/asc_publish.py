@@ -324,18 +324,16 @@ def find_app_info(asc: ASC, app_id: str) -> tuple[dict | None, list]:
     return next((i for i, state in zip(infos, states) if state in APP_INFO_EDITABLE_STATES), None), states
 
 
-def locked_app_info_advice(states: list, created: bool = False) -> str:
+def locked_app_info_advice(states: list) -> str:
     """What to do when no app info can be written, judged from the states App Store Connect lists."""
     if any(state in LOCKED_FOR_REVIEW for state in states):
         return "remove the submission from review first"
     if any(state in AWAITING_RELEASE for state in states):
         return "release or remove the approved version that waits for release first"
-    if created:
-        return "the new version was created, but App Store Connect has not listed its app info yet; re-run apply"
-    return "App Store Connect lists no editable app info for this version"
+    return "App Store Connect has not listed an editable app info for this version yet; wait a minute and re-run apply"
 
 
-def editable_app_info(asc: ASC, app_id: str, attempts: int = 1, delay: float = 5.0, created: bool = False) -> dict:
+def editable_app_info(asc: ASC, app_id: str, attempts: int = 6, delay: float = 5.0) -> dict:
     """The app info to write, asking up to `attempts` times unless a review lock shows, and failing the run when none can be written."""
     for attempt in range(attempts):
         info, states = find_app_info(asc, app_id)
@@ -345,7 +343,7 @@ def editable_app_info(asc: ASC, app_id: str, attempts: int = 1, delay: float = 5
             break
         if attempt + 1 < attempts:
             time.sleep(delay)
-    sys.exit(f"no app info can be written: {locked_app_info_advice(states, created)}; App Store Connect lists them as {states}")
+    sys.exit(f"no app info can be written: {locked_app_info_advice(states)}; App Store Connect lists them as {states}")
 
 
 def set_age_rating(asc: ASC, app_info_id: str) -> None:
@@ -388,7 +386,7 @@ def apply(asc: ASC, args):
         if created is None:
             sys.exit("App Store Connect refused the new version")
         v = created["data"]
-        info = editable_app_info(asc, app_id, attempts=6, created=True)
+        info = editable_app_info(asc, app_id)
     vid = v["id"]
 
     print("version localisation")

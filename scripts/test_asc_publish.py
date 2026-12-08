@@ -308,7 +308,7 @@ REVIEW_CONTACT = {"ASC_REVIEW_NAME": "Placeholder Reviewer", "ASC_REVIEW_PHONE":
 
 class ApplyWritesTests(unittest.TestCase):
     def apply(self, asc: Publishable) -> None:
-        with contextlib.redirect_stdout(io.StringIO()), mock.patch.dict(os.environ, REVIEW_CONTACT), mock.patch.object(asc_module.time, "sleep"):
+        with contextlib.redirect_stdout(io.StringIO()), mock.patch.dict(os.environ, REVIEW_CONTACT):
             asc_module.apply(asc, argparse.Namespace(build=None, release="manual"))
 
     def test_writes_the_editable_app_info_and_never_the_live_one(self):
@@ -346,10 +346,10 @@ class ApplyWritesTests(unittest.TestCase):
             self.apply(asc)
         self.assertIn("refused the new version", str(stop.exception.code))
 
-    def test_a_new_version_without_an_app_info_says_it_was_created(self):
+    def test_a_new_version_without_an_app_info_says_to_re_run(self):
         with self.assertRaises(SystemExit) as stop:
             self.apply(Publishable(["READY_FOR_DISTRIBUTION"], has_version=False))
-        self.assertIn("was created", str(stop.exception.code))
+        self.assertIn("re-run apply", str(stop.exception.code))
         self.assertNotIn("from review", str(stop.exception.code))
 
 
@@ -389,18 +389,15 @@ class PlanTests(unittest.TestCase):
 
 
 class LockedAdviceTests(unittest.TestCase):
-    def test_only_a_just_created_version_is_told_to_re_run(self):
-        self.assertIn("re-run apply", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION"], created=True))
-        self.assertNotIn("re-run", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION"]))
+    def test_a_missing_app_info_is_told_to_wait_and_re_run(self):
+        self.assertIn("re-run apply", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION"]))
 
     def test_names_an_approved_version_waiting_for_release(self):
         self.assertIn("waits for release", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION", "PENDING_RELEASE"]))
 
-    def test_a_waiting_release_wins_over_a_just_created_version(self):
-        self.assertNotIn("re-run", asc_module.locked_app_info_advice(["PENDING_RELEASE"], created=True))
-
-    def test_a_review_lock_wins_over_a_just_created_version(self):
-        self.assertIn("from review", asc_module.locked_app_info_advice(["IN_REVIEW"], created=True))
+    def test_a_lock_that_will_not_clear_is_not_told_to_re_run(self):
+        for state in ("PENDING_RELEASE", "IN_REVIEW"):
+            self.assertNotIn("re-run", asc_module.locked_app_info_advice(["READY_FOR_DISTRIBUTION", state]))
 
 
 def info(info_id: str, state: str | None) -> dict:
@@ -410,19 +407,27 @@ def info(info_id: str, state: str | None) -> dict:
 class AppInfos(asc_module.ASC):
     """A client that lists the app's app infos in the order Apple returns them."""
 
-    def __init__(self, infos: list[dict]):
+    def __init__(self, infos: list[dict], listed_after: int = 0):
         self.infos = infos
+        self.listed_after = listed_after
+        self.reads = 0
 
     def call(self, method, path, body=None, raw=None, headers=None, **query):
         assert method == "GET" and path == "apps/app1/appInfos", (method, path)
         assert "state" in query.get("fields[appInfos]", "").split(","), query
-        return 200, {"data": self.infos}
+        self.reads += 1
+        return 200, {"data": self.infos if self.reads > self.listed_after else self.infos[:1]}
 
 
 class EditableAppInfoTests(unittest.TestCase):
     def test_skips_the_live_app_info_listed_first(self):
         asc = AppInfos([info("live", "READY_FOR_DISTRIBUTION"), info("next", "PREPARE_FOR_SUBMISSION")])
         self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
+
+    def test_waits_for_an_app_info_that_app_store_connect_lists_late(self):
+        asc = AppInfos([info("live", "READY_FOR_DISTRIBUTION"), info("next", "PREPARE_FOR_SUBMISSION")], listed_after=2)
+        self.assertEqual(asc_module.editable_app_info(asc, "app1")["id"], "next")
+        self.assertEqual(asc.reads, 3)
 
     def test_takes_the_only_app_info_of_a_first_release(self):
         asc = AppInfos([info("first", "PREPARE_FOR_SUBMISSION")])
@@ -449,6 +454,12 @@ class EditableAppInfoTests(unittest.TestCase):
         legacy = {"id": "legacy", "attributes": {"appStoreState": "PREPARE_FOR_SUBMISSION"}}
         with self.assertRaises(SystemExit):
             asc_module.editable_app_info(AppInfos([legacy]), "app1")
+
+
+def setUpModule():
+    patcher = mock.patch.object(asc_module.time, "sleep")
+    patcher.start()
+    unittest.addModuleCleanup(patcher.stop)
 
 
 if __name__ == "__main__":
