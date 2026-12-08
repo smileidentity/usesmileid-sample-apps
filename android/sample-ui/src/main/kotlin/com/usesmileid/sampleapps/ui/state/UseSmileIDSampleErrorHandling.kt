@@ -37,7 +37,7 @@ object UseSmileIDSampleErrorHandling {
         Row(
             Resolution("contactMissing", Message.ContactRequired, Action.FixContact),
             statuses = listOf(400),
-            serverMessageContains = listOf("user_details.phone_number is required"),
+            serverMessageContains = listOf("user_details.phone_number is required", "user_details.email is required"),
         ),
         Row(requestInvalid, statuses = listOf(400)),
         Row(Resolution("sessionExpired", Message.SessionExpired, Action.NewSession), statuses = listOf(401)),

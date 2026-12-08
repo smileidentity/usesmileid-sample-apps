@@ -60,7 +60,7 @@ const submissionRows: readonly Row[] = [
   {
     resolution: resolution('contactMissing', Message.ContactRequired, Action.FixContact),
     statuses: [400],
-    serverMessageContains: ['user_details.phone_number is required'],
+    serverMessageContains: ['user_details.phone_number is required', 'user_details.email is required'],
   },
   { resolution: requestInvalid, statuses: [400] },
   { resolution: resolution('sessionExpired', Message.SessionExpired, Action.NewSession), statuses: [401] },

@@ -52,7 +52,10 @@ abstract final class UseSmileIDSampleErrorHandling {
         _Action.fixContact,
       ),
       statuses: <int>[400],
-      serverMessageContains: <String>['user_details.phone_number is required'],
+      serverMessageContains: <String>[
+        'user_details.phone_number is required',
+        'user_details.email is required',
+      ],
     ),
     _Row(_requestInvalid, statuses: <int>[400]),
     _Row(
