@@ -24,6 +24,21 @@ object UseSmileIDSampleErrorHandling {
             statuses = listOf(400),
             serverMessageContains = listOf("callback"),
         ),
+        Row(
+            Resolution("phoneInvalid", Message.PhoneInvalid, Action.FixContact),
+            statuses = listOf(400),
+            serverMessageContains = listOf("user_details.phone_number' is invalid"),
+        ),
+        Row(
+            Resolution("emailInvalid", Message.EmailInvalid, Action.FixContact),
+            statuses = listOf(400),
+            serverMessageContains = listOf("user_details.email' is invalid"),
+        ),
+        Row(
+            Resolution("contactMissing", Message.ContactRequired, Action.FixContact),
+            statuses = listOf(400),
+            serverMessageContains = listOf("user_details.phone_number is required", "user_details.email is required"),
+        ),
         Row(requestInvalid, statuses = listOf(400)),
         Row(Resolution("sessionExpired", Message.SessionExpired, Action.NewSession), statuses = listOf(401)),
         Row(Resolution("insufficientBalance", Message.ServiceUnavailable, Action.Exit), statuses = listOf(402)),

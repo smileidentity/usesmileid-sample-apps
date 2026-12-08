@@ -223,6 +223,9 @@ type Key =
   | 'error_could_not_start'
   | 'error_ended_early'
   | 'error_id_number_invalid'
+  | 'error_phone_invalid'
+  | 'error_email_invalid'
+  | 'error_contact_required'
   | 'error_service_not_set_up'
   | 'error_session_expired'
   | 'error_service_unavailable'
@@ -247,6 +250,7 @@ type Key =
   | 'error_not_verified'
   | 'error_action_retake_photo'
   | 'error_action_edit_id_number'
+  | 'error_action_edit_details'
   | 'error_action_start_again'
   | 'error_action_close'
   | 'error_title_not_completed'
@@ -1243,6 +1247,18 @@ export class UseSmileIDSampleStrings {
     return this.values.error_id_number_invalid;
   }
 
+  get errorPhoneInvalid(): string {
+    return this.values.error_phone_invalid;
+  }
+
+  get errorEmailInvalid(): string {
+    return this.values.error_email_invalid;
+  }
+
+  get errorContactRequired(): string {
+    return this.values.error_contact_required;
+  }
+
   get errorServiceNotSetUp(): string {
     return this.values.error_service_not_set_up;
   }
@@ -1337,6 +1353,10 @@ export class UseSmileIDSampleStrings {
 
   get errorActionEditIdNumber(): string {
     return this.values.error_action_edit_id_number;
+  }
+
+  get errorActionEditDetails(): string {
+    return this.values.error_action_edit_details;
   }
 
   get errorActionStartAgain(): string {
@@ -2030,6 +2050,9 @@ const byLanguage: Record<UseSmileIDSampleLanguage, Readonly<Record<Key, string>>
     error_could_not_start: 'We couldn\'t start this verification. Please try again, or contact the app\'s support.',
     error_ended_early: 'This verification stopped before it finished.',
     error_id_number_invalid: 'That ID number doesn\'t look right. Check it and try again.',
+    error_phone_invalid: 'That phone number wasn\'t accepted. Check it\'s correct and includes the country code, starting with +, then edit your details and try again.',
+    error_email_invalid: 'That email address wasn\'t accepted. Check it\'s correct, then edit your details and try again.',
+    error_contact_required: 'Add an email address or a phone number to your details, then try again.',
     error_service_not_set_up: 'This service isn\'t set up to complete verifications yet. Please contact the app\'s support.',
     error_session_expired: 'Your session has expired. Please start again.',
     error_service_unavailable: 'This service is temporarily unavailable. Please try again later.',
@@ -2054,6 +2077,7 @@ const byLanguage: Record<UseSmileIDSampleLanguage, Readonly<Record<Key, string>>
     error_not_verified: 'We couldn\'t verify your identity.',
     error_action_retake_photo: 'Retake photo',
     error_action_edit_id_number: 'Edit ID number',
+    error_action_edit_details: 'Edit details',
     error_action_start_again: 'Start again',
     error_action_close: 'Close',
     error_title_not_completed: 'Verification not completed',
@@ -2390,6 +2414,9 @@ const byLanguage: Record<UseSmileIDSampleLanguage, Readonly<Record<Key, string>>
     error_could_not_start: 'Nous n’avons pas pu démarrer cette vérification. Veuillez réessayer ou contacter l’assistance de l’application.',
     error_ended_early: 'Cette vérification s’est arrêtée avant la fin.',
     error_id_number_invalid: 'Ce numéro de pièce semble incorrect. Vérifiez-le et réessayez.',
+    error_phone_invalid: 'Ce numéro de téléphone n\'a pas été accepté. Vérifiez qu\'il est correct et qu\'il inclut l\'indicatif pays, en commençant par +, puis modifiez vos informations et réessayez.',
+    error_email_invalid: 'Cette adresse e-mail n\'a pas été acceptée. Vérifiez qu\'elle est correcte, puis modifiez vos informations et réessayez.',
+    error_contact_required: 'Ajoutez une adresse e-mail ou un numéro de téléphone à vos informations, puis réessayez.',
     error_service_not_set_up: 'Ce service n’est pas encore configuré pour effectuer des vérifications. Veuillez contacter l’assistance de l’application.',
     error_session_expired: 'Votre session a expiré. Veuillez recommencer.',
     error_service_unavailable: 'Ce service est temporairement indisponible. Veuillez réessayer plus tard.',
@@ -2414,6 +2441,7 @@ const byLanguage: Record<UseSmileIDSampleLanguage, Readonly<Record<Key, string>>
     error_not_verified: 'Nous n’avons pas pu vérifier votre identité.',
     error_action_retake_photo: 'Reprendre la photo',
     error_action_edit_id_number: 'Modifier le numéro de pièce',
+    error_action_edit_details: 'Modifier les informations',
     error_action_start_again: 'Recommencer',
     error_action_close: 'Fermer',
     error_title_not_completed: 'Vérification non terminée',
@@ -2750,6 +2778,9 @@ const byLanguage: Record<UseSmileIDSampleLanguage, Readonly<Record<Key, string>>
     error_could_not_start: 'تعذّر علينا بدء عملية التحقق هذه. يُرجى المحاولة مرة أخرى أو التواصل مع دعم التطبيق.',
     error_ended_early: 'توقّف هذا التحقق قبل اكتماله.',
     error_id_number_invalid: 'يبدو أن رقم الهوية هذا غير صحيح. تحقّق منه وحاول مرة أخرى.',
+    error_phone_invalid: 'لم يُقبل رقم الهاتف هذا. تحقّق من صحته ومن أنه يتضمّن رمز البلد بدءًا بالرمز +، ثم عدّل بياناتك وحاول مرة أخرى.',
+    error_email_invalid: 'لم يُقبل عنوان البريد الإلكتروني هذا. تحقّق من صحته، ثم عدّل بياناتك وحاول مرة أخرى.',
+    error_contact_required: 'أضف بريدًا إلكترونيًا أو رقم هاتف إلى بياناتك، ثم حاول مرة أخرى.',
     error_service_not_set_up: 'هذه الخدمة غير مهيّأة بعد لإتمام عمليات التحقق. يُرجى التواصل مع دعم التطبيق.',
     error_session_expired: 'انتهت صلاحية جلستك. يُرجى البدء من جديد.',
     error_service_unavailable: 'هذه الخدمة غير متاحة مؤقتًا. يُرجى المحاولة لاحقًا.',
@@ -2774,6 +2805,7 @@ const byLanguage: Record<UseSmileIDSampleLanguage, Readonly<Record<Key, string>>
     error_not_verified: 'تعذّر علينا التحقق من هويتك.',
     error_action_retake_photo: 'إعادة التقاط الصورة',
     error_action_edit_id_number: 'تعديل رقم الهوية',
+    error_action_edit_details: 'تعديل البيانات',
     error_action_start_again: 'البدء من جديد',
     error_action_close: 'إغلاق',
     error_title_not_completed: 'لم يكتمل التحقق',
@@ -3110,6 +3142,9 @@ const byLanguage: Record<UseSmileIDSampleLanguage, Readonly<Record<Key, string>>
     error_could_not_start: 'לא הצלחנו להתחיל את האימות הזה. נסו שוב או פנו לתמיכה של האפליקציה.',
     error_ended_early: 'האימות הזה נעצר לפני שהסתיים.',
     error_id_number_invalid: 'מספר התעודה הזה לא נראה תקין. בדקו אותו ונסו שוב.',
+    error_phone_invalid: 'מספר הטלפון הזה לא התקבל. בדקו שהוא נכון ושהוא כולל את קידומת המדינה, החל מהסימן +, ואז ערכו את הפרטים ונסו שוב.',
+    error_email_invalid: 'כתובת האימייל הזו לא התקבלה. בדקו שהיא נכונה, ואז ערכו את הפרטים ונסו שוב.',
+    error_contact_required: 'הוסיפו אימייל או מספר טלפון לפרטים שלכם ונסו שוב.',
     error_service_not_set_up: 'השירות הזה עדיין לא מוגדר להשלמת אימותים. פנו לתמיכה של האפליקציה.',
     error_session_expired: 'פג תוקף ההפעלה שלכם. התחילו מחדש.',
     error_service_unavailable: 'השירות הזה אינו זמין זמנית. נסו שוב מאוחר יותר.',
@@ -3134,6 +3169,7 @@ const byLanguage: Record<UseSmileIDSampleLanguage, Readonly<Record<Key, string>>
     error_not_verified: 'לא הצלחנו לאמת את זהותכם.',
     error_action_retake_photo: 'צילום מחדש',
     error_action_edit_id_number: 'עריכת מספר התעודה',
+    error_action_edit_details: 'עריכת הפרטים',
     error_action_start_again: 'התחלה מחדש',
     error_action_close: 'סגירה',
     error_title_not_completed: 'האימות לא הושלם',

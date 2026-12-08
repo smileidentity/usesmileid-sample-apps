@@ -4,6 +4,7 @@ public enum UseSmileIDSampleErrorAction: String, CaseIterable, Sendable {
   case retryLater
   case recapture
   case fixInput
+  case fixContact
   case newSession
   case exit
 
@@ -13,6 +14,7 @@ public enum UseSmileIDSampleErrorAction: String, CaseIterable, Sendable {
     case .retry, .retryLater: "common_try_again"
     case .recapture: "error_action_retake_photo"
     case .fixInput: "error_action_edit_id_number"
+    case .fixContact: "error_action_edit_details"
     case .newSession: "error_action_start_again"
     case .exit: "error_action_close"
     }
@@ -23,7 +25,7 @@ public enum UseSmileIDSampleErrorAction: String, CaseIterable, Sendable {
     switch self {
     case .recapture: 3
     case .newSession: 1
-    case .retry, .retryLater, .fixInput, .exit: nil
+    case .retry, .retryLater, .fixInput, .fixContact, .exit: nil
     }
   }
 }
@@ -33,6 +35,9 @@ public enum UseSmileIDSampleErrorMessage: String, CaseIterable, Sendable {
   case couldNotStart = "error_could_not_start"
   case endedEarly = "error_ended_early"
   case idNumberInvalid = "error_id_number_invalid"
+  case phoneInvalid = "error_phone_invalid"
+  case emailInvalid = "error_email_invalid"
+  case contactRequired = "error_contact_required"
   case serviceNotSetUp = "error_service_not_set_up"
   case sessionExpired = "error_session_expired"
   case serviceUnavailable = "error_service_unavailable"

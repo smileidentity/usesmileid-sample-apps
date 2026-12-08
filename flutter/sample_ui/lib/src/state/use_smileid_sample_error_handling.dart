@@ -35,6 +35,28 @@ abstract final class UseSmileIDSampleErrorHandling {
       statuses: <int>[400],
       serverMessageContains: <String>['callback'],
     ),
+    _Row(
+      _Resolution('phoneInvalid', _Message.phoneInvalid, _Action.fixContact),
+      statuses: <int>[400],
+      serverMessageContains: <String>["user_details.phone_number' is invalid"],
+    ),
+    _Row(
+      _Resolution('emailInvalid', _Message.emailInvalid, _Action.fixContact),
+      statuses: <int>[400],
+      serverMessageContains: <String>["user_details.email' is invalid"],
+    ),
+    _Row(
+      _Resolution(
+        'contactMissing',
+        _Message.contactRequired,
+        _Action.fixContact,
+      ),
+      statuses: <int>[400],
+      serverMessageContains: <String>[
+        'user_details.phone_number is required',
+        'user_details.email is required',
+      ],
+    ),
     _Row(_requestInvalid, statuses: <int>[400]),
     _Row(
       _Resolution(

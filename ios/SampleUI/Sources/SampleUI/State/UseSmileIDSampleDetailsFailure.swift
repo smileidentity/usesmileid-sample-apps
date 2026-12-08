@@ -38,6 +38,9 @@ public extension UseSmileIDSampleErrorMessage {
     case .couldNotStart: UseSmileIDSampleStrings.errorCouldNotStart
     case .endedEarly: UseSmileIDSampleStrings.errorEndedEarly
     case .idNumberInvalid: UseSmileIDSampleStrings.errorIdNumberInvalid
+    case .phoneInvalid: UseSmileIDSampleStrings.errorPhoneInvalid
+    case .emailInvalid: UseSmileIDSampleStrings.errorEmailInvalid
+    case .contactRequired: UseSmileIDSampleStrings.errorContactRequired
     case .serviceNotSetUp: UseSmileIDSampleStrings.errorServiceNotSetUp
     case .sessionExpired: UseSmileIDSampleStrings.errorSessionExpired
     case .serviceUnavailable: UseSmileIDSampleStrings.errorServiceUnavailable

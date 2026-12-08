@@ -215,6 +215,9 @@
 "error_could_not_start" = "Nous n’avons pas pu démarrer cette vérification. Veuillez réessayer ou contacter l’assistance de l’application.";
 "error_ended_early" = "Cette vérification s’est arrêtée avant la fin.";
 "error_id_number_invalid" = "Ce numéro de pièce semble incorrect. Vérifiez-le et réessayez.";
+"error_phone_invalid" = "Ce numéro de téléphone n'a pas été accepté. Vérifiez qu'il est correct et qu'il inclut l'indicatif pays, en commençant par +, puis modifiez vos informations et réessayez.";
+"error_email_invalid" = "Cette adresse e-mail n'a pas été acceptée. Vérifiez qu'elle est correcte, puis modifiez vos informations et réessayez.";
+"error_contact_required" = "Ajoutez une adresse e-mail ou un numéro de téléphone à vos informations, puis réessayez.";
 "error_service_not_set_up" = "Ce service n’est pas encore configuré pour effectuer des vérifications. Veuillez contacter l’assistance de l’application.";
 "error_session_expired" = "Votre session a expiré. Veuillez recommencer.";
 "error_service_unavailable" = "Ce service est temporairement indisponible. Veuillez réessayer plus tard.";
@@ -239,6 +242,7 @@
 "error_not_verified" = "Nous n’avons pas pu vérifier votre identité.";
 "error_action_retake_photo" = "Reprendre la photo";
 "error_action_edit_id_number" = "Modifier le numéro de pièce";
+"error_action_edit_details" = "Modifier les informations";
 "error_action_start_again" = "Recommencer";
 "error_action_close" = "Fermer";
 "error_title_not_completed" = "Vérification non terminée";

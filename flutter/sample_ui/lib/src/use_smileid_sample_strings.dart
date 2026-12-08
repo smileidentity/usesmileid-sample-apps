@@ -321,6 +321,9 @@ final class UseSmileIDSampleStrings {
   String get errorCouldNotStart => _values['error_could_not_start']!;
   String get errorEndedEarly => _values['error_ended_early']!;
   String get errorIdNumberInvalid => _values['error_id_number_invalid']!;
+  String get errorPhoneInvalid => _values['error_phone_invalid']!;
+  String get errorEmailInvalid => _values['error_email_invalid']!;
+  String get errorContactRequired => _values['error_contact_required']!;
   String get errorServiceNotSetUp => _values['error_service_not_set_up']!;
   String get errorSessionExpired => _values['error_session_expired']!;
   String get errorServiceUnavailable => _values['error_service_unavailable']!;
@@ -348,6 +351,7 @@ final class UseSmileIDSampleStrings {
   String get errorNotVerified => _values['error_not_verified']!;
   String get errorActionRetakePhoto => _values['error_action_retake_photo']!;
   String get errorActionEditIdNumber => _values['error_action_edit_id_number']!;
+  String get errorActionEditDetails => _values['error_action_edit_details']!;
   String get errorActionStartAgain => _values['error_action_start_again']!;
   String get errorActionClose => _values['error_action_close']!;
   String get errorTitleNotCompleted => _values['error_title_not_completed']!;
@@ -745,6 +749,12 @@ final class UseSmileIDSampleStrings {
       'error_ended_early': 'This verification stopped before it finished.',
       'error_id_number_invalid':
           'That ID number doesn\'t look right. Check it and try again.',
+      'error_phone_invalid':
+          'That phone number wasn\'t accepted. Check it\'s correct and includes the country code, starting with +, then edit your details and try again.',
+      'error_email_invalid':
+          'That email address wasn\'t accepted. Check it\'s correct, then edit your details and try again.',
+      'error_contact_required':
+          'Add an email address or a phone number to your details, then try again.',
       'error_service_not_set_up':
           'This service isn\'t set up to complete verifications yet. Please contact the app\'s support.',
       'error_session_expired': 'Your session has expired. Please start again.',
@@ -785,6 +795,7 @@ final class UseSmileIDSampleStrings {
       'error_not_verified': 'We couldn\'t verify your identity.',
       'error_action_retake_photo': 'Retake photo',
       'error_action_edit_id_number': 'Edit ID number',
+      'error_action_edit_details': 'Edit details',
       'error_action_start_again': 'Start again',
       'error_action_close': 'Close',
       'error_title_not_completed': 'Verification not completed',
@@ -1163,6 +1174,12 @@ final class UseSmileIDSampleStrings {
       'error_ended_early': 'Cette vérification s’est arrêtée avant la fin.',
       'error_id_number_invalid':
           'Ce numéro de pièce semble incorrect. Vérifiez-le et réessayez.',
+      'error_phone_invalid':
+          'Ce numéro de téléphone n\'a pas été accepté. Vérifiez qu\'il est correct et qu\'il inclut l\'indicatif pays, en commençant par +, puis modifiez vos informations et réessayez.',
+      'error_email_invalid':
+          'Cette adresse e-mail n\'a pas été acceptée. Vérifiez qu\'elle est correcte, puis modifiez vos informations et réessayez.',
+      'error_contact_required':
+          'Ajoutez une adresse e-mail ou un numéro de téléphone à vos informations, puis réessayez.',
       'error_service_not_set_up':
           'Ce service n’est pas encore configuré pour effectuer des vérifications. Veuillez contacter l’assistance de l’application.',
       'error_session_expired': 'Votre session a expiré. Veuillez recommencer.',
@@ -1205,6 +1222,7 @@ final class UseSmileIDSampleStrings {
       'error_not_verified': 'Nous n’avons pas pu vérifier votre identité.',
       'error_action_retake_photo': 'Reprendre la photo',
       'error_action_edit_id_number': 'Modifier le numéro de pièce',
+      'error_action_edit_details': 'Modifier les informations',
       'error_action_start_again': 'Recommencer',
       'error_action_close': 'Fermer',
       'error_title_not_completed': 'Vérification non terminée',
@@ -1581,6 +1599,12 @@ final class UseSmileIDSampleStrings {
       'error_ended_early': 'توقّف هذا التحقق قبل اكتماله.',
       'error_id_number_invalid':
           'يبدو أن رقم الهوية هذا غير صحيح. تحقّق منه وحاول مرة أخرى.',
+      'error_phone_invalid':
+          'لم يُقبل رقم الهاتف هذا. تحقّق من صحته ومن أنه يتضمّن رمز البلد بدءًا بالرمز +، ثم عدّل بياناتك وحاول مرة أخرى.',
+      'error_email_invalid':
+          'لم يُقبل عنوان البريد الإلكتروني هذا. تحقّق من صحته، ثم عدّل بياناتك وحاول مرة أخرى.',
+      'error_contact_required':
+          'أضف بريدًا إلكترونيًا أو رقم هاتف إلى بياناتك، ثم حاول مرة أخرى.',
       'error_service_not_set_up':
           'هذه الخدمة غير مهيّأة بعد لإتمام عمليات التحقق. يُرجى التواصل مع دعم التطبيق.',
       'error_session_expired': 'انتهت صلاحية جلستك. يُرجى البدء من جديد.',
@@ -1622,6 +1646,7 @@ final class UseSmileIDSampleStrings {
       'error_not_verified': 'تعذّر علينا التحقق من هويتك.',
       'error_action_retake_photo': 'إعادة التقاط الصورة',
       'error_action_edit_id_number': 'تعديل رقم الهوية',
+      'error_action_edit_details': 'تعديل البيانات',
       'error_action_start_again': 'البدء من جديد',
       'error_action_close': 'إغلاق',
       'error_title_not_completed': 'لم يكتمل التحقق',
@@ -1982,6 +2007,12 @@ final class UseSmileIDSampleStrings {
       'error_ended_early': 'האימות הזה נעצר לפני שהסתיים.',
       'error_id_number_invalid':
           'מספר התעודה הזה לא נראה תקין. בדקו אותו ונסו שוב.',
+      'error_phone_invalid':
+          'מספר הטלפון הזה לא התקבל. בדקו שהוא נכון ושהוא כולל את קידומת המדינה, החל מהסימן +, ואז ערכו את הפרטים ונסו שוב.',
+      'error_email_invalid':
+          'כתובת האימייל הזו לא התקבלה. בדקו שהיא נכונה, ואז ערכו את הפרטים ונסו שוב.',
+      'error_contact_required':
+          'הוסיפו אימייל או מספר טלפון לפרטים שלכם ונסו שוב.',
       'error_service_not_set_up':
           'השירות הזה עדיין לא מוגדר להשלמת אימותים. פנו לתמיכה של האפליקציה.',
       'error_session_expired': 'פג תוקף ההפעלה שלכם. התחילו מחדש.',
@@ -2015,6 +2046,7 @@ final class UseSmileIDSampleStrings {
       'error_not_verified': 'לא הצלחנו לאמת את זהותכם.',
       'error_action_retake_photo': 'צילום מחדש',
       'error_action_edit_id_number': 'עריכת מספר התעודה',
+      'error_action_edit_details': 'עריכת הפרטים',
       'error_action_start_again': 'התחלה מחדש',
       'error_action_close': 'סגירה',
       'error_title_not_completed': 'האימות לא הושלם',
