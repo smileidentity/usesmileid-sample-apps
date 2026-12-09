@@ -13,5 +13,8 @@ appId: ${APP_ID}
       - back
       - waitForAnimationToEnd:
           timeout: 3000
-- assertVisible:
-    id: "sample_products_screen"
+# A wait, not another press: Products can still be settling.
+- extendedWaitUntil:
+    visible:
+      id: "sample_products_screen"
+    timeout: 10000

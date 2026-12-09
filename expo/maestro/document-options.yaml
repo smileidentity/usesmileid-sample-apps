@@ -1,6 +1,6 @@
 appId: ${APP_ID}
 ---
-# The document form on fixture lists, then the list failing, then Enhanced Document Verification's partner list; entered by link and never typed into (./README.md "Traps").
+# The document form, its failing list, then Enhanced Document Verification's partners; entered by link, typed into only at picker search (./README.md "Traps").
 
 - clearState
 # Retried: Android can kill the process this link starts while it still tears down the cleared one (./README.md "Traps").
@@ -23,8 +23,18 @@ appId: ${APP_ID}
     visible:
       id: "sample_country_option_ZA"
     timeout: 10000
+# The result is tapped with the keyboard still up.
+- tapOn:
+    id: "sample_country_search"
+- inputText: "South"
+- assertNotVisible:
+    id: "sample_country_option_KE"
 - tapOn:
     id: "sample_country_option_ZA"
+- assertVisible:
+    text: ".*South Africa.*"
+    childOf:
+      id: "sample_country_trigger"
 
 # The Green Book is its own row after its parent; the API's 'Others', whose code is empty, is not listed.
 - tapOn:
@@ -37,6 +47,11 @@ appId: ${APP_ID}
     id: "sample_document_option_IDENTITY_CARD"
 - assertNotVisible:
     id: "sample_document_option_"
+- tapOn:
+    id: "sample_document_search"
+- inputText: "Green"
+- assertNotVisible:
+    id: "sample_document_option_PASSPORT"
 - tapOn:
     id: "sample_document_option_IDENTITY_CARD_green_book"
 # The trigger's text is a child node, so the id and the text cannot sit in one selector.

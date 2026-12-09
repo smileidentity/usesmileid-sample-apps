@@ -57,7 +57,9 @@ recover when the keyboard closed — `uiautomator` still saw every field. It hit
 too, and `main`'s own APK, so it was that machine rather than either app; the same flows type
 correctly on a handset. `sdk-flow.yaml` reaches the flow host by a cold link rather than by filling
 the form, which needs no keyboard at all and so cannot meet it. `hideKeyboard` is a back press on
-Android and will pop the route when the keyboard is already down.
+Android and will pop the route when the keyboard is already down. `document-options.yaml` does type,
+into the pickers' search, because a result tapped with the keyboard up is what it exists to cover; if
+it fails on a missing element right after `inputText`, suspect this emulator before the app.
 
 **`uiautomator dump` is unreliable on the ColorOS handset** — it is killed silently and serves
 whatever a previous run left at that path. Maestro drives its own on-device driver and is unaffected,

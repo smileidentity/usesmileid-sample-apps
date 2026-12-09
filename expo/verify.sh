@@ -152,6 +152,8 @@ if runs native; then
       exit 1
     fi
   done
+  echo "==> native top-cutout reader: unit tests"
+  (cd app/android && ./gradlew :use-smile-id-sample-cutout:testDebugUnitTest)
   (cd app/android && ./gradlew assembleRelease)
   echo "==> the release APK keeps and registers the native top-cutout reader"
   python3 "$REPO_ROOT/scripts/test_check_apk_contains.py"

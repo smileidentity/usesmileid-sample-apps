@@ -111,6 +111,10 @@ jobs:
             -PreactNativeArchitectures=x86_64
         working-directory: expo/app/android
 
+      - name: Unit-test the native top-cutout reader
+        run: ./gradlew :use-smile-id-sample-cutout:testDebugUnitTest
+        working-directory: expo/app/android
+
       # An unregistered or missing cutout module fails silently, leaving the header without its gap; the same checks as verify.sh native.
       - name: Check the release keeps and registers the native top-cutout reader
         run: |
@@ -127,10 +131,22 @@ jobs:
       - name: Report the disk left for the emulator
         run: df -h / | tail -1
 
+      # Dependabot can't bump this pin: a version bump changes MAESTRO_SHA256 in the same edit.
       - name: Install Maestro
+        env:
+          MAESTRO_VERSION: 2.13.0
+          MAESTRO_SHA256: ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff
         run: |
-          curl -fsSL https://get.maestro.mobile.dev | bash
-          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+          curl -fsSL -o "$RUNNER_TEMP/maestro.zip" \
+            "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${MAESTRO_VERSION}/maestro.zip"
+          echo "$MAESTRO_SHA256  $RUNNER_TEMP/maestro.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/maestro-dist"
+          echo "$RUNNER_TEMP/maestro-dist/maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Check the flows' syntax
+        run: |
+          maestro --version
+          find expo/maestro -name '*.yaml' -print0 | xargs -0 maestro check-syntax
 
       # The emulator needs nested virtualisation, which is not granted to the runner user by default.
       - name: Enable KVM

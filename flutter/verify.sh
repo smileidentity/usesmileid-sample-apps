@@ -81,6 +81,10 @@ if [ "$PHASE" != checks ]; then
   echo "==> release APKs, one per ABI (minified, resource-shrunk, no app-side keep rules)"
   # Bundled ML Kit ships a native library per ABI, so a single APK carries four and weighs ~117 MB.
   (cd app && flutter build apk --release --split-per-abi)
+
+  # After the build, which writes the Gradle wrapper this checkout doesn't track.
+  echo "==> native shell: unit tests"
+  (cd app/android && ./gradlew --quiet :app:testDebugUnitTest)
 fi
 
 if [ "$PHASE" != android ]; then
