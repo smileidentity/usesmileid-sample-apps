@@ -47,8 +47,18 @@ appId: ${APP_ID}
     id: "sample_country_trigger"
 - assertVisible:
     id: "sample_country_sheet"
+# The result is tapped with the keyboard still up.
+- tapOn:
+    id: "sample_country_search"
+- inputText: "South"
+- assertNotVisible:
+    id: "sample_country_option_KE"
 - tapOn:
     id: "sample_country_option_ZA"
+- assertVisible:
+    text: ".*South Africa.*"
+    childOf:
+      id: "sample_country_trigger"
 
 # The Green Book is its own row after its parent; the API's 'Others', whose code is empty, is not listed.
 - tapOn:
@@ -59,6 +69,11 @@ appId: ${APP_ID}
     id: "sample_document_option_IDENTITY_CARD_green_book"
 - assertNotVisible:
     id: "sample_document_option_"
+- tapOn:
+    id: "sample_document_search"
+- inputText: "Green"
+- assertNotVisible:
+    id: "sample_document_option_PASSPORT"
 - tapOn:
     id: "sample_document_option_IDENTITY_CARD_green_book"
 # The trigger's text is a child node, so the id and the text cannot sit in one selector.
