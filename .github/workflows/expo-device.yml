@@ -111,6 +111,10 @@ jobs:
             -PreactNativeArchitectures=x86_64
         working-directory: expo/app/android
 
+      - name: Unit-test the native top-cutout reader
+        run: ./gradlew :use-smile-id-sample-cutout:testDebugUnitTest
+        working-directory: expo/app/android
+
       # An unregistered or missing cutout module fails silently, leaving the header without its gap; the same checks as verify.sh native.
       - name: Check the release keeps and registers the native top-cutout reader
         run: |

@@ -1,11 +1,9 @@
 package com.usesmileid.sample.cutout
 
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewTreeObserver
-import android.view.WindowInsets
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
@@ -58,19 +56,9 @@ class UseSmileIDSampleCutoutModule : Module() {
     }
 
     private fun read() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
-        val insets = watched?.rootWindowInsets ?: return
-        val present = (insets.displayCutout?.safeInsetTop ?: 0) > 0 && statusBarShown(insets)
+        val present = hasTopCutout(watched?.rootWindowInsets) ?: return
         if (present == topCutout) return
         topCutout = present
         sendEvent("onTopCutoutChange", mapOf("present" to present))
     }
-
-    private fun statusBarShown(insets: WindowInsets): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            insets.isVisible(WindowInsets.Type.statusBars())
-        } else {
-            @Suppress("DEPRECATION")
-            insets.systemWindowInsetTop > 0
-        }
 }
