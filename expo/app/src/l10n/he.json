@@ -125,5 +125,13 @@
   "si_ess_look_up": "סובב את ראשך מעט כלפי מעלה",
   "si_ess_capture_initial_instruction": "מרכז את פניך במסגרת וסובב את ראשך לכיוון החץ.",
   "si_ess_hold_still": "שמור על יציבות…",
-  "si_ess_look_at_camera": "הבט למצלמה"
+  "si_ess_look_at_camera": "הבט למצלמה",
+  "si_validation_error_title": "תקן את הגדרת UseSmileID",
+  "si_validation_error_subtitle": "התהליך לא יכול להתחיל עד שיתוקנו השגיאות שלמטה.",
+  "si_validation_error_fix_label": "תיקון מוצע",
+  "si_validation_error_severity_error": "שגיאה",
+  "si_validation_error_severity_warning": "אזהרה",
+  "si_validation_error_footer": "מסך זה מוצג כי `enableDebugMode` מופעל. האפליקציה שלך מקבלת את אותן הבעיות ב-`onResult` כ-`BuilderValidationException`.",
+  "si_validation_error_errors_count": "{count, plural, one{שגיאה אחת} two{שתי שגיאות} other{{count} שגיאות}}",
+  "si_validation_error_warnings_count": "{count, plural, one{אזהרה אחת} two{שתי אזהרות} other{{count} אזהרות}}"
 }

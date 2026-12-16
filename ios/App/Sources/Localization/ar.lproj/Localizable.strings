@@ -126,3 +126,9 @@
 "si_ess_capture_initial_instruction" = "ضع وجهك في وسط الإطار وأدر رأسك في اتجاه السهم.";
 "si_ess_hold_still" = "حافظ على ثباتك…";
 "si_ess_look_at_camera" = "انظر إلى الكاميرا";
+"si_validation_error_title" = "أصلح إعداد UseSmileID";
+"si_validation_error_subtitle" = "لا يمكن بدء المسار حتى يتم إصلاح الأخطاء أدناه.";
+"si_validation_error_fix_label" = "الإصلاح المقترح";
+"si_validation_error_severity_error" = "خطأ";
+"si_validation_error_severity_warning" = "تحذير";
+"si_validation_error_footer" = "تظهر هذه الشاشة لأن `enableDebugMode` مفعّل. يتلقى تطبيقك نفس المشكلات في `onResult` كـ `BuilderValidationException`.";
