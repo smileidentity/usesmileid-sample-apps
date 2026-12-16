@@ -102,16 +102,16 @@ def validate_sdk(sdk: dict[str, dict[str, str | dict[str, str]]]) -> None:
         for key, value in values.items():
             if not key.startswith("si_"):
                 raise L10nError(f"sdk/{lang}.json {key}: SDK keys start with si_")
-            first_value = sdk[first][key]
-            if isinstance(value, dict) != isinstance(first_value, dict):
-                raise L10nError(f"sdk/{lang}.json {key}: plural shape differs from sdk/{first}.json")
-            if isinstance(value, dict):
-                validate_sdk_plural(lang, key, value)
-                continue
-            if not isinstance(value, str):
+            if not isinstance(value, (str, dict)):
                 raise L10nError(f"sdk/{lang}.json {key}: expected a string or plural object")
-            if set(arguments(value)) != set(arguments(first_value)):
-                raise L10nError(f"sdk/{lang}.json {key}: arguments differ from sdk/{first}.json")
+            first_value = sdk[first][key]
+            if isinstance(value, dict) and isinstance(first_value, dict):
+                validate_sdk_plural(lang, key, value)
+            elif isinstance(value, str) and isinstance(first_value, str):
+                if set(arguments(value)) != set(arguments(first_value)):
+                    raise L10nError(f"sdk/{lang}.json {key}: arguments differ from sdk/{first}.json")
+            else:
+                raise L10nError(f"sdk/{lang}.json {key}: plural shape differs from sdk/{first}.json")
 
 
 def validate_sdk_plural(lang: str, key: str, forms: dict[str, str]) -> None:
@@ -126,6 +126,13 @@ def validate_sdk_plural(lang: str, key: str, forms: dict[str, str]) -> None:
         extra_args = set(arguments(text)) - {"count"}
         if extra_args:
             raise L10nError(f"sdk/{lang}.json {key}.{category}: unsupported plural arguments {sorted(extra_args)}")
+        if text.count("{count}") > 1:
+            raise L10nError(f"sdk/{lang}.json {key}.{category}: {{count}} may appear at most once in a plural form")
+        stripped = text.replace("{count}", "")
+        if "{" in stripped or "}" in stripped:
+            raise L10nError(f"sdk/{lang}.json {key}.{category}: stray brace or unsupported placeholder in plural form")
+        if "#" in stripped:
+            raise L10nError(f"sdk/{lang}.json {key}.{category}: literal '#' is not allowed in plural forms")
     if "count" not in arguments(forms["other"]):
         raise L10nError(f"sdk/{lang}.json {key}.other: plural 'other' form must include {{count}}")
 
@@ -362,17 +369,17 @@ def swift_accessors(data: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def ios_outputs(data: dict) -> dict[str, str]:
+def ios_outputs(data: dict) -> dict[str, str | None]:
     ui = "ios/SampleUI/Sources/SampleUI"
-    outputs = {f"{ui}/UseSmileIDSampleStrings.swift": swift_formatted(swift_accessors(data))}
+    outputs: dict[str, str | None] = {f"{ui}/UseSmileIDSampleStrings.swift": swift_formatted(swift_accessors(data))}
     for language in data["languages"]:
         lang = language["id"]
         outputs[f"{ui}/Resources/{lang}.lproj/Localizable.strings"] = ios_app(data, lang)
         if lang != data["base"]:
             outputs[f"ios/App/Sources/Localization/{lang}.lproj/Localizable.strings"] = ios_sdk(data, lang)
-            stringsdict = ios_sdk_stringsdict(data, lang)
-            if stringsdict is not None:
-                outputs[f"ios/App/Sources/Localization/{lang}.lproj/Localizable.stringsdict"] = stringsdict
+            outputs[f"ios/App/Sources/Localization/{lang}.lproj/Localizable.stringsdict"] = ios_sdk_stringsdict(
+                data, lang
+            )
     return outputs
 
 
@@ -523,8 +530,8 @@ def expo_outputs(data: dict) -> dict[str, str]:
 EMITTERS = {"android": android_outputs, "ios": ios_outputs, "flutter": flutter_outputs, "expo": expo_outputs}
 
 
-def outputs(data: dict, platforms) -> dict[str, str]:
-    result: dict[str, str] = {}
+def outputs(data: dict, platforms) -> dict[str, str | None]:
+    result: dict[str, str | None] = {}
     for platform in platforms:
         result.update(EMITTERS[platform](data))
     return result
@@ -543,9 +550,12 @@ def sync(platforms, check: bool, repo: str = REPO, spec: str = SPEC) -> list[str
             continue
         stale.append(path)
         if not check:
-            os.makedirs(os.path.dirname(target), exist_ok=True)
-            with io.open(target, "w", encoding="utf-8", newline="") as handle:
-                handle.write(content)
+            if content is None:
+                os.remove(target)
+            else:
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                with io.open(target, "w", encoding="utf-8", newline="") as handle:
+                    handle.write(content)
     return stale
 
 

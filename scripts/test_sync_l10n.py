@@ -6,9 +6,11 @@ from __future__ import annotations
 import io
 import json
 import os
+import plistlib
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -158,6 +160,65 @@ class ValidationTest(unittest.TestCase):
             with self.assertRaisesRegex(gen.L10nError, "plural"):
                 gen.load(spec)
 
+    def test_sdk_non_string_value_fails_even_when_first_locale_is_plural(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(
+                tmp,
+                {"en": {"a": "A"}, "fr": {"a": "A"}},
+                sdk={"si_n": {"one": "{count} erreur", "other": "{count} erreurs"}},
+            )
+            write(os.path.join(spec, "languages.json"), {
+                "base": "en",
+                "languages": [
+                    {"id": "en", "androidFolder": "values"},
+                    {"id": "fr", "androidFolder": "values-fr"},
+                    {"id": "ar", "androidFolder": "values-ar"},
+                ],
+            })
+            write(os.path.join(spec, "app", "ar.json"), {"a": "A"})
+            write(os.path.join(spec, "sdk", "ar.json"), {"si_n": None})
+            with self.assertRaisesRegex(gen.L10nError, "expected a string or plural object"):
+                gen.load(spec)
+
+    def test_sdk_plural_with_non_string_form_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(tmp, {"en": {"a": "A"}, "fr": {"a": "A"}}, sdk={"si_n": {"other": 42}})
+            with self.assertRaisesRegex(gen.L10nError, "must be a string"):
+                gen.load(spec)
+
+    def test_sdk_plural_with_unsupported_argument_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(tmp, {"en": {"a": "A"}, "fr": {"a": "A"}}, sdk={"si_n": {"other": "{count} {name}"}})
+            with self.assertRaisesRegex(gen.L10nError, "unsupported plural arguments"):
+                gen.load(spec)
+
+    def test_sdk_plural_without_count_in_other_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(tmp, {"en": {"a": "A"}, "fr": {"a": "A"}}, sdk={"si_n": {"other": "erreurs"}})
+            with self.assertRaisesRegex(gen.L10nError, "must include"):
+                gen.load(spec)
+
+    def test_sdk_plural_with_repeated_count_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(
+                tmp,
+                {"en": {"a": "A"}, "fr": {"a": "A"}},
+                sdk={"si_n": {"other": "{count} sur {count} erreurs"}},
+            )
+            with self.assertRaisesRegex(gen.L10nError, "at most once"):
+                gen.load(spec)
+
+    def test_sdk_plural_with_stray_brace_or_hash_fails(self):
+        for bad, pattern in (
+            ("{count} {broken", "stray brace"),
+            ("{count} {count }", "stray brace"),
+            ("{count} #erreurs", "literal '#'"),
+        ):
+            with self.subTest(bad=bad), tempfile.TemporaryDirectory() as tmp:
+                spec = make_spec(tmp, {"en": {"a": "A"}, "fr": {"a": "A"}}, sdk={"si_n": {"other": bad}})
+                with self.assertRaisesRegex(gen.L10nError, pattern):
+                    gen.load(spec)
+
 
 class EmitterTest(unittest.TestCase):
     def data(self, en: dict, fr: dict, **kwargs) -> dict:
@@ -212,30 +273,43 @@ class EmitterTest(unittest.TestCase):
             {"a": "A"},
             sdk={
                 "si_title": "Titre",
-                "si_count": {"one": "{count} erreur", "other": "{count} erreurs"},
+                "si_count": {"one": "une erreur", "other": "{count} <erreurs> & 100%"},
             },
         )
         android = gen.android_sdk(data, "fr")
         self.assertIn('tools:ignore="ExtraTranslation,MissingDefaultResource"', android)
-        self.assertIn('<plurals name="si_count">', android)
-        self.assertIn('<item quantity="one">%d erreur</item>', android)
-        self.assertIn('<item quantity="other">%d erreurs</item>', android)
-        self.assertNotIn('<string name="si_count">', android)
+        root = ET.fromstring(android)
+        plurals = root.find("plurals[@name='si_count']")
+        self.assertIsNotNone(plurals)
+        items = {item.attrib["quantity"]: item.text for item in plurals.findall("item")}
+        self.assertEqual(items, {"one": "une erreur", "other": "%d <erreurs> & 100%%"})
+        self.assertIsNone(root.find("string[@name='si_count']"))
 
         ios = gen.ios_outputs(data)
         self.assertNotIn('"si_count"', ios["ios/App/Sources/Localization/fr.lproj/Localizable.strings"])
         stringsdict = ios["ios/App/Sources/Localization/fr.lproj/Localizable.stringsdict"]
-        self.assertIn("<key>si_count</key>", stringsdict)
-        self.assertIn("<string>%#@count@</string>", stringsdict)
-        self.assertIn("<key>one</key>", stringsdict)
-        self.assertIn("<string>%ld erreur</string>", stringsdict)
-        self.assertIn("<string>%ld erreurs</string>", stringsdict)
+        self.assertIsNotNone(stringsdict)
+        parsed_plist = plistlib.loads(stringsdict.encode("utf-8"))
+        self.assertEqual(parsed_plist["si_count"]["NSStringLocalizedFormatKey"], "%#@count@")
+        self.assertEqual(parsed_plist["si_count"]["count"]["one"], "une erreur")
+        self.assertEqual(parsed_plist["si_count"]["count"]["other"], "%ld <erreurs> & 100%%")
 
         flutter = json.loads(gen.flutter_outputs(data)["flutter/app/lib/l10n/intl_fr.arb"])
-        self.assertEqual(flutter["si_count"], "{count, plural, one{{count} erreur} other{{count} erreurs}}")
+        self.assertEqual(
+            flutter["si_count"],
+            "{count, plural, one{une erreur} other{{count} <erreurs> & 100%}}",
+        )
 
         expo = json.loads(gen.expo_outputs(data)["expo/app/src/l10n/fr.json"])
-        self.assertEqual(expo["si_count"], "{count, plural, one{{count} erreur} other{{count} erreurs}}")
+        self.assertEqual(
+            expo["si_count"],
+            "{count, plural, one{une erreur} other{{count} <erreurs> & 100%}}",
+        )
+
+    def test_ios_outputs_omits_stringsdict_when_no_plural_keys_exist(self):
+        data = self.data({"a": "A"}, {"a": "A"}, sdk={"si_title": "Titre"})
+        ios = gen.ios_outputs(data)
+        self.assertIsNone(ios["ios/App/Sources/Localization/fr.lproj/Localizable.stringsdict"])
 
 
 class CheckTest(unittest.TestCase):
@@ -246,6 +320,24 @@ class CheckTest(unittest.TestCase):
             self.assertIn("expo/sample-ui/src/use-smile-id-sample-strings.ts", stale)
             gen.sync(["expo"], check=False, repo=tmp, spec=spec)
             self.assertEqual(gen.sync(["expo"], check=True, repo=tmp, spec=spec), [])
+
+    def test_sync_removes_stale_ios_stringsdict_when_plurals_disappear(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(
+                tmp,
+                {"en": {"a": "A"}, "fr": {"a": "Á"}},
+                sdk={"si_count": {"one": "{count} erreur", "other": "{count} erreurs"}},
+            )
+            gen.sync(["ios"], check=False, repo=tmp, spec=spec)
+            stringsdict_rel = "ios/App/Sources/Localization/fr.lproj/Localizable.stringsdict"
+            stringsdict_path = os.path.join(tmp, stringsdict_rel)
+            self.assertTrue(os.path.exists(stringsdict_path))
+
+            write(os.path.join(spec, "sdk", "fr.json"), {"si_title": "Titre"})
+            self.assertIn(stringsdict_rel, gen.sync(["ios"], check=True, repo=tmp, spec=spec))
+            gen.sync(["ios"], check=False, repo=tmp, spec=spec)
+            self.assertFalse(os.path.exists(stringsdict_path))
+            self.assertEqual(gen.sync(["ios"], check=True, repo=tmp, spec=spec), [])
 
 
 if __name__ == "__main__":
