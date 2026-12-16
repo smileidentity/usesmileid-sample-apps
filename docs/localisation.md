@@ -33,12 +33,14 @@ when an output is stale.
 | `spec/l10n/sdk-arguments.json` | Each platform's placeholder for SDK strings that take an argument |
 
 Arguments are named in the source (`{profile}`, `{count}`). The generator writes `%1$s` on Android,
-`%1$@` on iOS, and keeps `{name}` on Flutter and Expo.
+`%1$@` on iOS, and keeps `{name}` on Flutter and Expo. Plural SDK overrides use a CLDR category map
+(`one`, `other`, plus `zero`/`two`/`few`/`many` as the language needs) and emit `<plurals>` on
+Android, `Localizable.stringsdict` on iOS, and ICU plural messages on Flutter and Expo.
 
 | Platform | App strings (in `sample-ui`) | SDK overrides (in the app shell) |
 |---|---|---|
 | Android | `res/values*/sample_strings.xml` and `UseSmileIDSampleStrings.kt` | `res/values-*/sdk_strings.xml`, `res/xml/locales_config.xml` |
-| iOS | `Resources/*.lproj/Localizable.strings` and `UseSmileIDSampleStrings.swift` | `App/Sources/Localization/*.lproj/Localizable.strings` |
+| iOS | `Resources/*.lproj/Localizable.strings` and `UseSmileIDSampleStrings.swift` | `App/Sources/Localization/*.lproj/Localizable.{strings,stringsdict}` |
 | Flutter | `use_smileid_sample_strings.dart` | `app/lib/l10n/intl_*.arb` |
 | Expo | `use-smile-id-sample-strings.ts` | `app/src/l10n/*.json`, registered with `UseSmileIDLocalizations` |
 

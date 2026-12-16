@@ -126,5 +126,13 @@
   "si_ess_look_up": "Tournez légèrement la tête vers le haut",
   "si_ess_capture_initial_instruction": "Centrez votre visage dans le cadre et tournez la tête dans la direction de la flèche.",
   "si_ess_hold_still": "Ne bougez plus…",
-  "si_ess_look_at_camera": "Regardez la caméra"
+  "si_ess_look_at_camera": "Regardez la caméra",
+  "si_validation_error_title": "Corrigez votre configuration UseSmileID",
+  "si_validation_error_subtitle": "Le parcours ne peut pas démarrer tant que les erreurs ci-dessous ne sont pas corrigées.",
+  "si_validation_error_fix_label": "CORRECTION SUGGÉRÉE",
+  "si_validation_error_severity_error": "Erreur",
+  "si_validation_error_severity_warning": "Avertissement",
+  "si_validation_error_footer": "Cet écran s’affiche car `enableDebugMode` est activé. Votre application reçoit les mêmes problèmes dans `onResult` sous forme de `BuilderValidationException`.",
+  "si_validation_error_errors_count": "{count, plural, one{{count} erreur} many{{count} d’erreurs} other{{count} erreurs}}",
+  "si_validation_error_warnings_count": "{count, plural, one{{count} avertissement} many{{count} d’avertissements} other{{count} avertissements}}"
 }

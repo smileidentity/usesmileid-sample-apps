@@ -52,7 +52,9 @@ class CommittedSourceTest(unittest.TestCase):
         data = gen.load()
         for language, strings in data["sdk"].items():
             for key, value in strings.items():
-                self.assertFalse(value.startswith('"') and value.endswith('"'), f"{language} {key}")
+                forms = value.values() if isinstance(value, dict) else [value]
+                for text in forms:
+                    self.assertFalse(text.startswith('"') and text.endswith('"'), f"{language} {key}")
 
     def test_a_trailing_space_survives_on_android_without_literal_quotes(self):
         self.assertEqual(gen.android_escape("Lire les ", formatted=False), '"Lire les "')
@@ -120,6 +122,43 @@ class ValidationTest(unittest.TestCase):
                 gen.load(spec)
 
 
+    def test_sdk_plural_without_other_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(tmp, {"en": {"a": "A"}, "fr": {"a": "A"}}, sdk={"si_n": {"one": "{count} item"}})
+            with self.assertRaisesRegex(gen.L10nError, "other"):
+                gen.load(spec)
+
+    def test_sdk_plural_with_unknown_category_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(
+                tmp,
+                {"en": {"a": "A"}, "fr": {"a": "A"}},
+                sdk={"si_n": {"single": "{count} item", "other": "{count} items"}},
+            )
+            with self.assertRaisesRegex(gen.L10nError, "category"):
+                gen.load(spec)
+
+    def test_sdk_plural_and_string_mismatch_across_languages_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = make_spec(
+                tmp,
+                {"en": {"a": "A"}, "fr": {"a": "A"}},
+                sdk={"si_n": {"one": "{count} erreur", "other": "{count} erreurs"}},
+            )
+            write(os.path.join(spec, "languages.json"), {
+                "base": "en",
+                "languages": [
+                    {"id": "en", "androidFolder": "values"},
+                    {"id": "fr", "androidFolder": "values-fr"},
+                    {"id": "ar", "androidFolder": "values-ar"},
+                ],
+            })
+            write(os.path.join(spec, "app", "ar.json"), {"a": "A"})
+            write(os.path.join(spec, "sdk", "ar.json"), {"si_n": "{count} أخطاء"})
+            with self.assertRaisesRegex(gen.L10nError, "plural"):
+                gen.load(spec)
+
+
 class EmitterTest(unittest.TestCase):
     def data(self, en: dict, fr: dict, **kwargs) -> dict:
         with tempfile.TemporaryDirectory() as tmp:
@@ -166,6 +205,37 @@ class EmitterTest(unittest.TestCase):
         )
         self.assertIn('"si_title" = "%@ veut";', gen.ios_sdk(data, "fr"))
         self.assertIn(">{partnerName} veut<", gen.android_sdk(data, "fr"))
+
+    def test_sdk_plurals_emit_native_forms_on_every_platform(self):
+        data = self.data(
+            {"a": "A"},
+            {"a": "A"},
+            sdk={
+                "si_title": "Titre",
+                "si_count": {"one": "{count} erreur", "other": "{count} erreurs"},
+            },
+        )
+        android = gen.android_sdk(data, "fr")
+        self.assertIn('tools:ignore="ExtraTranslation,MissingDefaultResource"', android)
+        self.assertIn('<plurals name="si_count">', android)
+        self.assertIn('<item quantity="one">%d erreur</item>', android)
+        self.assertIn('<item quantity="other">%d erreurs</item>', android)
+        self.assertNotIn('<string name="si_count">', android)
+
+        ios = gen.ios_outputs(data)
+        self.assertNotIn('"si_count"', ios["ios/App/Sources/Localization/fr.lproj/Localizable.strings"])
+        stringsdict = ios["ios/App/Sources/Localization/fr.lproj/Localizable.stringsdict"]
+        self.assertIn("<key>si_count</key>", stringsdict)
+        self.assertIn("<string>%#@count@</string>", stringsdict)
+        self.assertIn("<key>one</key>", stringsdict)
+        self.assertIn("<string>%ld erreur</string>", stringsdict)
+        self.assertIn("<string>%ld erreurs</string>", stringsdict)
+
+        flutter = json.loads(gen.flutter_outputs(data)["flutter/app/lib/l10n/intl_fr.arb"])
+        self.assertEqual(flutter["si_count"], "{count, plural, one{{count} erreur} other{{count} erreurs}}")
+
+        expo = json.loads(gen.expo_outputs(data)["expo/app/src/l10n/fr.json"])
+        self.assertEqual(expo["si_count"], "{count, plural, one{{count} erreur} other{{count} erreurs}}")
 
 
 class CheckTest(unittest.TestCase):
