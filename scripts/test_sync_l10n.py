@@ -236,6 +236,12 @@ class EmitterTest(unittest.TestCase):
         self.assertIn("var a: String {\n    text(\"a\")\n  }\n", out)
         self.assertIn("func n(count: Int) -> String {\n    String(format: text(\"n\"), count)\n  }\n", out)
 
+    def test_the_swift_accessors_match_the_committed_file_without_a_formatter(self):
+        """So a machine with no swiftformat still writes what the iOS lane checks."""
+        path = os.path.join(gen.REPO, "ios", "SampleUI", "Sources", "SampleUI", "UseSmileIDSampleStrings.swift")
+        with io.open(path, encoding="utf-8") as handle:
+            self.assertEqual(handle.read(), gen.swift_accessors(gen.load()))
+
     def test_an_integer_argument_is_typed_on_every_platform(self):
         data = self.data({"n": "{count} left"}, {"n": "{count} restants"})
         self.assertIn(">%1$d left<", gen.android_app(data, "en"))
