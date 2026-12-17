@@ -114,8 +114,8 @@ cd expo && pnpm install
 cd app && pnpm prebuild && pnpm android    # or: pnpm ios
 ```
 
-The Expo app's Babel config (`expo/app/babel.config.js`) is `babel-preset-expo` alone; the preset
-adds the worklets plugin that capture needs.
+The Expo app's Babel config (`expo/app/babel.config.js`) is `babel-preset-expo` alone: the SDK
+needs no Babel plugin, and capture does not use worklets.
 
 ### Deep links
 
