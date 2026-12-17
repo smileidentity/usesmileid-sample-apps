@@ -2,7 +2,7 @@
 import SwiftUI
 import XCTest
 
-/// Every U1 primitive in every state `spec/components.json` names, light and dark.
+/// Every primitive in every state `spec/components.json` names, light and dark.
 final class UseSmileIDSamplePrimitivesGoldenTest: UseSmileIDSampleGoldenTest {
   func testButtonStates() {
     goldens("button_states") { ButtonStates() }

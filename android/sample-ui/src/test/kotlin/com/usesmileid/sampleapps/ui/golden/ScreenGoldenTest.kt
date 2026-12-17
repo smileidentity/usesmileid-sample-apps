@@ -23,7 +23,7 @@ import com.usesmileid.sampleapps.ui.state.UseSmileIDSampleSettings
 import org.junit.Test
 import org.robolectric.annotation.Config
 
-/** The screens U3 builds first; `ScreenStateGoldenTest` is what holds these to `spec/screens.json`. */
+/** Goldens for the settings, products, scan-token and licences screens; `ScreenStateGoldenTest` is what holds these to `spec/screens.json`. */
 class ScreenGoldenTest : GoldenTest() {
 
     /** The partner's screen: no DEBUG section, which is the only state the design draws. */
