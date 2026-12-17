@@ -416,6 +416,10 @@ class TestSwiftTypography(unittest.TestCase):
         base.update(overrides)
         return {"text-style": {"title": base}}
 
+    def test_the_computed_property_is_emitted_wrapped(self):
+        """swiftformat versions disagree on a one-line body, so --check would depend on the installed one."""
+        self.assertIn("lineSpacing: CGFloat {\n", gen.SWIFT_HEADER)
+
     def test_line_height_stays_absolute(self):
         # As Compose keeps it; `lineSpacing` subtracts the size at the use site, not here.
         out = gen.emit_swift_type(self.style())

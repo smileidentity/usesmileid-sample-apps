@@ -239,7 +239,9 @@ public struct SmileTextStyle: Equatable, Sendable {
     }
 
     /// SwiftUI's `lineSpacing` is the gap BETWEEN lines, where the token carries the total height.
-    public var lineSpacing: CGFloat { max(0, lineHeight - size) }
+    public var lineSpacing: CGFloat {
+        max(0, lineHeight - size)
+    }
 }
 """
 
