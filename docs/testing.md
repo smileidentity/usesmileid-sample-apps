@@ -15,7 +15,7 @@ Each platform's `verify.sh` runs everything below except the device flows:
 
 ```bash
 android/verify.sh     # lint, unit tests, spec validation, goldens, minified release assemble
-ios/verify.sh         # swiftformat and swiftlint, tests, release build
+ios/verify.sh         # swiftformat lint, tests, release build
 flutter/verify.sh     # format, analyze, test, release build
 expo/verify.sh        # eslint, tsc --noEmit, test, release build
 ```

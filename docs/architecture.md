@@ -113,7 +113,7 @@ the active profile's organisation is what the SDK's consent screen names as the 
 |---|---|---|---|---|
 | Builder configuration | `app/…/flow/FlowBuilderConfig.kt` | `App/Sources/Flow/FlowBuilderConfig.swift` | `app/lib/src/flow/use_smileid_sample_flow_builder_config.dart` | `app/src/flow/use-smile-id-sample-flow-builder-config.tsx` |
 | Which screens a product composes | `app/…/flow/FlowJourney.kt` | `App/Sources/Flow/FlowJourney.swift` | `app/lib/src/flow/use_smileid_sample_flow_plan.dart` | `app/src/flow/use-smile-id-sample-flow-journey.ts` |
-| The flow host | `app/…/flow/SdkFlowScreen.kt` | `App/Sources/Flow/SdkFlowScreen.swift` | `app/lib/src/screens/use_smileid_sample_sdk_flow_tab.dart` | `app/app/flow/[productId]/run.tsx` |
+| The flow host | `app/…/flow/SdkFlowScreen.kt` | `App/Sources/Flow/SdkFlowScreen.swift` | `app/lib/src/screens/use_smileid_sample_sdk_flow_tab.dart` | `app/src/steps/use-smile-id-sample-sdk-flow-step.tsx` |
 | Gate before a run | `app/…/flow/FlowPreflight.kt` | `App/Sources/Flow/FlowPreflight.swift` | `app/lib/src/flow/use_smileid_sample_flow_preflight.dart` | `app/src/flow/use-smile-id-sample-flow-preflight.ts` |
 
 Paths are relative to each platform's folder. [`docs/token-session.md`](token-session.md) covers the
