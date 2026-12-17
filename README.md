@@ -114,8 +114,8 @@ cd expo && pnpm install
 cd app && pnpm prebuild && pnpm android    # or: pnpm ios
 ```
 
-The Expo app needs `react-native-worklets/plugin` as the **last** Babel plugin
-(`expo/app/babel.config.js`), or capture does not run.
+The Expo app's Babel config (`expo/app/babel.config.js`) is `babel-preset-expo` alone; the preset
+adds the worklets plugin that capture needs.
 
 ### Deep links
 
