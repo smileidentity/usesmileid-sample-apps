@@ -1991,6 +1991,14 @@ def copy_upstream(ds: str, check: bool) -> bool:
     return ok
 
 
+def write_swift(rel_path: str, generate, check: bool) -> bool:
+    """Write a Swift output, or skip it where swiftformat is missing, because its committed form is swiftformat's."""
+    if not shutil.which("swiftformat"):
+        print(f"  skipped    {rel_path} (swiftformat is not installed)")
+        return True
+    return write(rel_path, generate(), check)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--design-system", help="path to the design system folder")
@@ -2028,9 +2036,9 @@ def main(argv=None) -> int:
             print(f"  skipped    {KOTLIN_TYPE_OUT} ({ANDROID_UI} does not exist yet)")
 
         if os.path.isdir(os.path.join(REPO, IOS_UI)):
-            ok = write(SWIFT_TYPE_OUT, generate_swift_type(ds), args.check) and ok
-            ok = write(SWIFT_HUES_OUT, generate_swift_product_hues(), args.check) and ok
-            ok = write(SWIFT_MOTION_OUT, generate_swift_motion(ds), args.check) and ok
+            ok = write_swift(SWIFT_TYPE_OUT, lambda: generate_swift_type(ds), args.check) and ok
+            ok = write_swift(SWIFT_HUES_OUT, generate_swift_product_hues, args.check) and ok
+            ok = write_swift(SWIFT_MOTION_OUT, lambda: generate_swift_motion(ds), args.check) and ok
             ok = copy_fonts(ds, args.check, IOS_FONT_COPIES) and ok
         else:
             print(f"  skipped    {SWIFT_TYPE_OUT} ({IOS_UI} does not exist yet)")
