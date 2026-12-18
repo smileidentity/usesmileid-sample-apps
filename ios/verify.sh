@@ -59,7 +59,7 @@ fi
 # Runs a command in its own process group and interrupts the group after the given seconds, exiting 124; xcodebuild finishes its result bundle on INT.
 TIME_LIMIT='use POSIX ":sys_wait_h"; my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); exec @ARGV or exit 127 }
 sub stop { kill "INT", -$pid; for (1 .. 60) { last if waitpid($pid, WNOHANG) > 0; sleep 1 } kill "KILL", -$pid }
-$SIG{INT} = $SIG{TERM} = $SIG{HUP} = sub { stop(); exit 130 }; $SIG{ALRM} = sub { stop(); exit 124 };
+for my $s (qw(INT TERM HUP)) { $SIG{$s} = sub { stop(); $SIG{$s} = "DEFAULT"; kill $s, $$ } } $SIG{ALRM} = sub { stop(); exit 124 };
 alarm $t; waitpid($pid, 0); exit($? & 127 ? 128 + ($? & 127) : $? >> 8)'
 
 # Runs a command under its own limit (0 for none), capped by what is left of VERIFY_DEADLINE_SECONDS when that is set.
@@ -85,9 +85,12 @@ limited() {
 
 # Resolves Swift packages with a time limit and one retry, so a stalled download fails here, with its log, instead of hanging the job.
 resolve_packages() {
-  local attempt
+  local attempt status
   for attempt in 1 2; do
-    if within "${PACKAGE_ATTEMPT_SECONDS:-600}" "$@"; then return 0; fi
+    status=0
+    within "${PACKAGE_ATTEMPT_SECONDS:-600}" "$@" || status=$?
+    [ "$status" != 0 ] || return 0
+    [ "$status" -le 128 ] || return "$status"
     echo "verify.sh: package resolution attempt $attempt failed or ran out of time: $*" >&2
   done
   echo "verify.sh: the Swift packages did not resolve in two attempts" >&2
@@ -165,11 +168,11 @@ DEVICE_NAME="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,name=\([^,]*\).*/\1/p'
 DEVICE_OS="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,OS=\([^,]*\).*/\1/p')"
 if [ -z "$DEVICE_ID" ] && [ -n "$DEVICE_NAME" ] && [ "$PHASE" != archive ]; then
   # The one available simulator with this name and runtime, so the boot and resets reach the device the tests use.
-  DEVICE_ID="$(xcrun simctl list devices available -j | python3 -I -c 'import json, sys
+  DEVICE_ID="$(within "${BOOT_SECONDS:-600}" xcrun simctl list devices available -j | python3 -I -c 'import json, sys
 name, os_ = sys.argv[1:]
 match = [d["udid"] for runtime, devices in json.load(sys.stdin)["devices"].items()
          if not os_ or runtime.endswith("iOS-" + os_.replace(".", "-")) for d in devices if d["name"] == name]
-print(match[0] if len(match) == 1 else "")' "$DEVICE_NAME" "$DEVICE_OS")"
+print(match[0] if len(match) == 1 else "")' "$DEVICE_NAME" "$DEVICE_OS")" || DEVICE_ID=""
   if [ -n "$DEVICE_ID" ]; then
     DESTINATION="platform=iOS Simulator,id=$DEVICE_ID"
   else
@@ -181,6 +184,7 @@ if [ "$PHASE" != archive ] && [ -n "$DEVICE" ]; then
   status=0
   within "${BOOT_SECONDS:-600}" xcrun simctl bootstatus "$DEVICE" -b || status=$?
   [ "$status" != 124 ] || { echo "verify.sh: the simulator $DEVICE did not boot in time" >&2; exit 1; }
+  [ "$status" -le 128 ] || exit "$status"
 fi
 
 if runs checks; then
