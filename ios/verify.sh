@@ -57,9 +57,10 @@ if [ "$PHASE" != archive ]; then
 fi
 
 # Runs a command in its own process group and interrupts the group after the given seconds, exiting 124; xcodebuild finishes its result bundle on INT.
-TIME_LIMIT='use POSIX ":sys_wait_h"; my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); exec @ARGV or exit 127 }
+TIME_LIMIT='use POSIX ":sys_wait_h"; my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); open STDIN, "<", "/dev/null"; exec @ARGV or exit 127 }
 sub stop { kill "INT", -$pid; for (1 .. 60) { last if waitpid($pid, WNOHANG) > 0; sleep 1 } kill "KILL", -$pid }
 for my $s (qw(INT TERM HUP)) { $SIG{$s} = sub { stop(); $SIG{$s} = "DEFAULT"; kill $s, $$ } } $SIG{ALRM} = sub { stop(); exit 124 };
+$SIG{TSTP} = sub { kill "STOP", -$pid; local $SIG{TSTP} = "DEFAULT"; kill "TSTP", $$ }; $SIG{CONT} = sub { kill "CONT", -$pid };
 alarm $t; waitpid($pid, 0); exit($? & 127 ? 128 + ($? & 127) : $? >> 8)'
 
 # Runs a command under its own limit (0 for none), capped by what is left of VERIFY_DEADLINE_SECONDS when that is set.
@@ -71,6 +72,7 @@ within() {
     [ "$left" -gt 0 ] || { echo "verify.sh: out of time before: $*" >&2; return 124; }
     if [ "$limit" = 0 ] || [ "$limit" -gt "$left" ]; then limit="$left"; fi
   fi
+  if [ "$limit" = 0 ]; then "$@"; return; fi
   perl -e "$TIME_LIMIT" "$limit" "$@"
 }
 
@@ -168,11 +170,15 @@ DEVICE_NAME="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,name=\([^,]*\).*/\1/p'
 DEVICE_OS="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,OS=\([^,]*\).*/\1/p')"
 if [ -z "$DEVICE_ID" ] && [ -n "$DEVICE_NAME" ] && [ "$PHASE" != archive ]; then
   # The one available simulator with this name and runtime, so the boot and resets reach the device the tests use.
-  DEVICE_ID="$(within "${BOOT_SECONDS:-600}" xcrun simctl list devices available -j | python3 -I -c 'import json, sys
+  status=0
+  DEVICES="$(within "${BOOT_SECONDS:-600}" xcrun simctl list devices available -j)" || status=$?
+  [ "$status" != 124 ] || { echo "verify.sh: the simulator service did not list its devices in time" >&2; exit 1; }
+  [ "$status" -le 128 ] || exit "$status"
+  DEVICE_ID="$(printf '%s' "$DEVICES" | python3 -I -c 'import json, sys
 name, os_ = sys.argv[1:]
 match = [d["udid"] for runtime, devices in json.load(sys.stdin)["devices"].items()
          if not os_ or runtime.endswith("iOS-" + os_.replace(".", "-")) for d in devices if d["name"] == name]
-print(match[0] if len(match) == 1 else "")' "$DEVICE_NAME" "$DEVICE_OS")" || DEVICE_ID=""
+print(match[0] if len(match) == 1 else "")' "$DEVICE_NAME" "$DEVICE_OS" 2>/dev/null)" || DEVICE_ID=""
   if [ -n "$DEVICE_ID" ]; then
     DESTINATION="platform=iOS Simulator,id=$DEVICE_ID"
   else
