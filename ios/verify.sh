@@ -56,11 +56,23 @@ if [ "$PHASE" != archive ]; then
   esac
 fi
 
-# Runs a command in its own process group and stops the whole group after the given seconds (0 means no limit), exiting 124.
-TIME_LIMIT='my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); exec @ARGV or exit 127 }
-sub stop { kill "TERM", -$pid; sleep 10; kill "KILL", -$pid } $SIG{INT} = $SIG{TERM} = sub { stop(); exit 130 };
-$SIG{ALRM} = sub { stop(); exit 124 }; alarm $t; waitpid($pid, 0); exit($? & 127 ? 128 + ($? & 127) : $? >> 8)'
-within() { perl -e "$TIME_LIMIT" "$@"; }
+# Runs a command in its own process group and interrupts the group after the given seconds, exiting 124; xcodebuild finishes its result bundle on INT.
+TIME_LIMIT='use POSIX ":sys_wait_h"; my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); exec @ARGV or exit 127 }
+sub stop { kill "INT", -$pid; for (1 .. 60) { last if waitpid($pid, WNOHANG) > 0; sleep 1 } kill "KILL", -$pid }
+$SIG{INT} = $SIG{TERM} = sub { stop(); exit 130 }; $SIG{ALRM} = sub { stop(); exit 124 };
+alarm $t; waitpid($pid, 0); exit($? & 127 ? 128 + ($? & 127) : $? >> 8)'
+
+# Runs a command under its own limit (0 for none), capped by what is left of VERIFY_DEADLINE_SECONDS when that is set.
+within() {
+  local limit="$1" left
+  shift
+  if [ -n "${VERIFY_DEADLINE_SECONDS:-}" ]; then
+    left=$((VERIFY_DEADLINE_SECONDS - SECONDS))
+    [ "$left" -gt 0 ] || { echo "verify.sh: out of time before: $*" >&2; return 124; }
+    if [ "$limit" = 0 ] || [ "$limit" -gt "$left" ]; then limit="$left"; fi
+  fi
+  perl -e "$TIME_LIMIT" "$limit" "$@"
+}
 
 # Resolves Swift packages with a time limit and one retry, so a stalled download fails here, with its log, instead of hanging the job.
 resolve_packages() {
@@ -198,14 +210,14 @@ if runs ui; then
   fi
   rm -rf "$BUNDLE"
   status=0
-  within "${UI_TEST_SECONDS:-0}" xcodebuild test \
+  within 0 xcodebuild test \
     -project App/UseSmileIDSample.xcodeproj \
     -scheme UseSmileIDSampleUITests \
     -destination "$DESTINATION" \
     -resultBundlePath "$BUNDLE" \
     ${UI_ARGS[@]+"${UI_ARGS[@]}"} \
     -quiet || status=$?
-  [ "$status" != 124 ] || echo "verify.sh: the UI tests ran past ${UI_TEST_SECONDS}s and were stopped" >&2
+  [ "$status" != 124 ] || echo "verify.sh: the UI tests ran out of time and were stopped" >&2
   [ "$status" = 0 ] || exit "$status"
 fi
 
@@ -224,17 +236,21 @@ if runs checks; then
   # The argument exists only for release runs, so a debug pass proves nothing about it. The third test
   # is the compliance one: "all functionality is available without special access" is only true while
   # Simulate survives release, and a checklist line would rot where an assertion does not.
-  xcodebuild test \
+  rm -rf build/uitest-release-probes.xcresult
+  status=0
+  within 0 xcodebuild test \
     -project App/UseSmileIDSample.xcodeproj \
     -scheme UseSmileIDSampleUITests \
     -configuration Release \
     -destination "$DESTINATION" \
+    -resultBundlePath build/uitest-release-probes.xcresult \
     -only-testing:UseSmileIDSampleUITests/UseSmileIDSampleLaunchArgumentUITests/testWithoutTheArgumentTheCardFollowsTheBuild \
     -only-testing:UseSmileIDSampleUITests/UseSmileIDSampleLaunchArgumentUITests/testWithTheArgumentTheCardShowsOnAnyBuild \
     -only-testing:UseSmileIDSampleUITests/UseSmileIDSampleNavigationUITests/testSimulateLinksASessionAndTheProductsStripCountsItDown \
     TEST_RUNNER_USESMILEID_SAMPLE_CONFIGURATION=Release \
-    -quiet
-
+    -quiet || status=$?
+  [ "$status" != 124 ] || echo "verify.sh: the release UI probes ran out of time and were stopped" >&2
+  [ "$status" = 0 ] || exit "$status"
 fi
 
 # Deliberately not `runs archive`: that is true under `all`, and the bare script — the definition
