@@ -22,9 +22,9 @@ permissions:
 
 jobs:
   flows:
-    # Two vCPUs, as a private repo's runner had: on the larger public-repo runner the emulator's software
-    # renderer segfaults drawing this app (every run from 2026-09-26), and on two it passes.
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    # GitHub's free 4-vCPU runner segfaulted the emulator's software renderer on this app (from 2026-09-26),
+    # and on Blacksmith's 2-vCPU runner the emulator went offline mid-run in about half the runs (December 2026).
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
