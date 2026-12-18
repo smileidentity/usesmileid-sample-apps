@@ -60,7 +60,7 @@ fi
 TIME_LIMIT='use POSIX ":sys_wait_h"; my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); open STDIN, "<", "/dev/null"; exec @ARGV or exit 127 }
 sub stop { kill "INT", -$pid; for (1 .. 60) { last if waitpid($pid, WNOHANG) > 0; sleep 1 } kill "KILL", -$pid }
 for my $s (qw(INT TERM HUP)) { $SIG{$s} = sub { stop(); $SIG{$s} = "DEFAULT"; kill $s, $$ } } $SIG{ALRM} = sub { stop(); exit 124 };
-$SIG{TSTP} = sub { kill "STOP", -$pid; local $SIG{TSTP} = "DEFAULT"; kill "TSTP", $$ }; $SIG{CONT} = sub { kill "CONT", -$pid };
+$SIG{TSTP} = sub { kill "STOP", -$pid; kill "STOP", $$ }; $SIG{CONT} = sub { kill "CONT", -$pid };
 alarm $t; waitpid($pid, 0); exit($? & 127 ? 128 + ($? & 127) : $? >> 8)'
 
 # Runs a command under its own limit (0 for none), capped by what is left of VERIFY_DEADLINE_SECONDS when that is set.
