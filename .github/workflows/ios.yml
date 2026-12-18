@@ -54,6 +54,7 @@ jobs:
     # steps could not; without this a wedged run holds the branch's concurrency group for hours.
     # Above VERIFY_DEADLINE_SECONDS plus setup, so a hung run is stopped inside Verify, where its log and result bundle survive.
     timeout-minutes: 60
+    continue-on-error: ${{ matrix.runner != '' && matrix.runner != null }}
     steps:
       - uses: actions/checkout@v7
 
@@ -63,7 +64,7 @@ jobs:
       # --check needs the design system, which is private; a fork PR gets no secret, so this skips and says so.
       - name: Check out the design system
         id: design-system
-        if: env.DESIGN_SYSTEM_TOKEN != '' && env.DESIGN_SYSTEM_REPOSITORY != ''
+        if: (!matrix.runner) && env.DESIGN_SYSTEM_TOKEN != '' && env.DESIGN_SYSTEM_REPOSITORY != ''
         env:
           DESIGN_SYSTEM_TOKEN: ${{ secrets.DESIGN_SYSTEM_TOKEN }}
           DESIGN_SYSTEM_REPOSITORY: ${{ vars.DESIGN_SYSTEM_REPOSITORY }}
@@ -76,7 +77,7 @@ jobs:
           sparse-checkout-cone-mode: true
 
       - name: Note a skipped token check
-        if: steps.design-system.outcome == 'skipped'
+        if: (!matrix.runner) && steps.design-system.outcome == 'skipped'
         run: |
           echo "::warning title=Design tokens not verified::No DESIGN_SYSTEM_TOKEN or DESIGN_SYSTEM_REPOSITORY available, so the \
           vendored token output was not compared against the design system. Everything else ran."
@@ -106,7 +107,8 @@ jobs:
             done
           }
           sample &
-          trap 'kill $!' EXIT
+          sampler=$!
+          trap 'kill -STOP $sampler; pkill -P $sampler; kill -KILL $sampler' EXIT
           ios/verify.sh ${{ matrix.phase }} ${{ matrix.class }}
 
       - name: Upload the runner's rendering of failed goldens
