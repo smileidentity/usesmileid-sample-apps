@@ -56,6 +56,37 @@ if [ "$PHASE" != archive ]; then
   esac
 fi
 
+PACKAGE_ATTEMPT_SECONDS="${PACKAGE_ATTEMPT_SECONDS:-600}"
+# Runs the command in its own process group, so a timed-out or interrupted attempt leaves no child holding the package lock.
+TIME_LIMIT='my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); exec @ARGV or exit 127 }
+sub stop { kill "TERM", -$pid; sleep 2; kill "KILL", -$pid } $SIG{INT} = $SIG{TERM} = sub { stop(); exit 130 };
+$SIG{ALRM} = sub { stop(); exit 124 }; alarm $t; waitpid($pid, 0); exit($? & 127 ? 128 + ($? & 127) : $? >> 8)'
+
+# Resolves Swift packages with a time limit and one retry, since a stalled binary download otherwise waits out the CI job.
+resolve_packages() {
+  local attempt
+  for attempt in 1 2; do
+    if perl -e "$TIME_LIMIT" "$PACKAGE_ATTEMPT_SECONDS" "$@"; then return 0; fi
+    echo "verify.sh: attempt $attempt failed or passed ${PACKAGE_ATTEMPT_SECONDS}s: $*" >&2
+  done
+  echo "verify.sh: the Swift packages did not resolve in two attempts" >&2
+  return 1
+}
+
+# Not gated by phase: every phase that builds needs the project, and the generated one is not
+# committed. Gating it as a "check" left the ui jobs with no project at all.
+echo "==> project (generated from App/project.yml, so the pbxproj is never hand-edited)"
+(cd App && xcodegen generate)
+
+echo "==> packages (resolved on their own, so a stalled download shows here and is retried)"
+rm -f build/packages-resolved
+resolve_packages xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj -scheme "$SCHEME"
+if runs checks; then
+  resolve_packages swift package resolve --package-path SampleUI
+  (cd SampleUI && resolve_packages xcodebuild -resolvePackageDependencies -scheme SampleUI)
+fi
+mkdir -p build && touch build/packages-resolved
+
 if runs checks; then
   echo "==> design tokens are current"
   # SMILE_TOKENS_OPTIONAL downgrades a missing design system to a skip, for fork PRs that get no
@@ -105,25 +136,6 @@ if runs checks; then
   echo "==> format"
   swiftformat --lint .
 fi
-
-# Not gated by phase: every phase that builds needs the project, and the generated one is not
-# committed. Gating it as a "check" left the ui jobs with no project at all.
-echo "==> project (generated from App/project.yml, so the pbxproj is never hand-edited)"
-(cd App && xcodegen generate)
-
-echo "==> packages (resolved on their own, so a stalled download shows here and is retried)"
-PACKAGE_ATTEMPT_SECONDS="${PACKAGE_ATTEMPT_SECONDS:-600}"
-rm -f build/packages-resolved
-for attempt in 1 2; do
-  # perl's alarm is the time limit macOS ships with; a stalled binary download otherwise waits out the job.
-  if perl -e 'alarm shift; exec @ARGV' "$PACKAGE_ATTEMPT_SECONDS" \
-    xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj -scheme "$SCHEME"; then
-    mkdir -p build && touch build/packages-resolved
-    break
-  fi
-  [ "$attempt" = 2 ] && { echo "verify.sh: the Swift packages did not resolve in two attempts" >&2; exit 1; }
-  echo "verify.sh: package resolution attempt $attempt failed or passed ${PACKAGE_ATTEMPT_SECONDS}s; retrying" >&2
-done
 
 if runs checks; then
   echo "==> library unit tests (includes the library's half of the spec validation)"
