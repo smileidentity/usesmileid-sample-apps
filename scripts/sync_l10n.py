@@ -336,6 +336,11 @@ def ios_sdk_stringsdict(data: dict, lang: str) -> str | None:
     return "\n".join(lines) + "\n"
 
 
+def gap(lines: list[str]) -> list[str]:
+    """A blank line between members, none after the opening brace."""
+    return [] if lines[-1].endswith("{") else [""]
+
+
 def swift_accessors(data: dict) -> str:
     base = data["app"][data["base"]]
     out = [
@@ -348,14 +353,16 @@ def swift_accessors(data: dict) -> str:
     for key in base:
         order = arguments(base[key])
         if not order:
-            out.append(f'  public static var {camel(key)}: String {{ text("{key}") }}')
+            out += [*gap(out), f"  public static var {camel(key)}: String {{", f'    text("{key}")', "  }"]
             continue
         params = ", ".join(f"{name}: {'Int' if name in data['integers'] else 'String'}" for name in order)
         values = ", ".join(order)
-        out.append(
-            f"  public static func {camel(key)}({params}) -> String {{ "
-            f'String(format: text("{key}"), {values}) }}'
-        )
+        out += [
+            *gap(out),
+            f"  public static func {camel(key)}({params}) -> String {{",
+            f'    String(format: text("{key}"), {values})',
+            "  }",
+        ]
     out += [
         "",
         "  /// Where the strings are read from; a right-to-left golden points it at one language's folder.",
