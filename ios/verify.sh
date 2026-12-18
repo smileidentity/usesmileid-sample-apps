@@ -111,6 +111,20 @@ fi
 echo "==> project (generated from App/project.yml, so the pbxproj is never hand-edited)"
 (cd App && xcodegen generate)
 
+echo "==> packages (resolved on their own, so a stalled download shows here and is retried)"
+PACKAGE_ATTEMPT_SECONDS="${PACKAGE_ATTEMPT_SECONDS:-600}"
+rm -f build/packages-resolved
+for attempt in 1 2; do
+  # perl's alarm is the time limit macOS ships with; a stalled binary download otherwise waits out the job.
+  if perl -e 'alarm shift; exec @ARGV' "$PACKAGE_ATTEMPT_SECONDS" \
+    xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj -scheme "$SCHEME"; then
+    mkdir -p build && touch build/packages-resolved
+    break
+  fi
+  [ "$attempt" = 2 ] && { echo "verify.sh: the Swift packages did not resolve in two attempts" >&2; exit 1; }
+  echo "verify.sh: package resolution attempt $attempt failed or passed ${PACKAGE_ATTEMPT_SECONDS}s; retrying" >&2
+done
+
 if runs checks; then
   echo "==> library unit tests (includes the library's half of the spec validation)"
   (cd SampleUI && xcodebuild test -scheme SampleUI -destination "$DESTINATION" -only-testing:SampleUITests -quiet)

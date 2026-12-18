@@ -82,6 +82,16 @@ jobs:
       - name: Install the build tools
         run: brew install xcodegen swiftformat
 
+      # Every job otherwise downloads about 3 GB of Swift packages, most of it Sentry's binaries, from GitHub releases.
+      - name: Restore the Swift package downloads
+        id: packages
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm/artifacts
+            ~/Library/Caches/org.swift.swiftpm/repositories
+          key: ios-packages-${{ hashFiles('ios/SampleUI/Package.resolved', 'ios/App/project.yml') }}
+
       - name: Verify
         env:
           SMILE_DESIGN_SYSTEM: ${{ steps.design-system.outcome == 'success' && format('{0}/.design-system/smile-design-system', github.workspace) || '' }}
@@ -89,6 +99,15 @@ jobs:
           # OS pinned because a runner image can also ship a newer iOS runtime; baselines are on 27.0.
           DESTINATION: platform=iOS Simulator,name=iPhone 17 Pro,OS=27.0
         run: ios/verify.sh ${{ matrix.phase }} ${{ matrix.class }}
+
+      - name: Save the Swift package downloads
+        if: always() && steps.packages.outputs.cache-hit != 'true' && hashFiles('ios/build/packages-resolved') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm/artifacts
+            ~/Library/Caches/org.swift.swiftpm/repositories
+          key: ${{ steps.packages.outputs.cache-primary-key }}
 
       - name: Upload the runner's rendering of failed goldens
         if: failure()
