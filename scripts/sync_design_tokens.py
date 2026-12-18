@@ -1992,10 +1992,13 @@ def copy_upstream(ds: str, check: bool) -> bool:
 
 
 def write_swift(rel_path: str, generate, check: bool) -> bool:
-    """Write a Swift output, or skip it where swiftformat is missing, because its committed form is swiftformat's."""
+    """Write a Swift output; without swiftformat, whose output is its committed form, --check skips it and a write fails."""
     if not shutil.which("swiftformat"):
-        print(f"  skipped    {rel_path} (swiftformat is not installed)")
-        return True
+        if check:
+            print(f"  skipped    {rel_path} (swiftformat is not installed)")
+            return True
+        print(f"  FAILED     {rel_path} (install swiftformat to write it)")
+        return False
     return write(rel_path, generate(), check)
 
 

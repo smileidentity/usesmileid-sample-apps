@@ -469,6 +469,17 @@ class TestSwiftWithoutAFormatter(unittest.TestCase):
             self.assertTrue(gen.write_swift(gen.SWIFT_TYPE_OUT, generate, check=True))
         self.assertIn(f"skipped    {gen.SWIFT_TYPE_OUT} (swiftformat is not installed)", out.getvalue())
 
+    def test_writing_a_swift_output_fails_where_swiftformat_is_missing(self):
+        """Skipping it would leave the committed file stale behind a run that looks complete."""
+
+        def generate():
+            raise AssertionError("generated with no formatter to match the committed file")
+
+        out = io.StringIO()
+        with mock.patch.object(gen.shutil, "which", return_value=None), contextlib.redirect_stdout(out):
+            self.assertFalse(gen.write_swift(gen.SWIFT_TYPE_OUT, generate, check=False))
+        self.assertIn(f"FAILED     {gen.SWIFT_TYPE_OUT} (install swiftformat to write it)", out.getvalue())
+
 
 class TestSwiftStopgaps(unittest.TestCase):
     HUE = {
