@@ -100,7 +100,7 @@ jobs:
           SMILE_TOKENS_OPTIONAL: ${{ steps.design-system.outcome == 'skipped' && '1' || '' }}
           # OS pinned because a runner image can also ship a newer iOS runtime; baselines are on 27.0.
           DESTINATION: platform=iOS Simulator,name=iPhone 17 Pro,OS=27.0
-          PACKAGE_ATTEMPT_SECONDS: 300
+          PACKAGE_ATTEMPT_SECONDS: ${{ steps.packages.outputs.cache-hit == 'true' && 300 || 900 }}
         run: ios/verify.sh ${{ matrix.phase }} ${{ matrix.class }}
 
       - name: Save the Swift package downloads
