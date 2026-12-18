@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   verify:
-    name: ${{ matrix.class || 'checks' }}
+    name: ${{ matrix.class || 'checks' }}${{ matrix.runner && format(' on {0}', matrix.runner) || '' }}
     # One job per UI test class, plus one for everything else, because the UI suite was most of the
     # lane. Not simulator clones inside a single runner: measured at 35m against 43-49m serial, since
     # a runner gives xcodebuild two clones and they contend for its two cores — 20% off, and five
@@ -45,8 +45,11 @@ jobs:
             class: UseSmileIDSampleSettingsUITests
           - phase: ui
             class: UseSmileIDSampleDocumentOptionsUITests
+          - phase: ui
+            class: UseSmileIDSampleNavigationUITests
+            runner: blacksmith-6vcpu-macos-27
     # Goldens are pixel comparisons: they verify on select-xcode's Xcode and on the runtime DESTINATION names below.
-    runs-on: xcode-27
+    runs-on: ${{ matrix.runner || 'xcode-27' }}
     # The UI tests drive a cross-process system alert, which can hang where the earlier programmatic
     # steps could not; without this a wedged run holds the branch's concurrency group for hours.
     # Above VERIFY_DEADLINE_SECONDS plus setup, so a hung run is stopped inside Verify, where its log and result bundle survive.
@@ -81,6 +84,12 @@ jobs:
       - name: Install the build tools
         run: brew install xcodegen swiftformat
 
+      - name: Describe the machine
+        run: |
+          echo "cpus $(sysctl -n hw.ncpu) memory $(( $(sysctl -n hw.memsize) / 1073741824 ))GB $(sysctl -n machdep.cpu.brand_string)"
+          df -h /
+          sysctl vm.swapusage
+
       - name: Verify
         env:
           SMILE_DESIGN_SYSTEM: ${{ steps.design-system.outcome == 'success' && format('{0}/.design-system/smile-design-system', github.workspace) || '' }}
@@ -88,13 +97,23 @@ jobs:
           # OS pinned because a runner image can also ship a newer iOS runtime; baselines are on 27.0.
           DESTINATION: platform=iOS Simulator,name=iPhone 17 Pro,OS=27.0
           VERIFY_DEADLINE_SECONDS: 2880
-        run: ios/verify.sh ${{ matrix.phase }} ${{ matrix.class }}
+        run: |
+          sample() {
+            while :; do
+              echo "telemetry $(date -u +%H:%M:%S) load $(sysctl -n vm.loadavg | tr -d '{}') swap-used $(sysctl -n vm.swapusage | awk '{print $6}') mem-free $(memory_pressure -Q | awk '/percentage/{print $NF}') disk-free $(df -h / | awk 'NR==2{print $4}') io $(iostat -d -c 2 -w 1 | tail -1 | awk '{print $3"MB/s"}')"
+              ps -Arco pcpu,rss,comm | sed -n 2,4p | awk '{printf "  %s%% %dMB %s\n",$1,$2/1024,$3}'
+              sleep 60
+            done
+          }
+          sample &
+          trap 'kill $!' EXIT
+          ios/verify.sh ${{ matrix.phase }} ${{ matrix.class }}
 
       - name: Upload the runner's rendering of failed goldens
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: ios-goldens-recorded-${{ matrix.class || 'checks' }}
+          name: ios-goldens-recorded-${{ matrix.class || 'checks' }}${{ matrix.runner && '-control' || '' }}
           path: ios/build/snapshot-artifacts/**
           if-no-files-found: ignore
           retention-days: 7
@@ -103,7 +122,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: ios-uitest-result-${{ matrix.class || 'checks' }}
+          name: ios-uitest-result-${{ matrix.class || 'checks' }}${{ matrix.runner && '-control' || '' }}
           path: ios/build/*.xcresult
           if-no-files-found: ignore
           retention-days: 7
