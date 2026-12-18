@@ -79,7 +79,7 @@ limited() {
   local label="$1" status=0
   shift
   within 0 "$@" || status=$?
-  [ "$status" != 124 ] || echo "verify.sh: $label ran out of time and was stopped" >&2
+  [ "$status" != 124 ] || echo "verify.sh: $label stopped at the deadline" >&2
   return "$status"
 }
 
@@ -98,13 +98,6 @@ resolve_packages() {
 # committed. Gating it as a "check" left the ui jobs with no project at all.
 echo "==> project (generated from App/project.yml, so the pbxproj is never hand-edited)"
 (cd App && xcodegen generate)
-
-echo "==> packages"
-resolve_packages xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj -scheme "$SCHEME"
-if runs checks; then
-  resolve_packages swift package resolve --package-path SampleUI
-  (cd SampleUI && resolve_packages xcodebuild -resolvePackageDependencies -scheme SampleUI)
-fi
 
 if runs checks; then
   echo "==> design tokens are current"
@@ -142,6 +135,11 @@ if runs checks; then
 fi
 
 if runs checks; then
+  echo "==> packages"
+  resolve_packages xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj -scheme "$SCHEME"
+  resolve_packages swift package resolve --package-path SampleUI
+  (cd SampleUI && resolve_packages xcodebuild -resolvePackageDependencies -scheme SampleUI)
+
   echo "==> third-party notices are current"
   # Apache-2.0 §4 asks the notice to travel with the distribution, so the app ships the list rather
   # than linking it. Walked from the products the app links, which needs the graph resolved first.
@@ -156,9 +154,29 @@ if runs checks; then
   swiftformat --lint .
 fi
 
+if ! runs checks; then
+  echo "==> packages"
+  resolve_packages xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj -scheme "$SCHEME"
+fi
+
 # Booted before any test, under the deadline: a cold simulator flakes timing-sensitive tests, and an id= destination keeps same-named simulators apart.
 DEVICE_ID="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,id=\([^,]*\).*/\1/p')"
-DEVICE="${DEVICE_ID:-$(printf '%s' "$DESTINATION" | sed -n 's/.*name=\([^,]*\).*/\1/p')}"
+DEVICE_NAME="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,name=\([^,]*\).*/\1/p')"
+DEVICE_OS="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,OS=\([^,]*\).*/\1/p')"
+if [ -z "$DEVICE_ID" ] && [ -n "$DEVICE_NAME" ] && [ "$PHASE" != archive ]; then
+  # The one available simulator with this name and runtime, so the boot and resets reach the device the tests use.
+  DEVICE_ID="$(xcrun simctl list devices available -j | python3 -I -c 'import json, sys
+name, os_ = sys.argv[1:]
+match = [d["udid"] for runtime, devices in json.load(sys.stdin)["devices"].items()
+         if not os_ or runtime.endswith("iOS-" + os_.replace(".", "-")) for d in devices if d["name"] == name]
+print(match[0] if len(match) == 1 else "")' "$DEVICE_NAME" "$DEVICE_OS")"
+  if [ -n "$DEVICE_ID" ]; then
+    DESTINATION="platform=iOS Simulator,id=$DEVICE_ID"
+  else
+    echo "verify.sh: not exactly one available '$DEVICE_NAME'${DEVICE_OS:+ on iOS $DEVICE_OS}; going by name" >&2
+  fi
+fi
+DEVICE="${DEVICE_ID:-$DEVICE_NAME}"
 if [ "$PHASE" != archive ] && [ -n "$DEVICE" ]; then
   status=0
   within "${BOOT_SECONDS:-600}" xcrun simctl bootstatus "$DEVICE" -b || status=$?
