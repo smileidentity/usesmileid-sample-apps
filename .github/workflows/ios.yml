@@ -87,7 +87,7 @@ jobs:
           SMILE_TOKENS_OPTIONAL: ${{ steps.design-system.outcome == 'skipped' && '1' || '' }}
           # OS pinned because a runner image can also ship a newer iOS runtime; baselines are on 27.0.
           DESTINATION: platform=iOS Simulator,name=iPhone 17 Pro,OS=27.0
-          VERIFY_DEADLINE_SECONDS: 3240
+          VERIFY_DEADLINE_SECONDS: 2880
         run: ios/verify.sh ${{ matrix.phase }} ${{ matrix.class }}
 
       - name: Upload the runner's rendering of failed goldens

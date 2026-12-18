@@ -74,6 +74,15 @@ within() {
   perl -e "$TIME_LIMIT" "$limit" "$@"
 }
 
+# Runs a build or test step under the shared deadline and names the step when the deadline stops it.
+limited() {
+  local label="$1" status=0
+  shift
+  within 0 "$@" || status=$?
+  [ "$status" != 124 ] || echo "verify.sh: $label ran out of time and was stopped" >&2
+  return "$status"
+}
+
 # Resolves Swift packages with a time limit and one retry, so a stalled download fails here, with its log, instead of hanging the job.
 resolve_packages() {
   local attempt
@@ -147,9 +156,18 @@ if runs checks; then
   swiftformat --lint .
 fi
 
+# Booted before any test, under the deadline: a cold simulator flakes timing-sensitive tests, and an id= destination keeps same-named simulators apart.
+DEVICE_ID="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,id=\([^,]*\).*/\1/p')"
+DEVICE="${DEVICE_ID:-$(printf '%s' "$DESTINATION" | sed -n 's/.*name=\([^,]*\).*/\1/p')}"
+if [ "$PHASE" != archive ] && [ -n "$DEVICE" ]; then
+  status=0
+  within "${BOOT_SECONDS:-600}" xcrun simctl bootstatus "$DEVICE" -b || status=$?
+  [ "$status" != 124 ] || { echo "verify.sh: the simulator $DEVICE did not boot in time" >&2; exit 1; }
+fi
+
 if runs checks; then
   echo "==> library unit tests (includes the library's half of the spec validation)"
-  (cd SampleUI && xcodebuild test -scheme SampleUI -destination "$DESTINATION" -only-testing:SampleUITests -quiet)
+  (cd SampleUI && limited "the library unit tests" xcodebuild test -scheme SampleUI -destination "$DESTINATION" -only-testing:SampleUITests -quiet)
 fi
 
 if runs checks; then
@@ -160,12 +178,12 @@ if runs checks; then
   # TEST_RUNNER_ variables; the bare name records nothing) and commit what it writes.
   # A failed snapshot is written here, so CI can publish the runner's rendering as the new baseline.
   (cd SampleUI && TEST_RUNNER_SNAPSHOT_ARTIFACTS="$PWD/../build/snapshot-artifacts" \
-    xcodebuild test -scheme SampleUI -destination "$DESTINATION" -only-testing:SampleUIGoldenTests -quiet)
+    limited "the goldens" xcodebuild test -scheme SampleUI -destination "$DESTINATION" -only-testing:SampleUIGoldenTests -quiet)
 fi
 
 if runs checks; then
   echo "==> shell unit tests (includes the route table's spec validation)"
-  xcodebuild test \
+  limited "the shell unit tests" xcodebuild test \
     -project App/UseSmileIDSample.xcodeproj \
     -scheme "$SCHEME" \
     -destination "$DESTINATION" \
@@ -179,18 +197,6 @@ if runs ui; then
   #
   # A build under the pre-rename bundle id declares the same URL scheme, so on a long-lived simulator
   # it takes the deep links and every test reds as though routing were broken. CI never sees it.
-  # Waited for, not assumed: a cold simulator makes the timing-sensitive tests flaky — the rotation
-  # one reads the window frame right after asking for landscape. A serial run had already warmed it
-  # on the earlier steps; a job that runs only this step has not.
-  # An id= destination names one simulator, so the resets below go to it rather than to whichever
-  # simulators are booted; several sessions on one Mac can share a name.
-  DEVICE_ID="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,id=\([^,]*\).*/\1/p')"
-  DEVICE="${DEVICE_ID:-$(printf '%s' "$DESTINATION" | sed -n 's/.*name=\([^,]*\).*/\1/p')}"
-  if [ -n "$DEVICE" ]; then
-    status=0
-    within "${BOOT_SECONDS:-600}" xcrun simctl bootstatus "$DEVICE" -b || status=$?
-    [ "$status" != 124 ] || { echo "verify.sh: the simulator $DEVICE did not boot in ${BOOT_SECONDS:-600}s" >&2; exit 1; }
-  fi
   xcrun simctl uninstall "${DEVICE_ID:-booted}" com.usesmileid.sampleapps.ios >/dev/null 2>&1 || true
   # And the app's own store, because the suite addresses rows by position: `seedJobs` re-adds a row an
   # earlier test removed with a freshly computed date, so a store surviving an earlier session makes
@@ -209,21 +215,18 @@ if runs ui; then
     BUNDLE="${RESULT_BUNDLE%.xcresult}-$UI_CLASS.xcresult"
   fi
   rm -rf "$BUNDLE"
-  status=0
-  within 0 xcodebuild test \
+  limited "the UI tests" xcodebuild test \
     -project App/UseSmileIDSample.xcodeproj \
     -scheme UseSmileIDSampleUITests \
     -destination "$DESTINATION" \
     -resultBundlePath "$BUNDLE" \
     ${UI_ARGS[@]+"${UI_ARGS[@]}"} \
-    -quiet || status=$?
-  [ "$status" != 124 ] || echo "verify.sh: the UI tests ran out of time and were stopped" >&2
-  [ "$status" = 0 ] || exit "$status"
+    -quiet
 fi
 
 if runs checks; then
   echo "==> release build (the configuration consumption defects actually surface in)"
-  xcodebuild build \
+  limited "the release build" xcodebuild build \
     -project App/UseSmileIDSample.xcodeproj \
     -scheme "$SCHEME" \
     -configuration Release \
@@ -237,8 +240,7 @@ if runs checks; then
   # is the compliance one: "all functionality is available without special access" is only true while
   # Simulate survives release, and a checklist line would rot where an assertion does not.
   rm -rf build/uitest-release-probes.xcresult
-  status=0
-  within 0 xcodebuild test \
+  limited "the release UI probes" xcodebuild test \
     -project App/UseSmileIDSample.xcodeproj \
     -scheme UseSmileIDSampleUITests \
     -configuration Release \
@@ -248,9 +250,7 @@ if runs checks; then
     -only-testing:UseSmileIDSampleUITests/UseSmileIDSampleLaunchArgumentUITests/testWithTheArgumentTheCardShowsOnAnyBuild \
     -only-testing:UseSmileIDSampleUITests/UseSmileIDSampleNavigationUITests/testSimulateLinksASessionAndTheProductsStripCountsItDown \
     TEST_RUNNER_USESMILEID_SAMPLE_CONFIGURATION=Release \
-    -quiet || status=$?
-  [ "$status" != 124 ] || echo "verify.sh: the release UI probes ran out of time and were stopped" >&2
-  [ "$status" = 0 ] || exit "$status"
+    -quiet
 fi
 
 # Deliberately not `runs archive`: that is true under `all`, and the bare script — the definition
