@@ -56,25 +56,18 @@ if [ "$PHASE" != archive ]; then
   esac
 fi
 
-PACKAGE_ATTEMPT_SECONDS="${PACKAGE_ATTEMPT_SECONDS:-600}"
-# Known checkout folders, so a failed resolve can be cleared before its retry; SwiftPM's download cache is kept.
-APP_PACKAGE_DIR="$PWD/build/packages/app"
-LIB_PACKAGE_DIR="$PWD/build/packages/sample-ui"
-APP_PACKAGES=(-clonedSourcePackagesDirPath "$APP_PACKAGE_DIR")
-LIB_PACKAGES=(-clonedSourcePackagesDirPath "$LIB_PACKAGE_DIR")
-# Runs the command in its own process group, so a timed-out or interrupted attempt leaves no child holding the package lock.
+# Runs a command in its own process group and stops the whole group after the given seconds (0 means no limit), exiting 124.
 TIME_LIMIT='my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); exec @ARGV or exit 127 }
-sub stop { kill "TERM", -$pid; sleep 2; kill "KILL", -$pid } $SIG{INT} = $SIG{TERM} = sub { stop(); exit 130 };
+sub stop { kill "TERM", -$pid; sleep 10; kill "KILL", -$pid } $SIG{INT} = $SIG{TERM} = sub { stop(); exit 130 };
 $SIG{ALRM} = sub { stop(); exit 124 }; alarm $t; waitpid($pid, 0); exit($? & 127 ? 128 + ($? & 127) : $? >> 8)'
+within() { perl -e "$TIME_LIMIT" "$@"; }
 
-# Resolves into the given folder with a time limit and one retry, since a stalled binary download otherwise waits out the CI job.
+# Resolves Swift packages with a time limit and one retry, so a stalled download fails here, with its log, instead of hanging the job.
 resolve_packages() {
-  local dir="$1" attempt
-  shift
+  local attempt
   for attempt in 1 2; do
-    if perl -e "$TIME_LIMIT" "$PACKAGE_ATTEMPT_SECONDS" "$@"; then return 0; fi
-    echo "verify.sh: attempt $attempt failed or passed ${PACKAGE_ATTEMPT_SECONDS}s: $*" >&2
-    rm -rf "$dir"
+    if within "${PACKAGE_ATTEMPT_SECONDS:-600}" "$@"; then return 0; fi
+    echo "verify.sh: package resolution attempt $attempt failed or ran out of time: $*" >&2
   done
   echo "verify.sh: the Swift packages did not resolve in two attempts" >&2
   return 1
@@ -85,15 +78,12 @@ resolve_packages() {
 echo "==> project (generated from App/project.yml, so the pbxproj is never hand-edited)"
 (cd App && xcodegen generate)
 
-echo "==> packages (resolved on their own, so a stalled download shows here and is retried)"
-rm -f build/packages-resolved
-resolve_packages "$APP_PACKAGE_DIR" xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj \
-  -scheme "$SCHEME" "${APP_PACKAGES[@]}"
+echo "==> packages"
+resolve_packages xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj -scheme "$SCHEME"
 if runs checks; then
-  resolve_packages SampleUI/.build swift package resolve --package-path SampleUI
-  (cd SampleUI && resolve_packages "$LIB_PACKAGE_DIR" xcodebuild -resolvePackageDependencies -scheme SampleUI "${LIB_PACKAGES[@]}")
+  resolve_packages swift package resolve --package-path SampleUI
+  (cd SampleUI && resolve_packages xcodebuild -resolvePackageDependencies -scheme SampleUI)
 fi
-mkdir -p build && touch build/packages-resolved
 
 if runs checks; then
   echo "==> design tokens are current"
@@ -147,7 +137,7 @@ fi
 
 if runs checks; then
   echo "==> library unit tests (includes the library's half of the spec validation)"
-  (cd SampleUI && xcodebuild test -scheme SampleUI "${LIB_PACKAGES[@]}" -destination "$DESTINATION" -only-testing:SampleUITests -quiet)
+  (cd SampleUI && xcodebuild test -scheme SampleUI -destination "$DESTINATION" -only-testing:SampleUITests -quiet)
 fi
 
 if runs checks; then
@@ -158,14 +148,13 @@ if runs checks; then
   # TEST_RUNNER_ variables; the bare name records nothing) and commit what it writes.
   # A failed snapshot is written here, so CI can publish the runner's rendering as the new baseline.
   (cd SampleUI && TEST_RUNNER_SNAPSHOT_ARTIFACTS="$PWD/../build/snapshot-artifacts" \
-    xcodebuild test -scheme SampleUI "${LIB_PACKAGES[@]}" -destination "$DESTINATION" -only-testing:SampleUIGoldenTests -quiet)
+    xcodebuild test -scheme SampleUI -destination "$DESTINATION" -only-testing:SampleUIGoldenTests -quiet)
 fi
 
 if runs checks; then
   echo "==> shell unit tests (includes the route table's spec validation)"
   xcodebuild test \
     -project App/UseSmileIDSample.xcodeproj \
-    "${APP_PACKAGES[@]}" \
     -scheme "$SCHEME" \
     -destination "$DESTINATION" \
     -quiet
@@ -186,7 +175,9 @@ if runs ui; then
   DEVICE_ID="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,id=\([^,]*\).*/\1/p')"
   DEVICE="${DEVICE_ID:-$(printf '%s' "$DESTINATION" | sed -n 's/.*name=\([^,]*\).*/\1/p')}"
   if [ -n "$DEVICE" ]; then
-    xcrun simctl bootstatus "$DEVICE" -b >/dev/null 2>&1 || true
+    status=0
+    within "${BOOT_SECONDS:-600}" xcrun simctl bootstatus "$DEVICE" -b || status=$?
+    [ "$status" != 124 ] || { echo "verify.sh: the simulator $DEVICE did not boot in ${BOOT_SECONDS:-600}s" >&2; exit 1; }
   fi
   xcrun simctl uninstall "${DEVICE_ID:-booted}" com.usesmileid.sampleapps.ios >/dev/null 2>&1 || true
   # And the app's own store, because the suite addresses rows by position: `seedJobs` re-adds a row an
@@ -206,21 +197,22 @@ if runs ui; then
     BUNDLE="${RESULT_BUNDLE%.xcresult}-$UI_CLASS.xcresult"
   fi
   rm -rf "$BUNDLE"
-  xcodebuild test \
+  status=0
+  within "${UI_TEST_SECONDS:-0}" xcodebuild test \
     -project App/UseSmileIDSample.xcodeproj \
-    "${APP_PACKAGES[@]}" \
     -scheme UseSmileIDSampleUITests \
     -destination "$DESTINATION" \
     -resultBundlePath "$BUNDLE" \
     ${UI_ARGS[@]+"${UI_ARGS[@]}"} \
-    -quiet
+    -quiet || status=$?
+  [ "$status" != 124 ] || echo "verify.sh: the UI tests ran past ${UI_TEST_SECONDS}s and were stopped" >&2
+  [ "$status" = 0 ] || exit "$status"
 fi
 
 if runs checks; then
   echo "==> release build (the configuration consumption defects actually surface in)"
   xcodebuild build \
     -project App/UseSmileIDSample.xcodeproj \
-    "${APP_PACKAGES[@]}" \
     -scheme "$SCHEME" \
     -configuration Release \
     -destination "$DESTINATION" \
@@ -234,7 +226,6 @@ if runs checks; then
   # Simulate survives release, and a checklist line would rot where an assertion does not.
   xcodebuild test \
     -project App/UseSmileIDSample.xcodeproj \
-    "${APP_PACKAGES[@]}" \
     -scheme UseSmileIDSampleUITests \
     -configuration Release \
     -destination "$DESTINATION" \
@@ -312,7 +303,6 @@ if [ "$PHASE" = archive ]; then
   # global and reaches SampleUI's resource bundle, which has no team and fails the whole archive.
   xcodebuild archive \
     -project App/UseSmileIDSample.xcodeproj \
-    "${APP_PACKAGES[@]}" \
     -scheme "$SCHEME" \
     -configuration Release \
     -destination "generic/platform=iOS" \

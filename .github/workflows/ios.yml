@@ -49,9 +49,8 @@ jobs:
     runs-on: xcode-27
     # The UI tests drive a cross-process system alert, which can hang where the earlier programmatic
     # steps could not; without this a wedged run holds the branch's concurrency group for hours.
-    # Back to 45 now the suite is split: the headroom was for one serial job that had reached 44
-    # minutes, and the longest job here is a single test class.
-    timeout-minutes: 45
+    # Above UI_TEST_SECONDS plus setup, so a hung UI run is stopped inside Verify, where its log and result bundle survive.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
 
@@ -82,35 +81,14 @@ jobs:
       - name: Install the build tools
         run: brew install xcodegen swiftformat
 
-      # Every job otherwise downloads about 1 GB of Swift packages, mostly Sentry's binaries; only main's checks job, which resolves them all, saves.
-      - name: Restore the Swift package downloads
-        id: packages
-        uses: actions/cache/restore@v6
-        with:
-          path: |
-            ~/Library/Caches/org.swift.swiftpm/artifacts
-            ~/Library/Caches/org.swift.swiftpm/repositories
-          key: ios-packages-${{ hashFiles('ios/SampleUI/Package.resolved', 'ios/App/project.yml') }}
-          # PRs only: main always restores exactly or starts clean, so its saved entry never carries superseded versions.
-          restore-keys: ${{ github.event_name == 'pull_request' && 'ios-packages-' || '' }}
-
       - name: Verify
         env:
           SMILE_DESIGN_SYSTEM: ${{ steps.design-system.outcome == 'success' && format('{0}/.design-system/smile-design-system', github.workspace) || '' }}
           SMILE_TOKENS_OPTIONAL: ${{ steps.design-system.outcome == 'skipped' && '1' || '' }}
           # OS pinned because a runner image can also ship a newer iOS runtime; baselines are on 27.0.
           DESTINATION: platform=iOS Simulator,name=iPhone 17 Pro,OS=27.0
-          PACKAGE_ATTEMPT_SECONDS: ${{ steps.packages.outputs.cache-hit == 'true' && 300 || 900 }}
+          UI_TEST_SECONDS: 2400
         run: ios/verify.sh ${{ matrix.phase }} ${{ matrix.class }}
-
-      - name: Save the Swift package downloads
-        if: always() && github.event_name == 'push' && matrix.phase == 'checks' && steps.packages.outputs.cache-hit != 'true' && hashFiles('ios/build/packages-resolved') != ''
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            ~/Library/Caches/org.swift.swiftpm/artifacts
-            ~/Library/Caches/org.swift.swiftpm/repositories
-          key: ${{ steps.packages.outputs.cache-primary-key }}
 
       - name: Upload the runner's rendering of failed goldens
         if: failure()
