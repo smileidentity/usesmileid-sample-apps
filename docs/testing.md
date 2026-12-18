@@ -76,6 +76,10 @@ fixture never reached the state it names.
 | Flutter | Maestro, on an emulator in CI | `flutter/maestro/` |
 | Expo | Maestro, on an emulator in CI | `expo/maestro/` |
 
+In CI the iOS UI tests run on a 6-vCPU Blacksmith Mac, because the free runner's 3 vCPUs stall under
+the iOS 27 simulator. A fork pull request runs them on the free runner as advisory jobs that cannot fail
+the check.
+
 The rules every flow follows:
 
 - **Assert on `si_*` (SDK) and `sample_*` (app) accessibility ids, and on the result card**, never on
