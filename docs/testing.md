@@ -15,7 +15,7 @@ Each platform's `verify.sh` runs everything below except the device flows:
 
 ```bash
 android/verify.sh     # lint, unit tests, spec validation, goldens, minified release assemble
-ios/verify.sh         # swiftformat and swiftlint, tests, release build
+ios/verify.sh         # swiftformat lint, tests, release build
 flutter/verify.sh     # format, analyze, test, release build
 expo/verify.sh        # eslint, tsc --noEmit, test, release build
 ```
@@ -75,6 +75,10 @@ fixture never reached the state it names.
 | iOS | XCUITest | `ios/App/UITests/` |
 | Flutter | Maestro, on an emulator in CI | `flutter/maestro/` |
 | Expo | Maestro, on an emulator in CI | `expo/maestro/` |
+
+In CI the iOS UI tests run on a 6-vCPU Blacksmith Mac, because the free runner's 3 vCPUs stall under
+the iOS 27 simulator. A fork pull request runs them on the free runner as jobs marked "(advisory)": they
+may show red but don't fail the workflow, and the change's UI tests first gate on Blacksmith after merge.
 
 The rules every flow follows:
 
