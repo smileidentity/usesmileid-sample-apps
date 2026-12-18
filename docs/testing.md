@@ -77,8 +77,8 @@ fixture never reached the state it names.
 | Expo | Maestro, on an emulator in CI | `expo/maestro/` |
 
 In CI the iOS UI tests run on a 6-vCPU Blacksmith Mac, because the free runner's 3 vCPUs stall under
-the iOS 27 simulator. A fork pull request runs them on the free runner as advisory jobs that cannot fail
-the check.
+the iOS 27 simulator. A fork pull request runs them on the free runner as jobs marked "(advisory)": they
+may show red but don't fail the workflow, and the change's UI tests first gate on Blacksmith after merge.
 
 The rules every flow follows:
 

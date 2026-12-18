@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   verify:
-    name: ${{ matrix.class || 'checks' }}
+    name: ${{ matrix.class || 'checks' }}${{ matrix.phase == 'ui' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && ' (advisory)' || '' }}
     # One job per UI test class, plus one for everything else, because the UI suite was most of the
     # lane. Not simulator clones inside a single runner: measured at 35m against 43-49m serial, since
     # a runner gives xcodebuild two clones and they contend for its two cores — 20% off, and five
