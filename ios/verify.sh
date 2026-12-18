@@ -59,7 +59,7 @@ fi
 # Runs a command in its own process group and interrupts the group after the given seconds, exiting 124; xcodebuild finishes its result bundle on INT.
 TIME_LIMIT='use POSIX ":sys_wait_h"; my $t = shift; my $pid = fork() // die "fork: $!"; if (!$pid) { setpgrp(0, 0); exec @ARGV or exit 127 }
 sub stop { kill "INT", -$pid; for (1 .. 60) { last if waitpid($pid, WNOHANG) > 0; sleep 1 } kill "KILL", -$pid }
-$SIG{INT} = $SIG{TERM} = sub { stop(); exit 130 }; $SIG{ALRM} = sub { stop(); exit 124 };
+$SIG{INT} = $SIG{TERM} = $SIG{HUP} = sub { stop(); exit 130 }; $SIG{ALRM} = sub { stop(); exit 124 };
 alarm $t; waitpid($pid, 0); exit($? & 127 ? 128 + ($? & 127) : $? >> 8)'
 
 # Runs a command under its own limit (0 for none), capped by what is left of VERIFY_DEADLINE_SECONDS when that is set.
