@@ -154,7 +154,7 @@ describe('golden coverage', () => {
     expect(total * schemes.length).toBe(62);
   });
 
-  it('covers all eight U1 primitives', () => {
+  it('covers all eight primitives', () => {
     expect(cases.map((entry) => entry.component)).toEqual([
       'Avatar',
       'Button',

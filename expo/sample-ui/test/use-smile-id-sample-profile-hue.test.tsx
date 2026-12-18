@@ -16,7 +16,6 @@ import {
   smileIDSampleFixtureProfiles,
 } from '../src/state/use-smile-id-sample-profiles';
 
-/// These four have no screen yet, so this is the call site that proves them before U2 and U3 arrive.
 describe('the profile hue', () => {
   it('indexes the design list by position rather than hashing a name', () => {
     expect(avatarColorForProfile(0)).toBe(smileProfileHues[0]);
