@@ -4,9 +4,8 @@ appId: ${APP_ID}
 # the gate turning an incomplete form back, and the SDK's own first screen mounting — the assertion a
 # packaging failure fails on, conclusively. Flows stop at the capture screen, which needs a camera.
 
-- clearState
 - runFlow:
-    file: subflows/cold-start.yaml
+    file: subflows/clean-start.yaml
     env:
       # `probes` puts the result card on a release build, which is what this lane installs.
       LINK: "usesmileid-sample-flutter://?noticeWindow=60&probes=true&catalogue=fixture"

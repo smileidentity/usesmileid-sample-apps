@@ -49,7 +49,7 @@ navigates and carries its query, but re-seeds nothing, by design.
 
 **`scrollUntilVisible` needs `centerElement: true` and a raised timeout.** It otherwise stops the
 moment the row counts as visible, and `visibilityPercentage` measures screen bounds, not occlusion:
-on the pixel_5 geometry the first swipe parks the row exactly behind the floating nav bar (row
+on a pixel_5's geometry the first swipe parks the row exactly behind the floating nav bar (row
 y 2068–2244, pill 2073–2230), Maestro logs it 100% visible, and the centre tap lands on the pill's
 Verifications segment. The Android twin's `visibilityPercentage: 80` is not a substitute — measured
 0/5 here for that reason; centring moves the row clear of the pill. The default 20s budget is what a
@@ -67,7 +67,12 @@ so a re-seed never brings back a row a previous run removed. Flows that remove o
 `clearState` — which on a handset also wipes the settings switches and the profile list, so a local
 run costs whatever you had configured in the app. **ColorOS refuses `pm clear`**, which is what
 `clearState` runs, so every one of those flows dies on its first command there; reset the handset
-arm with an uninstall and reinstall instead, and drop the command for a local run.
+arm with an uninstall and reinstall instead, and point those flows at `subflows/cold-start.yaml` for a local run.
+
+**A link right after `clearState` can start a process Android then kills.** When the cleared task's
+removal times out about a second later, Android kills the new process the link started (`Destroy timeout
+of remove-task` and `remove task` in logcat), so the home screen never appears. `subflows/clean-start.yaml`
+clears the data and launches, and does both once more if the launch is killed; a launch that never comes up still fails.
 
 **The SDK's screens are addressed by their `si_*` ids**, such as `si_consent_screen`, as on the
 other platforms. Its buttons publish none, so Deny and Allow are tapped by their text. The SDK's

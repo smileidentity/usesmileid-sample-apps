@@ -2,9 +2,8 @@ appId: ${APP_ID}
 ---
 # The document form's list, Capture as, generic-document sheet and Enhanced Document Verification's partner list on fixture lists, through SDK mount.
 
-- clearState
 - runFlow:
-    file: subflows/cold-start.yaml
+    file: subflows/clean-start.yaml
     env:
       LINK: "usesmileid-sample-flutter://?probes=true&catalogue=fixture"
       LANDS_ON: "sample_products_screen"

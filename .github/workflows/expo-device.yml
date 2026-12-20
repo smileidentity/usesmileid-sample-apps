@@ -41,7 +41,7 @@ jobs:
         run: |
           df -h / | tail -1
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/share/swift \
-            /usr/local/share/powershell /usr/local/lib/node_modules \
+            /usr/local/share/powershell \
             /opt/hostedtoolcache/CodeQL
           df -h / | tail -1
 

@@ -4,9 +4,8 @@ appId: ${APP_ID}
 # wired to nothing while all of them passed (#101). Only a real launch proves an argument travels.
 # Arguments arrive as a cold-start link — see ../README.md "Traps", and why APP_ID has no default.
 
-- clearState
 - runFlow:
-    file: subflows/cold-start.yaml
+    file: subflows/clean-start.yaml
     env:
       LINK: "usesmileid-sample-flutter://?catalogue=fixture"
       LANDS_ON: "sample_products_screen"

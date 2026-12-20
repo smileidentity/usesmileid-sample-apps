@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   verify:
-    name: ${{ matrix.class || 'checks' }}
+    name: ${{ matrix.class || 'checks' }}${{ matrix.phase == 'ui' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && ' (advisory)' || '' }}
     # One job per UI test class, plus one for everything else, because the UI suite was most of the
     # lane. Not simulator clones inside a single runner: measured at 35m against 43-49m serial, since
     # a runner gives xcodebuild two clones and they contend for its two cores — 20% off, and five
@@ -46,11 +46,13 @@ jobs:
           - phase: ui
             class: UseSmileIDSampleDocumentOptionsUITests
     # Goldens are pixel comparisons: they verify on select-xcode's Xcode and on the runtime DESTINATION names below.
-    runs-on: xcode-27
+    # The UI jobs need more than the free runner's 3 vCPUs, which the iOS 27 simulator's background services saturate; fork PRs stay on the free runner.
+    runs-on: ${{ matrix.phase == 'ui' && !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'blacksmith-6vcpu-macos-27' || 'xcode-27' }}
     # The UI tests drive a cross-process system alert, which can hang where the earlier programmatic
     # steps could not; without this a wedged run holds the branch's concurrency group for hours.
     # Above VERIFY_DEADLINE_SECONDS plus setup, so a hung run is stopped inside Verify, where its log and result bundle survive.
-    timeout-minutes: 60
+    timeout-minutes: 45
+    continue-on-error: ${{ matrix.phase == 'ui' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
     steps:
       - uses: actions/checkout@v7
 
@@ -60,7 +62,7 @@ jobs:
       # --check needs the design system, which is private; a fork PR gets no secret, so this skips and says so.
       - name: Check out the design system
         id: design-system
-        if: env.DESIGN_SYSTEM_TOKEN != '' && env.DESIGN_SYSTEM_REPOSITORY != ''
+        if: matrix.phase == 'checks' && env.DESIGN_SYSTEM_TOKEN != '' && env.DESIGN_SYSTEM_REPOSITORY != ''
         env:
           DESIGN_SYSTEM_TOKEN: ${{ secrets.DESIGN_SYSTEM_TOKEN }}
           DESIGN_SYSTEM_REPOSITORY: ${{ vars.DESIGN_SYSTEM_REPOSITORY }}
@@ -73,7 +75,7 @@ jobs:
           sparse-checkout-cone-mode: true
 
       - name: Note a skipped token check
-        if: steps.design-system.outcome == 'skipped'
+        if: matrix.phase == 'checks' && steps.design-system.outcome == 'skipped'
         run: |
           echo "::warning title=Design tokens not verified::No DESIGN_SYSTEM_TOKEN or DESIGN_SYSTEM_REPOSITORY available, so the \
           vendored token output was not compared against the design system. Everything else ran."
@@ -87,7 +89,7 @@ jobs:
           SMILE_TOKENS_OPTIONAL: ${{ steps.design-system.outcome == 'skipped' && '1' || '' }}
           # OS pinned because a runner image can also ship a newer iOS runtime; baselines are on 27.0.
           DESTINATION: platform=iOS Simulator,name=iPhone 17 Pro,OS=27.0
-          VERIFY_DEADLINE_SECONDS: 2880
+          VERIFY_DEADLINE_SECONDS: 2100
         run: ios/verify.sh ${{ matrix.phase }} ${{ matrix.class }}
 
       - name: Upload the runner's rendering of failed goldens

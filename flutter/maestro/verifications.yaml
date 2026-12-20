@@ -6,9 +6,8 @@ appId: ${APP_ID}
 # `clearState` first, because the job store survives the run — see ../README.md "Traps", which
 # also says why APP_ID has no default and why the link widens `noticeWindow`.
 
-- clearState
 - runFlow:
-    file: subflows/cold-start.yaml
+    file: subflows/clean-start.yaml
     env:
       LINK: "usesmileid-sample-flutter://?seedJobs=true&noticeWindow=60&catalogue=fixture"
       LANDS_ON: "sample_products_screen"

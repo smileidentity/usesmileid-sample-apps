@@ -22,8 +22,7 @@ permissions:
 
 jobs:
   flows:
-    # Two vCPUs, as a private repo's runner had: on the larger public-repo runner the emulator's software
-    # renderer segfaults drawing this app (every run from 2026-09-26), and on two it passes.
+    # Two vCPUs suffice: runner size made no difference to the emulator crash the emulator settings below avoid.
     runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 30
     steps:
@@ -97,15 +96,16 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Run the device flows
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           MAESTRO_CLI_NO_ANALYTICS: '1'
         with:
           api-level: 34
-          target: google_apis
+          # The Flutter SDK repo's emulator: google_apis on pixel_5 crashed the emulator in 9 of 15 runs, this in 0 of 25.
+          target: default
           arch: x86_64
-          profile: pixel_5
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          profile: pixel_6
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
           # Each line runs as its own `sh -c`, so no variable carries between them and dash has no
           # `SECONDS`; Maestro's own total, against the step duration, is what times the emulator.
@@ -115,6 +115,10 @@ jobs:
             adb shell settings put global hide_error_dialogs 1
             adb install -r flutter/app/build/app/outputs/flutter-apk/app-release.apk
             maestro test -e APP_ID=com.usesmileid.sample.flutter flutter/maestro
+
+      - name: Check the host for an emulator crash
+        if: failure()
+        run: coredumpctl list --no-pager 2>/dev/null | tail -5 || true
 
       # A red here is a screen recording and a hierarchy, which is what makes it readable at all.
       - name: Upload the Maestro debug output
