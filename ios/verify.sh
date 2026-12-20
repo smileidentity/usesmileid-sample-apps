@@ -165,7 +165,7 @@ if ! runs checks; then
   resolve_packages xcodebuild -resolvePackageDependencies -project App/UseSmileIDSample.xcodeproj -scheme "$SCHEME"
 fi
 
-# Booted before any test, under the deadline: a cold simulator flakes timing-sensitive tests, and an id= destination keeps same-named simulators apart.
+# Booted for a ui-phase run only, under the deadline: cold, it flakes the timing-sensitive tests, and booted before the checks too it left them out of time on a 3-vCPU runner. An id= destination keeps same-named simulators apart.
 DEVICE_ID="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,id=\([^,]*\).*/\1/p')"
 DEVICE_NAME="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,name=\([^,]*\).*/\1/p')"
 DEVICE_OS="$(printf ',%s' "$DESTINATION" | sed -n 's/.*,OS=\([^,]*\).*/\1/p')"
@@ -187,7 +187,7 @@ print(match[0] if len(match) == 1 else "")' "$DEVICE_NAME" "$DEVICE_OS" 2>/dev/n
   fi
 fi
 DEVICE="${DEVICE_ID:-$DEVICE_NAME}"
-if [ "$PHASE" != archive ] && [ -n "$DEVICE" ]; then
+if [ "$PHASE" = ui ] && [ -n "$DEVICE" ]; then
   status=0
   within "${BOOT_SECONDS:-600}" xcrun simctl bootstatus "$DEVICE" -b || status=$?
   [ "$status" != 124 ] || { echo "verify.sh: the simulator $DEVICE did not boot in time" >&2; exit 1; }

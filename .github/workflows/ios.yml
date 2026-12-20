@@ -50,7 +50,7 @@ jobs:
     runs-on: ${{ matrix.phase == 'ui' && !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'blacksmith-6vcpu-macos-27' || 'xcode-27' }}
     # The UI tests drive a cross-process system alert, which can hang where the earlier programmatic
     # steps could not; without this a wedged run holds the branch's concurrency group for hours.
-    # Above VERIFY_DEADLINE_SECONDS plus setup, so a hung run is stopped inside Verify, where its log and result bundle survive.
+    # Above VERIFY_DEADLINE_SECONDS plus setup, so verify.sh can stop a hung step first and name it; a starved runner can still overrun both.
     timeout-minutes: 45
     continue-on-error: ${{ matrix.phase == 'ui' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
     steps:
