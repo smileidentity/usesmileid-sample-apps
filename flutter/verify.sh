@@ -39,6 +39,7 @@ if [ "$PHASE" != android ]; then
   # Generated from spec/l10n/; a hand edit fails here.
   python3 "$REPO_ROOT/scripts/sync_l10n.py" --check --platform flutter
   python3 "$REPO_ROOT/scripts/test_sync_l10n.py" >/dev/null
+  python3 "$REPO_ROOT/scripts/test_every_script_test_runs.py" >/dev/null
 
   echo "==> icons are current"
   # Vendored byte for byte from design/icons/, like the Compose drawables and the SwiftUI shapes are
