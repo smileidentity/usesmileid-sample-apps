@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+---
+# Retried from a fresh clear: Android can kill the process this link starts while it still tears down the cleared one (../README.md "Traps").
+- retry:
+    maxRetries: 1
+    commands:
+      - clearState
+      - runFlow:
+          file: cold-start.yaml
+          env:
+            LINK: ${LINK}
+            LANDS_ON: ${LANDS_ON}
