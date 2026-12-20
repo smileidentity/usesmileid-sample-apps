@@ -11,9 +11,8 @@ appId: ${APP_ID}
 # The switch persists, so the flow turns it back on, and proves the pair: with consent on, the
 # same link reaches the SDK's consent screen.
 
-- clearState
 - runFlow:
-    file: subflows/cold-start.yaml
+    file: subflows/clean-start.yaml
     env:
       # `probes` puts the result card on a release build, which is what this lane installs.
       LINK: "usesmileid-sample-flutter://?probes=true&catalogue=fixture"

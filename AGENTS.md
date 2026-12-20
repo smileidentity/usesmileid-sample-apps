@@ -145,7 +145,7 @@ scripts/sync_design_tokens.py --check         # fail if any vendored token file 
 python3 scripts/test_sync_design_tokens.py    # tests for the token generator
 
 android/verify.sh     # lint + unit tests + spec validation + release assemble
-ios/verify.sh         # swiftformat/swiftlint + tests + release build
+ios/verify.sh         # swiftformat lint + tests + release build
 DESTINATION="platform=iOS Simulator,id=<udid>" ios/verify.sh   # on your own simulator
 flutter/verify.sh     # format + analyze + test + release build
 expo/verify.sh        # eslint + tsc --noEmit + test + release build

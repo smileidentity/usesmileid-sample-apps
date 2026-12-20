@@ -46,6 +46,10 @@ echo "==> the snapshots repository serves only Smile ID"
 python3 "$REPO_ROOT/scripts/check_snapshot_repositories.py"
 python3 "$REPO_ROOT/scripts/test_check_snapshot_repositories.py" >/dev/null
 
+echo "==> the navigation graph is sound, and every script test runs"
+python3 "$REPO_ROOT/scripts/test_njia_graph.py" >/dev/null
+python3 "$REPO_ROOT/scripts/test_every_script_test_runs.py" >/dev/null
+
 echo "==> strings are current"
 # Generated from spec/l10n/; a hand edit fails here.
 python3 "$REPO_ROOT/scripts/sync_l10n.py" --check --platform android

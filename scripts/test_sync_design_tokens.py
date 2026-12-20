@@ -11,12 +11,14 @@ change in its output.
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import os
 import re
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -416,6 +418,10 @@ class TestSwiftTypography(unittest.TestCase):
         base.update(overrides)
         return {"text-style": {"title": base}}
 
+    def test_the_computed_property_is_emitted_wrapped(self):
+        """swiftformat versions disagree on a one-line body, so --check would depend on the installed one."""
+        self.assertIn("lineSpacing: CGFloat {\n", gen.SWIFT_HEADER)
+
     def test_line_height_stays_absolute(self):
         # As Compose keeps it; `lineSpacing` subtracts the size at the use site, not here.
         out = gen.emit_swift_type(self.style())
@@ -449,6 +455,30 @@ class TestSwiftTypography(unittest.TestCase):
         kotlin = set(re.findall(r"val ([A-Za-z0-9]+) = TextStyle\(", gen.emit_kotlin_type(light)))
         self.assertEqual(swift, names)
         self.assertEqual(swift, kotlin)
+
+
+class TestSwiftWithoutAFormatter(unittest.TestCase):
+    def test_a_swift_output_is_skipped_not_compared_where_swiftformat_is_missing(self):
+        """Its committed form is swiftformat's, so a Linux lane comparing raw output would always call it stale."""
+
+        def generate():
+            raise AssertionError("generated with no formatter to match the committed file")
+
+        out = io.StringIO()
+        with mock.patch.object(gen.shutil, "which", return_value=None), contextlib.redirect_stdout(out):
+            self.assertTrue(gen.write_swift(gen.SWIFT_TYPE_OUT, generate, check=True))
+        self.assertIn(f"skipped    {gen.SWIFT_TYPE_OUT} (swiftformat is not installed)", out.getvalue())
+
+    def test_writing_a_swift_output_fails_where_swiftformat_is_missing(self):
+        """Skipping it would leave the committed file stale behind a run that looks complete."""
+
+        def generate():
+            raise AssertionError("generated with no formatter to match the committed file")
+
+        out = io.StringIO()
+        with mock.patch.object(gen.shutil, "which", return_value=None), contextlib.redirect_stdout(out):
+            self.assertFalse(gen.write_swift(gen.SWIFT_TYPE_OUT, generate, check=False))
+        self.assertIn(f"FAILED     {gen.SWIFT_TYPE_OUT} (install swiftformat to write it)", out.getvalue())
 
 
 class TestSwiftStopgaps(unittest.TestCase):

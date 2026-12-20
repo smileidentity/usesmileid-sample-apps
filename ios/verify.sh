@@ -76,6 +76,7 @@ if runs checks; then
   # Generated from spec/l10n/; a hand edit fails here.
   python3 "$REPO_ROOT/scripts/sync_l10n.py" --check --platform ios
   python3 "$REPO_ROOT/scripts/test_sync_l10n.py" >/dev/null
+  python3 "$REPO_ROOT/scripts/test_every_script_test_runs.py" >/dev/null
 
   echo "==> icons are current"
   # Generated from design/icons/, which lives in this repo rather than the design system, so this
