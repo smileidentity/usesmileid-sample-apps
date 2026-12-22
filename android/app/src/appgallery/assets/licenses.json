@@ -734,7 +734,7 @@
     },
     {
       "artifact": "androidx.core:core-ktx",
-      "version": "1.19.1",
+      "version": "1.20.0",
       "licenses": [
         {
           "id": "Apache-2.0",
@@ -756,7 +756,7 @@
     },
     {
       "artifact": "androidx.core:core",
-      "version": "1.19.1",
+      "version": "1.20.0",
       "licenses": [
         {
           "id": "Apache-2.0",
