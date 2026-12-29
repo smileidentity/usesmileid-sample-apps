@@ -38,6 +38,10 @@ Every DEBUG row sits in one card under Scenarios, so each row a shell or an exte
 A unit test pins it on Android, Flutter and Expo with a recording extension; on iOS `App.init` runs
 before SwiftUI builds the first scene, so no other member can be reached first.
 
+**An extension that follows the token session** reads it from `sample-ui`'s store, so the shell has no
+member for it: on Android it collects `UseSmileIDSampleStore.session`, and on iOS it observes
+`UseSmileIDSampleStore.sessionDidChange`, which carries nothing, and reads `session` again.
+
 ## Identity
 
 Android and iOS source builds carry their own URL scheme and label, which the build injects: the

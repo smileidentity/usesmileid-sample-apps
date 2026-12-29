@@ -73,6 +73,25 @@ final class UseSmileIDSampleSessionRetirementTest: XCTestCase {
     XCTAssertEqual(store.session.live?.environment, .sandbox)
   }
 
+  func testEachWriteOfTheSessionIsAnnouncedOnceItCanBeReadAndSaysNothingOfTheToken() {
+    var heard: [UseSmileIDSampleSessionRecord] = []
+    var said: [AnyHashable: Any]?
+    let observer = NotificationCenter.default.addObserver(forName: UseSmileIDSampleStore.sessionDidChange, object: store, queue: nil) { [store] note in
+      heard.append(store!.session)
+      said = note.userInfo
+    }
+    defer { NotificationCenter.default.removeObserver(observer) }
+
+    store.linkTokenSession(Self.session)
+    store.retireTokenSession(Self.session)
+    store.clearTokenSession()
+    store.setLanguage(.system)
+
+    XCTAssertEqual(heard.map(\.live?.id), [Self.handle, nil, nil])
+    XCTAssertEqual(heard.map(\.ended?.id), [nil, Self.handle, nil])
+    XCTAssertNil(said)
+  }
+
   /// The handle the decoder derives for `token`, which is what retirement must keep.
   private static var session: UseSmileIDSampleTokenSession {
     UseSmileIDSampleTokenSession(
