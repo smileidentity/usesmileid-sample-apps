@@ -150,6 +150,9 @@ public final class UseSmileIDSampleStore {
     )
   }
 
+  /// Posted by a store after it writes the session, without the token: another store over the same Keychain item reads `session` again.
+  public static let sessionDidChange = Notification.Name("UseSmileIDSampleStoreSessionDidChange")
+
   /// Takes the session rather than the raw token, so only a decoded one can ever be linked. A new session is not an ended one.
   public func linkTokenSession(_ session: UseSmileIDSampleTokenSession) {
     write(StoredRecord(token: session.token))
@@ -157,7 +160,7 @@ public final class UseSmileIDSampleStore {
 
   /// Sign out: no ended marker, which would send the next run to the scanner.
   public func clearTokenSession() {
-    storage.write(nil)
+    replaceSession(with: nil)
   }
 
   /// Deletes the credential at its deadline, keeping only that the session ended.
@@ -168,7 +171,13 @@ public final class UseSmileIDSampleStore {
   /// Nil is delete, so a record that fails to encode leaves the stored one untouched rather than wiping it.
   private func write(_ record: StoredRecord) {
     guard let data = try? JSONEncoder().encode(record) else { return }
+    replaceSession(with: data)
+  }
+
+  /// Every write of the session goes through here, so none goes unannounced.
+  private func replaceSession(with data: Data?) {
     storage.write(data)
+    NotificationCenter.default.post(name: Self.sessionDidChange, object: self)
   }
 
   /// The Android store's three keys, so a record reads the same in both.
